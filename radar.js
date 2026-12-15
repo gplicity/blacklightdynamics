@@ -58,7 +58,7 @@
       svg += '<text x="' + text[0] + '" y="' + (text[1] + 5) + '" text-anchor="' + anchor + '" fill="#aba6ba">' + label + "</text>";
     });
     svg += '<polygon points="' + points(part.rows[0]) + '" fill="none" stroke="#8d88a0" stroke-width="2" stroke-dasharray="6 5"/>';
-    svg += '<polygon points="' + points(part.rows[minute]) + '" fill="#d58cff" fill-opacity="0.18" stroke="#d58cff" stroke-width="2"/>';
+    svg += '<polygon points="' + points(part.rows[minute]) + '" fill="#a98cff" fill-opacity="0.18" stroke="#a98cff" stroke-width="2"/>';
     return svg + "</svg>";
   }
 
