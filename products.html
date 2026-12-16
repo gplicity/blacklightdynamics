@@ -1,3 +1,100 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Products | Black Light Dynamics</title><meta name="description" content="Explore Cascade, a proposed Cloud Risk Intelligence product for Azure architectures."><link rel="stylesheet" href="styles.css"></head>
-<body><a class="skip" href="#main">Skip to content</a><header class="header"><div class="shell header-inner"><a class="brand" href="index.html" aria-label="Black Light Dynamics home"><span class="brand-mark" aria-hidden="true"></span><span>BLACK LIGHT <small>DYNAMICS</small></span></a><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="products.html" aria-current="page">Products</a><a href="contact.html">Contact</a></nav></div></header><main id="main"><section class="shell page-hero"><p class="eyebrow">OUR PRODUCTS</p><h1>Built for a clearer <em>view of risk.</em></h1><p class="lede">Our first product is being developed to help cloud teams explore how an architecture may respond under pressure.</p></section><section class="shell product-intro"><div><span class="status">IN DEVELOPMENT</span><h2>Cascade</h2><p class="product-category">CLOUD RISK INTELLIGENCE FOR AZURE</p><p class="lede">Cascade is a proposed product designed to model how an Azure architecture may respond to a stated scenario, and to keep a repeatable record with assumptions and unknowns in view.</p><p>Cascade is not yet available. Its modeling and decision value remain subject to validation.</p><a class="button" href="contact.html">Talk to us about Cascade</a></div><div class="product-logo"><img src="images/cascade.png" alt="Cascade: failure has a shape" width="1120" height="260"></div></section><section class="statement"><div class="shell split"><p class="eyebrow">THE IDEA</p><div><h2>Pressure can move.</h2><p>Adding workers may help a queue drain while increasing demand on a database. Understanding the relationship between those components can matter as much as understanding either one alone.</p><p>Cascade is intended to help teams explore these kinds of interactions under explicit assumptions, before relying on a design in production.</p></div></div></section><section class="shell section"><div class="section-heading"><div><p class="eyebrow">AN ILLUSTRATIVE EXAMPLE</p><h2>Watch pressure shift.</h2></div><p class="section-aside">A conceptual example of pressure moving from a queue worker to a database over time.</p></div><div class="pressure-player"><p>This illustration describes a queue worker falling behind as traffic increases. Additional workers help the queue drain while more work reaches the database.</p></div><p class="caption">Illustration only. The values are invented; these are not Cascade results or product screens.</p></section><section class="shell section how"><div class="section-heading"><div><p class="eyebrow">THE PROPOSED APPROACH</p><h2>From a question to a modeled run.</h2></div></div><div class="principles"><article><span class="rule"></span><h3>Describe the system</h3><p>Define the architecture and the components relevant to the question.</p></article><article><span class="rule"></span><h3>Choose a scenario</h3><p>Specify the pressure to explore, such as a burst of demand or growth over time.</p></article><article><span class="rule"></span><h3>Review the run</h3><p>Explore the intended recorded result, its assumptions, evidence, and limitations.</p></article></div></section><section class="statement"><div class="shell split"><p class="eyebrow">DESIGNED FOR</p><div><h2>Teams making consequential decisions.</h2><p>Cloud architects, platform engineers, reliability leaders, and technical teams planning launches, capacity, architecture changes, and migrations.</p><p>Cascade is intended to complement the evidence teams already use. It does not promise to predict failures or replace monitoring and load testing.</p></div></div></section><section class="shell closing"><div><p class="eyebrow">STAY IN TOUCH</p><h2>Let&#39;s talk about what&#39;s possible.</h2></div><a class="button" href="contact.html">Contact us</a></section></main><footer><div class="shell footer-inner"><div><strong>BLACK LIGHT DYNAMICS</strong><p>Making complex systems more understandable.</p></div><div class="footer-links"><a href="products.html">Products</a><a href="about.html">About</a><a href="contact.html">Contact</a></div><a href="mailto:info@blacklightdynamics.com">info@blacklightdynamics.com</a></div></footer><script src="radar.js" defer></script></body></html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Products | Black Light Dynamics</title><meta name="description" content="Explore Cascade, a proposed Cloud Risk Intelligence product for Azure architectures."><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="pressure.css"></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="header"><div class="shell header-inner"><a class="brand" href="index.html" aria-label="Black Light Dynamics home"><span class="brand-mark" aria-hidden="true"></span><span>BLACK LIGHT <small>DYNAMICS</small></span></a><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="products.html" aria-current="page">Products</a><a href="contact.html">Contact</a></nav></div></header><main id="main"><section class="shell page-hero"><p class="eyebrow">OUR PRODUCTS</p><h1>Built for a clearer <em>view of risk.</em></h1><p class="lede">Our first product is being developed to help cloud teams explore how an architecture may respond under pressure.</p></section><section class="shell product-intro"><div><span class="status">IN DEVELOPMENT</span><h2>Cascade</h2><p class="product-category">CLOUD RISK INTELLIGENCE FOR AZURE</p><p class="lede">Cascade is a proposed product designed to model how an Azure architecture may respond to a stated scenario, and to keep a repeatable record with assumptions and unknowns in view.</p><p>Cascade is not yet available. Its modeling and decision value remain subject to validation.</p><a class="button" href="contact.html">Talk to us about Cascade</a></div><div class="product-logo"><img src="images/cascade.png" alt="Cascade: failure has a shape" width="1120" height="260"></div></section><section class="statement"><div class="shell split"><p class="eyebrow">THE IDEA</p><div><h2>Pressure can move.</h2><p>Adding workers may help a queue drain while increasing demand on a database. Understanding the relationship between those components can matter as much as understanding either one alone.</p><p>Cascade is intended to help teams explore these kinds of interactions under explicit assumptions, before relying on a design in production.</p></div></div></section>
+    <div class="pressure-example">
+      <section>
+        <h2>Pressure has a shape</h2>
+        <p>Add workers and the queue clears. The pressure can then show up in the database.</p>
+        <div class="pressure-player">
+          <div class="timeline" id="play">
+            <div class="frame" id="m0">
+              <p class="clock">Minute 0 of 10</p>
+              <p class="ticks"><a href="#m0">0</a><a href="#m1">1</a><a href="#m2">2</a><a href="#m3">3</a><a href="#m4">4</a><a href="#m5">5</a><a href="#m6">6</a><a href="#m7">7</a><a href="#m8">8</a><a href="#m9">9</a><a href="#m10">10</a></p>
+              <p class="controls"><a href="#m0">Back</a><a href="#play">Play</a><a href="#m0">Pause</a><a href="#m1">Step</a></p>
+              <p class="story">Quiet start.</p>
+            </div>
+            <div class="frame" id="m1">
+              <p class="clock">Minute 1 of 10</p>
+              <p class="ticks"><a href="#m0">0</a><a href="#m1">1</a><a href="#m2">2</a><a href="#m3">3</a><a href="#m4">4</a><a href="#m5">5</a><a href="#m6">6</a><a href="#m7">7</a><a href="#m8">8</a><a href="#m9">9</a><a href="#m10">10</a></p>
+              <p class="controls"><a href="#m0">Back</a><a href="#play">Play</a><a href="#m1">Pause</a><a href="#m2">Step</a></p>
+              <p class="story">Traffic begins to climb.</p>
+            </div>
+            <div class="frame" id="m2">
+              <p class="clock">Minute 2 of 10</p>
+              <p class="ticks"><a href="#m0">0</a><a href="#m1">1</a><a href="#m2">2</a><a href="#m3">3</a><a href="#m4">4</a><a href="#m5">5</a><a href="#m6">6</a><a href="#m7">7</a><a href="#m8">8</a><a href="#m9">9</a><a href="#m10">10</a></p>
+              <p class="controls"><a href="#m1">Back</a><a href="#play">Play</a><a href="#m2">Pause</a><a href="#m3">Step</a></p>
+              <p class="story">The queue worker falls behind.</p>
+            </div>
+            <div class="frame" id="m3">
+              <p class="clock">Minute 3 of 10</p>
+              <p class="ticks"><a href="#m0">0</a><a href="#m1">1</a><a href="#m2">2</a><a href="#m3">3</a><a href="#m4">4</a><a href="#m5">5</a><a href="#m6">6</a><a href="#m7">7</a><a href="#m8">8</a><a href="#m9">9</a><a href="#m10">10</a></p>
+              <p class="controls"><a href="#m2">Back</a><a href="#play">Play</a><a href="#m3">Pause</a><a href="#m4">Step</a></p>
+              <p class="story">Work is piling up in the queue.</p>
+            </div>
+            <div class="frame" id="m4">
+              <p class="clock">Minute 4 of 10</p>
+              <p class="ticks"><a href="#m0">0</a><a href="#m1">1</a><a href="#m2">2</a><a href="#m3">3</a><a href="#m4">4</a><a href="#m5">5</a><a href="#m6">6</a><a href="#m7">7</a><a href="#m8">8</a><a href="#m9">9</a><a href="#m10">10</a></p>
+              <p class="controls"><a href="#m3">Back</a><a href="#play">Play</a><a href="#m4">Pause</a><a href="#m5">Step</a></p>
+              <p class="story">More workers are added.</p>
+            </div>
+            <div class="frame" id="m5">
+              <p class="clock">Minute 5 of 10</p>
+              <p class="ticks"><a href="#m0">0</a><a href="#m1">1</a><a href="#m2">2</a><a href="#m3">3</a><a href="#m4">4</a><a href="#m5">5</a><a href="#m6">6</a><a href="#m7">7</a><a href="#m8">8</a><a href="#m9">9</a><a href="#m10">10</a></p>
+              <p class="controls"><a href="#m4">Back</a><a href="#play">Play</a><a href="#m5">Pause</a><a href="#m6">Step</a></p>
+              <p class="story">The queue starts to drain, and more calls reach the database.</p>
+            </div>
+            <div class="frame" id="m6">
+              <p class="clock">Minute 6 of 10</p>
+              <p class="ticks"><a href="#m0">0</a><a href="#m1">1</a><a href="#m2">2</a><a href="#m3">3</a><a href="#m4">4</a><a href="#m5">5</a><a href="#m6">6</a><a href="#m7">7</a><a href="#m8">8</a><a href="#m9">9</a><a href="#m10">10</a></p>
+              <p class="controls"><a href="#m5">Back</a><a href="#play">Play</a><a href="#m6">Pause</a><a href="#m7">Step</a></p>
+              <p class="story">The database is getting busy.</p>
+            </div>
+            <div class="frame" id="m7">
+              <p class="clock">Minute 7 of 10</p>
+              <p class="ticks"><a href="#m0">0</a><a href="#m1">1</a><a href="#m2">2</a><a href="#m3">3</a><a href="#m4">4</a><a href="#m5">5</a><a href="#m6">6</a><a href="#m7">7</a><a href="#m8">8</a><a href="#m9">9</a><a href="#m10">10</a></p>
+              <p class="controls"><a href="#m6">Back</a><a href="#play">Play</a><a href="#m7">Pause</a><a href="#m8">Step</a></p>
+              <p class="story">The queue is nearly clear. The pressure is now in the database.</p>
+            </div>
+            <div class="frame" id="m8">
+              <p class="clock">Minute 8 of 10</p>
+              <p class="ticks"><a href="#m0">0</a><a href="#m1">1</a><a href="#m2">2</a><a href="#m3">3</a><a href="#m4">4</a><a href="#m5">5</a><a href="#m6">6</a><a href="#m7">7</a><a href="#m8">8</a><a href="#m9">9</a><a href="#m10">10</a></p>
+              <p class="controls"><a href="#m7">Back</a><a href="#play">Play</a><a href="#m8">Pause</a><a href="#m9">Step</a></p>
+              <p class="story">Traffic eases, but the database is still catching up.</p>
+            </div>
+            <div class="frame" id="m9">
+              <p class="clock">Minute 9 of 10</p>
+              <p class="ticks"><a href="#m0">0</a><a href="#m1">1</a><a href="#m2">2</a><a href="#m3">3</a><a href="#m4">4</a><a href="#m5">5</a><a href="#m6">6</a><a href="#m7">7</a><a href="#m8">8</a><a href="#m9">9</a><a href="#m10">10</a></p>
+              <p class="controls"><a href="#m8">Back</a><a href="#play">Play</a><a href="#m9">Pause</a><a href="#m10">Step</a></p>
+              <p class="story">The database is recovering.</p>
+            </div>
+            <div class="frame" id="m10">
+              <p class="clock">Minute 10 of 10</p>
+              <p class="ticks"><a href="#m0">0</a><a href="#m1">1</a><a href="#m2">2</a><a href="#m3">3</a><a href="#m4">4</a><a href="#m5">5</a><a href="#m6">6</a><a href="#m7">7</a><a href="#m8">8</a><a href="#m9">9</a><a href="#m10">10</a></p>
+              <p class="controls"><a href="#m9">Back</a><a href="#m0">Start over</a><a href="#m0">Start over</a><a href="#m10">Step</a></p>
+              <p class="story">Calmer, though not back to where it started.</p>
+            </div>
+          </div>
+          <div class="radars">
+            <div class="chart worker">
+              <div class="stage">
+                <img src="images/base-worker.png" width="760" height="600" alt="Illustration: pressure shape for the queue worker">
+                <img src="images/shape-fill.png" width="760" height="600" alt="">
+                <img src="images/shape-line.png" width="760" height="600" alt="">
+              </div>
+              <p class="name">Queue worker</p>
+            </div>
+            <div class="chart database">
+              <div class="stage">
+                <img src="images/base-database.png" width="760" height="600" alt="Illustration: pressure shape for the database">
+                <img src="images/shape-fill.png" width="760" height="600" alt="">
+                <img src="images/shape-line.png" width="760" height="600" alt="">
+              </div>
+              <p class="name">Database</p>
+            </div>
+          </div>
+          <p class="key"><span class="before"></span>At the start <span class="after"></span>At this minute</p>
+        </div>
+        <p class="note">Illustration only. These shapes are made up to show the idea. They are not Cascade results or screens.</p>
+      </section>
+    </div>
+<section class="shell section how"><div class="section-heading"><div><p class="eyebrow">THE PROPOSED APPROACH</p><h2>From a question to a modeled run.</h2></div></div><div class="principles"><article><span class="rule"></span><h3>Describe the system</h3><p>Define the architecture and the components relevant to the question.</p></article><article><span class="rule"></span><h3>Choose a scenario</h3><p>Specify the pressure to explore, such as a burst of demand or growth over time.</p></article><article><span class="rule"></span><h3>Review the run</h3><p>Explore the intended recorded result, its assumptions, evidence, and limitations.</p></article></div></section><section class="statement"><div class="shell split"><p class="eyebrow">DESIGNED FOR</p><div><h2>Teams making consequential decisions.</h2><p>Cloud architects, platform engineers, reliability leaders, and technical teams planning launches, capacity, architecture changes, and migrations.</p><p>Cascade is intended to complement the evidence teams already use. It does not promise to predict failures or replace monitoring and load testing.</p></div></div></section><section class="shell closing"><div><p class="eyebrow">STAY IN TOUCH</p><h2>Let&#39;s talk about what&#39;s possible.</h2></div><a class="button" href="contact.html">Contact us</a></section></main><footer><div class="shell footer-inner"><div><strong>BLACK LIGHT DYNAMICS</strong><p>Making complex systems more understandable.</p></div><div class="footer-links"><a href="products.html">Products</a><a href="about.html">About</a><a href="contact.html">Contact</a></div><a href="mailto:info@blacklightdynamics.com">info@blacklightdynamics.com</a></div></footer></body></html>
