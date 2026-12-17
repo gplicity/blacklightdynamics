@@ -28,7 +28,11 @@ a:focus-visible { outline: 2px solid var(--violet); outline-offset: 5px; }
 img { display: block; max-width: 100%; height: auto; }
 
 /* Navigation */
-.header { position: relative; z-index: 2; }
+.header {
+  position: relative;
+  top: clamp(8px, 1vw, 14px);
+  z-index: 2;
+}
 .header-inner {
   width: min(1232px, 90%);
   display: flex;
