@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="ring" x1=".15" y1=".9" x2=".85" y2=".1">
+      <stop stop-color="#6026ff"/>
+      <stop offset=".56" stop-color="#9a42ff"/>
+      <stop offset="1" stop-color="#ee8aff"/>
+    </linearGradient>
+    <linearGradient id="metal">
+      <stop stop-color="#322e41"/>
+      <stop offset=".65" stop-color="#9995aa"/>
+      <stop offset="1" stop-color="#434050"/>
+    </linearGradient>
+    <radialGradient id="beam" gradientUnits="userSpaceOnUse" cx="25.5" cy="21" r="43">
+      <stop stop-color="#e1c5ff"/>
+      <stop offset=".18" stop-color="#985aff"/>
+      <stop offset=".54" stop-color="#6322ff"/>
+      <stop offset="1" stop-color="#4c0bf3" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <style>
+    .rim { stroke-width: 2.4 }
+    @media (max-width: 32px) {
+      .rim { stroke-width: 5 }
+      .lens { stroke: white; stroke-width: 2 }
+    }
+  </style>
+  <circle cx="31" cy="31" r="29" fill="#0d0d12"/>
+  <path class="rim" d="M29 3a28 28 0 0 0 0 56M33 3a28 28 0 0 1 26 30"
+        fill="none" stroke="url(#ring)"/>
+  <path d="M21 24 30 18 64 41 64 64 32 64Z" fill="url(#beam)"/>
+  <g transform="translate(25.5 21) rotate(-38)">
+    <path d="M-3-16H3V-9L5.5-5V0H-5.5V-5L-3-9Z" fill="url(#metal)"/>
+    <ellipse class="lens" rx="5.5" ry="3.5" fill="white"/>
+  </g>
+</svg>

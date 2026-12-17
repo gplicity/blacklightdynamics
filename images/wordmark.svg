@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 164 40">
+  <title>Black Light Dynamics</title>
+  <defs>
+    <linearGradient id="light">
+      <stop stop-color="#cd88ff"/>
+      <stop offset=".5" stop-color="#ede2ff"/>
+      <stop offset="1" stop-color="#d69aff"/>
+    </linearGradient>
+  </defs>
+  <!-- Open A and triangular crossbar from the original banner. -->
+  <g fill="none" stroke="#faf9ff" stroke-width="1.9">
+    <path d="M2 2H8a3.1 3.1 0 0 1 0 6.2H2h6.6a3.4 3.4 0 0 1 0 6.8H2Z
+             M19 1V15H28 M34 15.5 40.5 2 47 15.5
+             M64 4a6.9 6.9 0 1 0 0 9
+             M71 1V16M71 9 79 1.5M74 6.5 80 15.5
+             M95 1V15H104 M111 1V16
+             M130 4a6.9 6.9 0 1 0 0 9V9H125
+             M138 1V16M138 8H148M148 1V16 M154 2H164M159 2V16"/>
+    <path d="M38 14 40.5 8.5 43 14Z" fill="#9556ff" stroke="none"/>
+  </g>
+  <g transform="translate(2 21)" fill="none" stroke="url(#light)" stroke-width="1.8">
+    <path d="M9 0V9a4.5 4.5 0 1 1 0-.1
+             M15 4.5 19.5 13.5M24 4.5 18.5 16q-1 2-4 1
+             M30 14V9a4.5 4.5 0 0 1 9 0V14
+             M54 14V9a4.5 4.5 0 1 0 0 .1
+             M61 14V8a3.5 3.5 0 0 1 7 0V14V8a3.5 3.5 0 0 1 7 0V14
+             M82 0V2M82 4.5V14 M96 6a4.5 4.5 0 1 0 0 6.5
+             M109 6C106 3 100 5 103 8C104 9 110 9 109 12Q108 15 102 13"/>
+  </g>
+</svg>

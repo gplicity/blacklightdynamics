@@ -1,0 +1,26 @@
+(() => {
+  const toggle = document.querySelector(".menu-toggle");
+  const nav = document.getElementById("main-nav");
+  if (!toggle || !nav) return;
+
+  const isOpen = () => toggle.getAttribute("aria-expanded") === "true";
+  const setOpen = open => toggle.setAttribute("aria-expanded", String(open));
+
+  toggle.addEventListener("click", () => setOpen(!isOpen()));
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && isOpen()) {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+
+  function closeOutside(event) {
+    if (isOpen() && !toggle.contains(event.target) && !nav.contains(event.target)) {
+      setOpen(false);
+    }
+  }
+  document.addEventListener("click", closeOutside);
+  document.addEventListener("focusin", closeOutside);
+  window.matchMedia("(max-width: 650px)").addEventListener("change", () => setOpen(false));
+  toggle.hidden = false;
+})();
