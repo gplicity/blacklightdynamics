@@ -155,6 +155,18 @@ body { overflow-x: clip; }
   stroke-width: 1.5;
   stroke-dasharray: 5 5;
 }
+.radar-labels text {
+  fill: #c9c2dc;
+  font-family: "Segoe UI", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: .03em;
+  dominant-baseline: middle;
+  paint-order: stroke fill;
+  stroke: var(--bg);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
 
 /* Each vertex stays on its own axis. The dashed trace follows one second behind. */
 @media (prefers-reduced-motion: no-preference) {
