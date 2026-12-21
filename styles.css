@@ -311,3 +311,12 @@ footer { border-top: 1px solid var(--line); padding-block: 36px; color: var(--mu
 
 /* Second half of the products heading, in the same violet as the hero. */
 .section-heading h2 em { display: block; font-style: normal; color: #b49fff; }
+
+/* Larger header on wide screens to match the larger headline. */
+@media (min-width: 901px) {
+  .header-inner { min-height: 84px; }
+  .brand img:first-child { width: 60px; height: 60px; }
+  .brand img:last-child { width: 176px; height: auto; }
+  nav { gap: 42px; }
+  nav a { font-size: 17px; }
+}
