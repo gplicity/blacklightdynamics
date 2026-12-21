@@ -324,3 +324,6 @@ footer { border-top: 1px solid var(--line); padding-block: 36px; color: var(--mu
 /* Violet emphasis word inside any section heading; .inline keeps it on the same line. */
 h2 em { font-style: normal; color: #b49fff; }
 h2 em.inline { display: inline; }
+.contact-topics { list-style: none; margin: 22px 0 26px; padding: 0; display: grid; gap: 14px; }
+.contact-topics li { color: var(--muted); padding-left: 22px; position: relative; line-height: 1.5; }
+.contact-topics li::before { content: ""; position: absolute; left: 0; top: .7em; width: 10px; height: 2px; background: #7a52f0; }
