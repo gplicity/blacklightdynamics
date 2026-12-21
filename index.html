@@ -10,18 +10,21 @@
 <nav id="main-nav" aria-label="Main navigation"><a href="index.html" aria-current="page">Home</a><a href="about.html">About</a><a href="products.html">Products</a><a href="contact.html">Contact</a></nav></div></header><main id="main"><section class="hero shell"><div class="hero-copy"><p class="eyebrow">CLOUD-FIRST RISK INTELLIGENCE</p><h1>Reveal what your cloud architecture is <em>hiding in plain sight.</em></h1><p class="lede">Black Light Dynamics makes unseen cloud risk visible. Our platform simulates how pressure moves through an architecture to show where systems may bend&mdash;and where they could break&mdash;under stated scenarios.</p><div class="actions"><a class="button" href="products.html">Explore our products</a><a class="text-link" href="about.html">About our approach</a></div></div>
 <svg class="hero-art" viewBox="-260 -260 520 520" role="img" aria-labelledby="pressure-title pressure-description" focusable="false">
   <title id="pressure-title">Seven-axis cloud pressure profile</title>
-  <desc id="pressure-description">An illustrative radar chart with axes for Demand, Capacity, Backlog, Latency, Retries, Cost, and Saturation.</desc>
+  <desc id="pressure-description">An illustrative radar chart with axes for Demand, Capacity, Backlog, Latency, Retries, Cost, and Saturation. The shape moves as pressure changes, and its edge turns from violet to red where pressure on an axis is highest.</desc>
   <defs>
-    <linearGradient id="pressure-light" x1="0" y1="0" x2=".85" y2="1">
+    <radialGradient id="pressure-light" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="215">
       <stop stop-color="#e0bcff"/>
-      <stop offset=".48" stop-color="#9972f4"/>
-      <stop offset="1" stop-color="#6845ef"/>
-    </linearGradient>
-    <linearGradient id="pressure-glass" x1=".1" y1="0" x2=".8" y2="1">
-      <stop stop-color="#af7cf7" stop-opacity=".52"/>
-      <stop offset=".56" stop-color="#7030ff" stop-opacity=".24"/>
-      <stop offset="1" stop-color="#7339ef" stop-opacity=".56"/>
-    </linearGradient>
+      <stop offset=".5" stop-color="#9972f4"/>
+      <stop offset=".74" stop-color="#b179e6"/>
+      <stop offset=".88" stop-color="#ff86a0"/>
+      <stop offset="1" stop-color="#ff5a6e"/>
+    </radialGradient>
+    <radialGradient id="pressure-glass" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="215">
+      <stop stop-color="#af7cf7" stop-opacity=".5"/>
+      <stop offset=".55" stop-color="#7030ff" stop-opacity=".26"/>
+      <stop offset=".8" stop-color="#c0407f" stop-opacity=".36"/>
+      <stop offset="1" stop-color="#ff5a6e" stop-opacity=".6"/>
+    </radialGradient>
     <marker id="pressure-point" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="8" refY="8">
       <circle cx="8" cy="8" r="7" fill="#a473ff" opacity=".28"/>
       <circle cx="8" cy="8" r="3.6" fill="#f6eeff"/>
