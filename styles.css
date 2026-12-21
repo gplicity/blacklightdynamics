@@ -320,3 +320,7 @@ footer { border-top: 1px solid var(--line); padding-block: 36px; color: var(--mu
   nav { gap: 42px; }
   nav a { font-size: 17px; }
 }
+
+/* Violet emphasis word inside any section heading; .inline keeps it on the same line. */
+h2 em { font-style: normal; color: #b49fff; }
+h2 em.inline { display: inline; }
