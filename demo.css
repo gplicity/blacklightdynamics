@@ -1,0 +1,82 @@
+/* Pressure walkthrough. Uses the site's own tokens from styles.css; no colors of its own
+   except the radar drawing colors already used by radar.js. */
+.demo { padding-bottom: var(--section-space); }
+.demo[hidden], .demo-app[hidden] { display: none; }
+
+.illustration {
+  margin: 0 0 28px;
+  padding: 14px 18px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--violet);
+  background: var(--panel);
+  color: var(--muted);
+  font-size: 15px;
+}
+.illustration strong { color: white; font-weight: 600; }
+
+.scenarios, .views { display: flex; flex-wrap: wrap; gap: 10px; }
+.scenarios { margin-bottom: 14px; }
+.views { margin: 22px 0 18px; }
+
+.demo button {
+  font: inherit;
+  font-size: 15px;
+  color: var(--muted);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 8px 18px;
+  cursor: pointer;
+  transition: color .2s, border-color .2s;
+}
+.demo button:hover { color: white; }
+.demo button:focus-visible { outline: 2px solid var(--violet); outline-offset: 3px; }
+.demo button[aria-pressed="true"] { color: white; border-color: var(--violet); }
+
+.scenario-text { color: var(--muted); max-width: 720px; margin: 0 0 22px; min-height: 3.2em; }
+
+.timebar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.timebar input { flex: 1 1 220px; min-width: 160px; accent-color: var(--violet); }
+.clock { color: white; min-width: 8.5em; text-align: right; }
+.story { min-height: 3.2em; margin: 14px 0 0; font-size: 18px; }
+
+.stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 28px;
+  align-items: center;
+  padding: 20px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+.big svg, .small svg { display: block; width: 100%; height: auto; }
+
+.readout { margin: 0; padding: 0; list-style: none; }
+.readout li { display: grid; grid-template-columns: 7.5em 1fr 2.6em; gap: 10px; align-items: center; padding: 7px 0; }
+.readout .name { color: white; }
+.readout .gloss { grid-column: 1 / -1; margin: -4px 0 0; color: var(--muted); font-size: 13px; }
+.readout .track { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; }
+.readout .fill { display: block; height: 100%; background: var(--violet); }
+.readout .num { color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
+.readout .title { grid-template-columns: 1fr; color: var(--muted); padding-bottom: 2px; }
+
+.key { text-align: center; color: var(--muted); font-size: 14px; margin: 14px 0 0; }
+.key span { display: inline-block; width: 22px; margin: 0 8px 4px 16px; vertical-align: middle; }
+.key .before { border-top: 2px dashed #8d88a0; }
+.key .after { border-top: 2px solid #a98cff; }
+.hint { text-align: center; color: var(--muted); font-size: 14px; margin: 6px 0 14px; }
+
+.small { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 12px; }
+.small button {
+  display: block;
+  width: 100%;
+  border-radius: 0;
+  padding: 12px 12px 8px;
+  text-align: center;
+}
+.small button span { display: block; color: white; margin-bottom: 4px; }
+
+@media (max-width: 760px) {
+  .stage { grid-template-columns: minmax(0, 1fr); }
+  .clock { text-align: left; }
+}
