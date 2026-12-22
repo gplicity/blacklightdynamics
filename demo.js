@@ -129,9 +129,24 @@
       return p[0].toFixed(1) + "," + p[1].toFixed(1);
     }).join(" ");
   }
+  // The same violet-to-red stops as the home page radar. The gradients are anchored to the radar's
+  // centre and radius, so the outline reddens where a value is pushed out toward the edge.
+  var radarCount = 0;
+  function gradients(id) {
+    var at = ' gradientUnits="userSpaceOnUse" cx="' + CX + '" cy="' + CY + '" r="' + R + '">';
+    return "<defs>" +
+      '<radialGradient id="' + id + '-line"' + at +
+        '<stop stop-color="#e0bcff"/><stop offset=".5" stop-color="#9972f4"/><stop offset=".74" stop-color="#b179e6"/>' +
+        '<stop offset=".88" stop-color="#ff86a0"/><stop offset="1" stop-color="#ff5a6e"/></radialGradient>' +
+      '<radialGradient id="' + id + '-glass"' + at +
+        '<stop stop-color="#af7cf7" stop-opacity=".5"/><stop offset=".55" stop-color="#7030ff" stop-opacity=".26"/>' +
+        '<stop offset=".8" stop-color="#c0407f" stop-opacity=".36"/><stop offset="1" stop-color="#ff5a6e" stop-opacity=".6"/></radialGradient>' +
+      "</defs>";
+  }
   function radar(title, start, now, minute) {
+    var id = "demo-radar-" + (radarCount++);
     var svg = '<svg viewBox="0 0 380 290" font-size="15" role="img" aria-label="' + title +
-      ": pressure shape at minute " + minute + '">';
+      ": pressure shape at minute " + minute + '">' + gradients(id);
     [1 / 3, 2 / 3, 1].forEach(function (ring) {
       svg += '<polygon points="' + points(AXES.map(function () { return ring; })) + '" fill="none" stroke="#2c2739"/>';
     });
@@ -142,7 +157,7 @@
       svg += '<text x="' + text[0] + '" y="' + (text[1] + 5) + '" text-anchor="' + anchor + '" fill="#aba6ba">' + axis[0] + "</text>";
     });
     svg += '<polygon points="' + points(start) + '" fill="none" stroke="#8d88a0" stroke-width="2" stroke-dasharray="6 5"/>';
-    svg += '<polygon points="' + points(now) + '" fill="#a98cff" fill-opacity="0.18" stroke="#a98cff" stroke-width="2"/>';
+    svg += '<polygon points="' + points(now) + '" fill="url(#' + id + '-glass)" stroke="url(#' + id + '-line)" stroke-width="2" stroke-linejoin="round"/>';
     return svg + "</svg>";
   }
 
