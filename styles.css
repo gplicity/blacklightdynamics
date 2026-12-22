@@ -217,6 +217,8 @@ body { overflow-x: clip; }
 .principles article { padding: clamp(22px,2.5vw,34px); }
 .principles article + article { border-left: 1px solid var(--line); }
 .team { grid-template-columns: repeat(2,1fr); }
+.team { align-content: start; }
+.portrait { display: block; width: 96px; height: 96px; border-radius: 50%; object-fit: cover; margin-bottom: 22px; border: 1px solid var(--line); }
 .principles h3 { font-size: 21px; letter-spacing: -.03em; font-weight: 550; }
 .rule { display: block; width: 28px; height: 2px; background: var(--violet); margin-bottom: 22px; }
 .closing { flex-direction: column; text-align: center; border-width: 1px 0 0; background-color: var(--bg); }
