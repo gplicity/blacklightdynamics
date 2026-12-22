@@ -178,8 +178,8 @@
     var html = '<li class="title">' + title + "</li>";
     AXES.forEach(function (axis, i) {
       var pct = Math.round(values[i] * 100);
-      html += '<li><span class="name">' + axis[0] + '</span><span class="track"><span class="fill" style="width:' + pct +
-        '%"></span></span><span class="num">' + pct + '</span><p class="gloss">' + axis[1] + "</p></li>";
+      html += '<li><span class="name">' + axis[0] + '</span><span class="track"><span class="fill" style="width:' + pct + '%;--v:' + Math.max(pct, 1) +
+        '"></span></span><span class="num">' + pct + '</span><p class="gloss">' + axis[1] + "</p></li>";
     });
     return html;
   }

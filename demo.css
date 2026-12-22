@@ -68,7 +68,12 @@
 .readout .name { color: white; }
 .readout .gloss { grid-column: 1 / -1; margin: -4px 0 0; color: var(--muted); font-size: 13px; }
 .readout .track { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; }
-.readout .fill { display: block; height: 100%; background: var(--violet); }
+/* Same violet-to-red stops as the home radar's edge. The gradient spans the whole track
+   (background-size divides by the fill's own percentage), so a bar reddens as its value rises. */
+.readout .fill {
+  display: block; height: 100%;
+  background: linear-gradient(90deg, var(--violet) 0, #9972f4 50%, #b179e6 74%, #ff86a0 88%, #ff5a6e 100%) 0 0 / calc(10000% / var(--v)) 100% no-repeat;
+}
 .readout .num { color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
 .readout .title { grid-template-columns: 1fr; color: var(--muted); padding-bottom: 2px; }
 
