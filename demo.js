@@ -47,8 +47,8 @@
         "Traffic eases a little.", "The hot slice slowly recovers.", "Back to a calmer shape."
       ],
       parts: [
-        [[0, [.35, .60, .03, .10, .03, .20, .20]], [6, [.55, .60, .10, .15, .05, .25, .30]], [9, [.60, .60, .30, .25, .10, .30, .40]], [11, [.40, .60, .15, .15, .05, .25, .25]]],
-        [[0, [.35, .55, .03, .15, .03, .20, .25]], [4, [.45, .55, .08, .35, .10, .25, .40]], [7, [.65, .55, .20, .60, .35, .45, .70]], [11, [.45, .55, .10, .35, .15, .30, .40]]],
+        [[0, [.30, .60, .03, .10, .03, .20, .20]], [6, [.55, .60, .10, .15, .05, .25, .30]], [9, [.60, .60, .30, .25, .10, .30, .40]], [11, [.40, .60, .15, .15, .05, .25, .25]]],
+        [[0, [.30, .55, .03, .15, .03, .20, .25]], [4, [.45, .55, .08, .35, .10, .25, .40]], [7, [.65, .55, .20, .60, .35, .45, .70]], [11, [.45, .55, .10, .35, .15, .30, .40]]],
         [[0, [.30, .50, .02, .15, .03, .25, .25]], [3, [.40, .50, .05, .45, .10, .30, .60]], [6, [.50, .50, .10, .85, .35, .45, .95]], [9, [.55, .50, .10, .80, .45, .50, .95]], [11, [.35, .50, .05, .45, .15, .30, .55]]]
       ]
     },
@@ -148,8 +148,8 @@
 
   var $ = function (sel) { return app.querySelector(sel); };
   var scenarioBox = $(".scenarios"), viewBox = $(".views"), smallBox = $(".small");
-  var slider = $("input"), playBtn = $(".play"), clock = $(".clock");
-  var state = { scenario: 0, view: 0, timer: null };
+  var slider = $(".timebar input"), playBtn = $(".play"), clock = $(".clock");
+  var state = { scenario: 0, view: 0, timer: null, breakpoints: [], seq: 0 };
 
   function button(label, pressed, onClick) {
     var b = document.createElement("button");
@@ -165,7 +165,7 @@
     scenarioBox.innerHTML = "";
     SCENARIOS.forEach(function (s, i) {
       scenarioBox.appendChild(button(s.name, i === state.scenario, function () {
-        state.scenario = i; stop(); slider.value = 0; buildControls(); show();
+        state.scenario = i; stop(); slider.value = 0; scanAll(); renderEvents(); renderMarks(); buildControls(); show();
       }));
     });
     viewBox.innerHTML = "";
@@ -204,6 +204,7 @@
       b.addEventListener("click", function () { state.view = i + 1; buildControls(); show(); });
       smallBox.appendChild(b);
     });
+    updateLive(minute);
   }
 
   function stop() {
@@ -223,7 +224,8 @@
     if (Number(slider.value) === MINUTES - 1) { slider.value = 0; show(); }
     playBtn.textContent = "Pause";
     state.timer = setInterval(function () {
-      if (step(1) === MINUTES - 1) stop();
+      var next = step(1);
+      if (next === MINUTES - 1 || firedAt(next).length) stop();
     }, 1100);
   });
   $(".step-forward").addEventListener("click", function () { stop(); step(1); });
@@ -231,6 +233,199 @@
   slider.addEventListener("input", function () { stop(); show(); });
   slider.max = MINUTES - 1;
 
+  // ---- Reading values: scope 0 is the whole architecture, 1..3 are the parts ----
+  function valueAt(scenario, scope, axis, minute) {
+    if (scope > 0) return scenario.rows[scope - 1][minute][axis];
+    return Math.max.apply(null, scenario.rows.map(function (r) { return r[minute][axis]; }));
+  }
+  // "Highest axis": the stand-in for an overall pressure score.
+  // Capacity is what a part can absorb, not strain, so it is left out of "highest axis".
+  var CAPACITY = 1;
+  function strainAxes() {
+    var list = [];
+    for (var i = 0; i < ROW; i++) if (i !== CAPACITY) list.push(i);
+    return list;
+  }
+  function highest(scenario, scope, minute) {
+    return Math.max.apply(null, strainAxes().map(function (i) { return valueAt(scenario, scope, i, minute); }));
+  }
+  function leadAxis(scenario, scope, minute) {
+    return strainAxes().reduce(function (lead, i) {
+      return valueAt(scenario, scope, i, minute) > valueAt(scenario, scope, lead, minute) ? i : lead;
+    });
+  }
+  // Compare in whole percent, the way the page shows values.
+  function percent(v) { return Math.round(v * 100); }
+  function series(fn) {
+    var out = [];
+    for (var m = 0; m < MINUTES; m++) out.push(fn(m));
+    return out;
+  }
+  function firstAtLeast(values, level) {
+    for (var m = 0; m < values.length; m++) if (percent(values[m]) >= percent(level)) return m;
+    return -1;
+  }
+
+  // ---- Where pressure starts ----
+  function recoveryMinute(peaks) {
+    var top = 0;
+    for (var m = 1; m < peaks.length; m++) if (peaks[m] > peaks[top]) top = m;
+    if (top > MINUTES - 3 || peaks[top] <= 0.45) return -1;
+    for (var t = top + 2; t < peaks.length; t++) {
+      if (peaks[t] < peaks[top] - 0.12 && peaks[t] < peaks[t - 1]) return t;
+    }
+    return -1;
+  }
+  function incidents(scenario) {
+    var top = series(function (m) { return highest(scenario, 0, m); });
+    function axis(i) { return series(function (m) { return valueAt(scenario, 0, i, m); }); }
+    return [
+      ["Pressure onset", "The highest axis reaches 40%", firstAtLeast(top, 0.40)],
+      ["Backlog building", "Waiting work reaches 45%", firstAtLeast(axis(2), 0.45)],
+      ["Amplification began", "Retries reach 30%", firstAtLeast(axis(4), 0.30)],
+      ["Latency breach", "Latency reaches 70%", firstAtLeast(axis(3), 0.70)],
+      ["Saturation emerged", "Saturation reaches 75%", firstAtLeast(axis(6), 0.75)],
+      ["Critical pressure", "The highest axis reaches 80%", firstAtLeast(top, 0.80)],
+      ["Recovery began", "Pressure has fallen well below its peak and is still falling", recoveryMinute(top)]
+    ].sort(function (a, b) {
+      if ((a[2] < 0) !== (b[2] < 0)) return a[2] < 0 ? 1 : -1;
+      return a[2] - b[2];
+    });
+  }
+  function spread(scenario) {
+    return PARTS.map(function (part, i) {
+      var minute = firstAtLeast(series(function (m) { return highest(scenario, i + 1, m); }), 0.40);
+      return [part, minute, minute < 0 ? -1 : leadAxis(scenario, i + 1, minute)];
+    }).sort(function (a, b) {
+      if ((a[1] < 0) !== (b[1] < 0)) return a[1] < 0 ? 1 : -1;
+      return a[1] - b[1];
+    });
+  }
+  function jumpTo(minute) { stop(); slider.value = minute; show(); }
+
+  function renderEvents() {
+    var scenario = SCENARIOS[state.scenario], html = "";
+    incidents(scenario).forEach(function (e) {
+      html += e[2] < 0
+        ? '<li class="none"><span>' + e[0] + '</span><em>not reached</em><p>' + e[1] + "</p></li>"
+        : '<li><button type="button" data-minute="' + e[2] + '"><span>' + e[0] + "</span><em>minute " + e[2] + "</em></button><p>" + e[1] + "</p></li>";
+    });
+    $(".events").innerHTML = html;
+    html = "";
+    spread(scenario).forEach(function (p) {
+      html += p[1] < 0
+        ? '<li class="none"><span>' + p[0] + "</span><em>not reached</em></li>"
+        : '<li><button type="button" data-minute="' + p[1] + '"><span>' + p[0] + "</span><em>minute " + p[1] +
+          " &middot; " + AXES[p[2]][0] + " leads</em></button></li>";
+    });
+    $(".spread").innerHTML = html;
+  }
+
+  // ---- Breakpoints ----
+  var SCOPES = ["Whole architecture"].concat(PARTS);
+  var OPS = ["\u2265", "\u2264", ">", "<"];
+  function holds(op, v, level) {
+    v = percent(v); level = percent(level);
+    return op === "\u2265" ? v >= level : op === "\u2264" ? v <= level : op === ">" ? v > level : v < level;
+  }
+  function scan(bp) {
+    var scenario = SCENARIOS[state.scenario], fires = [], prev = false;
+    for (var m = 0; m < MINUTES; m++) {
+      var now = holds(bp.op, valueAt(scenario, bp.scope, bp.axis, m), bp.level);
+      if (bp.trigger === "level" ? now : now && !prev) fires.push(m);
+      prev = now;
+    }
+    bp.fires = fires;
+  }
+  function scanAll() { state.breakpoints.forEach(function (bp) { if (bp.enabled) scan(bp); else bp.fires = []; }); }
+  function firedAt(minute) {
+    return state.breakpoints.filter(function (bp) { return bp.enabled && bp.fires.indexOf(minute) !== -1; });
+  }
+  function describe(bp) {
+    return SCOPES[bp.scope] + " \u00b7 " + AXES[bp.axis][0] + " " + bp.op + " " + Math.round(bp.level * 100) + "%";
+  }
+  function options(list, selected) {
+    return list.map(function (label, i) {
+      return '<option value="' + i + '"' + (i === selected ? " selected" : "") + ">" + label + "</option>";
+    }).join("");
+  }
+  function renderBreakpoints() {
+    var html = "";
+    state.breakpoints.forEach(function (bp) {
+      html += '<li data-id="' + bp.id + '"><label class="on"><input type="checkbox" data-f="enabled"' + (bp.enabled ? " checked" : "") +
+        '><span>On</span></label>' +
+        '<select data-f="scope" aria-label="Part">' + options(SCOPES, bp.scope) + "</select>" +
+        '<select data-f="axis" aria-label="Axis">' + options(AXES.map(function (a) { return a[0]; }), bp.axis) + "</select>" +
+        '<select data-f="op" aria-label="Condition">' + OPS.map(function (o) { return '<option' + (o === bp.op ? " selected" : "") + ">" + o + "</option>"; }).join("") + "</select>" +
+        '<input type="number" data-f="level" min="0" max="100" step="5" value="' + Math.round(bp.level * 100) + '" aria-label="Level in percent"><span>%</span>' +
+        '<select data-f="trigger" aria-label="When">' +
+        '<option value="cross"' + (bp.trigger === "cross" ? " selected" : "") + '>the first time</option>' +
+        '<option value="level"' + (bp.trigger === "level" ? " selected" : "") + '>every minute</option></select>' +
+        '<span class="now"></span><button type="button" data-act="remove">Remove</button></li>';
+    });
+    $(".bps").innerHTML = html || '<li class="none">No breakpoints yet.</li>';
+    renderMarks();
+    updateLive(Number(slider.value));
+  }
+  function renderMarks() {
+    var seen = {}, html = "";
+    state.breakpoints.forEach(function (bp) {
+      if (bp.enabled) bp.fires.forEach(function (m) { seen[m] = true; });
+    });
+    Object.keys(seen).forEach(function (m) {
+      html += '<span style="left:calc(8px + (100% - 16px) * ' + (m / (MINUTES - 1)).toFixed(4) + ')"></span>';
+    });
+    $(".marks").innerHTML = html;
+  }
+  function updateLive(minute) {
+    var scenario = SCENARIOS[state.scenario];
+    var rows = app.querySelectorAll(".bps li[data-id]");
+    state.breakpoints.forEach(function (bp, i) {
+      var now = valueAt(scenario, bp.scope, bp.axis, minute);
+      rows[i].querySelector(".now").textContent = "now " + Math.round(now * 100) + "%";
+      rows[i].classList.toggle("met", bp.enabled && holds(bp.op, now, bp.level));
+    });
+    var fired = firedAt(minute), banner = $(".bp-banner");
+    banner.hidden = fired.length === 0;
+    banner.textContent = fired.length ? "Breakpoint at minute " + minute + ": " + fired.map(function (bp) {
+      return describe(bp) + " (now " + Math.round(valueAt(scenario, bp.scope, bp.axis, minute) * 100) + "%)";
+    }).join("; ") : "";
+  }
+  function addBreakpoint() {
+    state.breakpoints.push({ id: ++state.seq, enabled: true, scope: 0, axis: 3, op: "\u2265", level: 0.70, trigger: "cross", fires: [] });
+    scanAll();
+    renderBreakpoints();
+  }
+  function editBreakpoint(id, field, control) {
+    var bp = state.breakpoints.filter(function (b) { return b.id === id; })[0];
+    if (!bp) return;
+    if (field === "enabled") bp.enabled = control.checked;
+    else if (field === "op" || field === "trigger") bp[field] = control.value;
+    else if (field === "level") bp.level = Math.min(100, Math.max(0, Number(control.value) || 0)) / 100;
+    else bp[field] = Number(control.value);
+    scanAll();
+    renderMarks();
+    updateLive(Number(slider.value));
+  }
+  var bpList = $(".bps");
+  bpList.addEventListener("change", function (event) {
+    var row = event.target.closest("li[data-id]");
+    if (row && event.target.dataset.f) editBreakpoint(Number(row.dataset.id), event.target.dataset.f, event.target);
+  });
+  bpList.addEventListener("click", function (event) {
+    if (event.target.dataset.act !== "remove") return;
+    var id = Number(event.target.closest("li").dataset.id);
+    state.breakpoints = state.breakpoints.filter(function (b) { return b.id !== id; });
+    renderBreakpoints();
+  });
+  $(".bp-add").addEventListener("click", addBreakpoint);
+  app.addEventListener("click", function (event) {
+    var jump = event.target.closest("[data-minute]");
+    if (jump) jumpTo(Number(jump.dataset.minute));
+  });
+
+  renderBreakpoints();
+  renderEvents();
   buildControls();
   show();
   app.hidden = false;
