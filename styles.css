@@ -8,6 +8,7 @@
   --muted: #aaa9b5;
   --section-space: clamp(40px, 5vw, 72px);
   --display: "Times New Roman", Times, serif;
+  --sans: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
 }
 @supports not (scrollbar-gutter: stable) {
   html { overflow-y: scroll; }
@@ -17,7 +18,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: #f5f4fa;
-  font: 16px/1.6 "Segoe UI", system-ui, sans-serif;
+  font: 16px/1.6 var(--sans);
   -webkit-font-smoothing: antialiased;
 }
 .shell { width: min(1104px, 86%); margin-inline: auto; }
@@ -94,7 +95,7 @@ h1 em { display: block; font-style: normal; color: #b49fff; }
   font-size: clamp(40px,4.2vw,62px);
 }
 .eyebrow, .status, .product-category {
-  font: 500 12px/1.5 "Segoe UI", sans-serif;
+  font: 500 12px/1.5 var(--sans);
   letter-spacing: .15em;
   color: var(--violet);
   margin-bottom: 14px;
@@ -157,7 +158,7 @@ body { overflow-x: clip; }
 }
 .radar-labels text {
   fill: #c9c2dc;
-  font-family: "Segoe UI", sans-serif;
+  font-family: var(--sans);
   font-size: 14px;
   font-weight: 500;
   letter-spacing: .03em;
@@ -221,7 +222,8 @@ body { overflow-x: clip; }
 footer { border-top: 1px solid var(--line); padding-block: 36px; color: var(--muted); font-size: 14px; }
 .footer-inner strong { color: white; letter-spacing: .12em; font-size: 12px; }
 .footer-inner p { margin: 6px 0 0; }
-.footer-links { display: flex; gap: 24px; }
+.footer-links { display: flex; gap: 8px 24px; }
+.footer-inner a, .contact-email { display: inline-block; padding-block: 11px; }
 
 @media (max-width: 900px) {
   .hero, .contact-page, .feature-card, .product-intro, .split, .principles { grid-template-columns: minmax(0, 1fr); gap: 28px; }
@@ -283,7 +285,7 @@ footer { border-top: 1px solid var(--line); padding-block: 36px; color: var(--mu
 
 /* MOCKUP: key under the radar chart */
 .hero-chart { margin: 0; }
-.chart-key { max-width: 520px; margin: 10px auto 0; font-family: "Segoe UI", sans-serif; }
+.chart-key { max-width: 520px; margin: 10px auto 0; font-family: var(--sans); }
 .pressure-scale { display: flex; align-items: center; gap: 10px; justify-content: center; font-size: 12px; letter-spacing: .04em; color: var(--muted); }
 .pressure-scale i { width: 120px; height: 6px; border-radius: 3px; background: linear-gradient(90deg, #7a52f0, #b179e6 55%, #ff5a6e); }
 .chart-key dl { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 28px; margin: 18px 0 0; }
