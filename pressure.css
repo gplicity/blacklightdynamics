@@ -539,3 +539,9 @@
 }
 .estate:has(#eplay:target) .c5 .stage > :nth-child(3) { animation-name: e5c3; animation-duration: 12.0s; animation-timing-function: linear; animation-fill-mode: forwards; }
 @media (max-width: 650px) { .estate-grid { grid-template-columns: repeat(2, 1fr); } .cell::after { display: none !important; } }
+
+/* Desktop: start the demo column at the same left edge as the rest of the page. */
+@media (min-width: 901px) {
+  .pressure-example { width: min(1104px, 86%); margin-inline: auto; padding: 0; }
+  .pressure-example section { margin: 0; }
+}
