@@ -232,7 +232,7 @@
 /* Products: intro text and note read left-aligned; the two radars are kept well apart. */
 .pressure-example section > h2,
 .pressure-example section > p { text-align: left; }
-.radars { gap: 56px; }
+.radars { gap: 8px 56px; }
 
 /* Products radars: axis labels warm from grey toward red as their own axis nears the outer ring, like the home page. */
 @property --c0 { syntax: "<color>"; inherits: true; initial-value: #c9c2dc; }
