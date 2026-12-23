@@ -13,71 +13,71 @@
         <h2>Failure has a <em>shape</em></h2>
         <p>Failure rarely arrives all at once. It builds as pressure across several parts of a system, and that pressure has a shape.</p>
         <p>A single score hides how a system is struggling. Cascade is designed to simulate scenarios and keep the shape: demand, capacity, backlog, latency, retries, cost and saturation, each in its own terms. A component can be busy and still healthy. Pressure appears when work stops being absorbed cleanly.</p>
-        <p>A scenario is a pressure experiment applied to an architecture, such as a burst, a ramp or a retry storm. Press Play to watch one unfold, one minute at a time.</p>
+        <p>A scenario is a pressure experiment applied to an architecture, such as a burst, a ramp or a retry storm. Press Play to watch one unfold, one moment at a time.</p>
         <div class="pressure-player">
           <div class="timeline" id="play">
             <div class="frame" id="m0">
-              <p class="clock">Minute 0 of 10</p>
+              <p class="clock">Moment 0 of 10</p>
               <p class="ticks"><a href="#m0">0</a><a href="#m1">1</a><a href="#m2">2</a><a href="#m3">3</a><a href="#m4">4</a><a href="#m5">5</a><a href="#m6">6</a><a href="#m7">7</a><a href="#m8">8</a><a href="#m9">9</a><a href="#m10">10</a></p>
               <p class="controls"><a href="#m0" aria-disabled="true" tabindex="-1">Back</a><a href="#play">Play</a><a href="#m0">Pause</a><a href="#m1">Step</a></p>
               <p class="story">Quiet start.</p>
             </div>
             <div class="frame" id="m1">
-              <p class="clock">Minute 1 of 10</p>
+              <p class="clock">Moment 1 of 10</p>
               <p class="ticks"><a href="#m0">0</a><a href="#m1">1</a><a href="#m2">2</a><a href="#m3">3</a><a href="#m4">4</a><a href="#m5">5</a><a href="#m6">6</a><a href="#m7">7</a><a href="#m8">8</a><a href="#m9">9</a><a href="#m10">10</a></p>
               <p class="controls"><a href="#m0">Back</a><a href="#play">Play</a><a href="#m1">Pause</a><a href="#m2">Step</a></p>
               <p class="story">Traffic begins to climb.</p>
             </div>
             <div class="frame" id="m2">
-              <p class="clock">Minute 2 of 10</p>
+              <p class="clock">Moment 2 of 10</p>
               <p class="ticks"><a href="#m0">0</a><a href="#m1">1</a><a href="#m2">2</a><a href="#m3">3</a><a href="#m4">4</a><a href="#m5">5</a><a href="#m6">6</a><a href="#m7">7</a><a href="#m8">8</a><a href="#m9">9</a><a href="#m10">10</a></p>
               <p class="controls"><a href="#m1">Back</a><a href="#play">Play</a><a href="#m2">Pause</a><a href="#m3">Step</a></p>
               <p class="story">The queue worker falls behind.</p>
             </div>
             <div class="frame" id="m3">
-              <p class="clock">Minute 3 of 10</p>
+              <p class="clock">Moment 3 of 10</p>
               <p class="ticks"><a href="#m0">0</a><a href="#m1">1</a><a href="#m2">2</a><a href="#m3">3</a><a href="#m4">4</a><a href="#m5">5</a><a href="#m6">6</a><a href="#m7">7</a><a href="#m8">8</a><a href="#m9">9</a><a href="#m10">10</a></p>
               <p class="controls"><a href="#m2">Back</a><a href="#play">Play</a><a href="#m3">Pause</a><a href="#m4">Step</a></p>
               <p class="story">Work is piling up in the queue.</p>
             </div>
             <div class="frame" id="m4">
-              <p class="clock">Minute 4 of 10</p>
+              <p class="clock">Moment 4 of 10</p>
               <p class="ticks"><a href="#m0">0</a><a href="#m1">1</a><a href="#m2">2</a><a href="#m3">3</a><a href="#m4">4</a><a href="#m5">5</a><a href="#m6">6</a><a href="#m7">7</a><a href="#m8">8</a><a href="#m9">9</a><a href="#m10">10</a></p>
               <p class="controls"><a href="#m3">Back</a><a href="#play">Play</a><a href="#m4">Pause</a><a href="#m5">Step</a></p>
               <p class="story">More workers are added.</p>
             </div>
             <div class="frame" id="m5">
-              <p class="clock">Minute 5 of 10</p>
+              <p class="clock">Moment 5 of 10</p>
               <p class="ticks"><a href="#m0">0</a><a href="#m1">1</a><a href="#m2">2</a><a href="#m3">3</a><a href="#m4">4</a><a href="#m5">5</a><a href="#m6">6</a><a href="#m7">7</a><a href="#m8">8</a><a href="#m9">9</a><a href="#m10">10</a></p>
               <p class="controls"><a href="#m4">Back</a><a href="#play">Play</a><a href="#m5">Pause</a><a href="#m6">Step</a></p>
               <p class="story">The queue starts to drain, and more calls reach the database.</p>
             </div>
             <div class="frame" id="m6">
-              <p class="clock">Minute 6 of 10</p>
+              <p class="clock">Moment 6 of 10</p>
               <p class="ticks"><a href="#m0">0</a><a href="#m1">1</a><a href="#m2">2</a><a href="#m3">3</a><a href="#m4">4</a><a href="#m5">5</a><a href="#m6">6</a><a href="#m7">7</a><a href="#m8">8</a><a href="#m9">9</a><a href="#m10">10</a></p>
               <p class="controls"><a href="#m5">Back</a><a href="#play">Play</a><a href="#m6">Pause</a><a href="#m7">Step</a></p>
               <p class="story">The database is getting busy.</p>
             </div>
             <div class="frame" id="m7">
-              <p class="clock">Minute 7 of 10</p>
+              <p class="clock">Moment 7 of 10</p>
               <p class="ticks"><a href="#m0">0</a><a href="#m1">1</a><a href="#m2">2</a><a href="#m3">3</a><a href="#m4">4</a><a href="#m5">5</a><a href="#m6">6</a><a href="#m7">7</a><a href="#m8">8</a><a href="#m9">9</a><a href="#m10">10</a></p>
               <p class="controls"><a href="#m6">Back</a><a href="#play">Play</a><a href="#m7">Pause</a><a href="#m8">Step</a></p>
               <p class="story">The queue is nearly clear. The pressure is now in the database.</p>
             </div>
             <div class="frame" id="m8">
-              <p class="clock">Minute 8 of 10</p>
+              <p class="clock">Moment 8 of 10</p>
               <p class="ticks"><a href="#m0">0</a><a href="#m1">1</a><a href="#m2">2</a><a href="#m3">3</a><a href="#m4">4</a><a href="#m5">5</a><a href="#m6">6</a><a href="#m7">7</a><a href="#m8">8</a><a href="#m9">9</a><a href="#m10">10</a></p>
               <p class="controls"><a href="#m7">Back</a><a href="#play">Play</a><a href="#m8">Pause</a><a href="#m9">Step</a></p>
               <p class="story">Traffic eases, but the database is still catching up.</p>
             </div>
             <div class="frame" id="m9">
-              <p class="clock">Minute 9 of 10</p>
+              <p class="clock">Moment 9 of 10</p>
               <p class="ticks"><a href="#m0">0</a><a href="#m1">1</a><a href="#m2">2</a><a href="#m3">3</a><a href="#m4">4</a><a href="#m5">5</a><a href="#m6">6</a><a href="#m7">7</a><a href="#m8">8</a><a href="#m9">9</a><a href="#m10">10</a></p>
               <p class="controls"><a href="#m8">Back</a><a href="#play">Play</a><a href="#m9">Pause</a><a href="#m10">Step</a></p>
               <p class="story">The database is recovering.</p>
             </div>
             <div class="frame" id="m10">
-              <p class="clock">Minute 10 of 10</p>
+              <p class="clock">Moment 10 of 10</p>
               <p class="ticks"><a href="#m0">0</a><a href="#m1">1</a><a href="#m2">2</a><a href="#m3">3</a><a href="#m4">4</a><a href="#m5">5</a><a href="#m6">6</a><a href="#m7">7</a><a href="#m8">8</a><a href="#m9">9</a><a href="#m10">10</a></p>
               <p class="controls"><a href="#m9">Back</a><a href="#m0">Start over</a><a href="#m10">Pause</a><a href="#m10" aria-disabled="true" tabindex="-1">Step</a></p>
               <p class="story">Calmer, though not back to where it started.</p>
@@ -101,7 +101,7 @@
               <p class="name">Database</p>
             </div>
           </div>
-          <p class="key"><span class="before"></span>At the start <span class="after"></span>At this minute</p>
+          <p class="key"><span class="before"></span>At the start <span class="after"></span>At this moment</p>
         </div>
         <p class="note">Illustration only. These shapes are made up to show the idea. They are not Cascade results or screens.</p>
       </section>

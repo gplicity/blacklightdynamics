@@ -146,7 +146,7 @@
   function radar(title, start, now, minute) {
     var id = "demo-radar-" + (radarCount++);
     var svg = '<svg viewBox="0 0 380 290" font-size="15" role="img" aria-label="' + title +
-      ": pressure shape at minute " + minute + '">' + gradients(id);
+      ": pressure shape at moment " + minute + '">' + gradients(id);
     [1 / 3, 2 / 3, 1].forEach(function (ring) {
       svg += '<polygon points="' + points(AXES.map(function () { return ring; })) + '" fill="none" stroke="#2c2739"/>';
     });
@@ -202,12 +202,12 @@
   function show() {
     var scenario = SCENARIOS[state.scenario], minute = Number(slider.value);
     $(".scenario-text").textContent = scenario.text;
-    clock.textContent = "Minute " + minute + " of " + (MINUTES - 1);
+    clock.textContent = "Moment " + minute + " of " + (MINUTES - 1);
     $(".story").textContent = scenario.story[minute];
 
     var series = seriesFor(scenario, state.view), title = viewNames()[state.view];
     $(".big").innerHTML = radar(title, series[0], series[minute], minute);
-    $(".readout").innerHTML = readout(series[minute], title + " at minute " + minute);
+    $(".readout").innerHTML = readout(series[minute], title + " at moment " + minute);
 
     smallBox.innerHTML = "";
     PARTS.forEach(function (part, i) {
@@ -375,7 +375,7 @@
         '<input type="number" data-f="level" min="0" max="100" step="5" value="' + Math.round(bp.level * 100) + '" aria-label="Level in percent"><span>%</span>' +
         '<select data-f="trigger" aria-label="When">' +
         '<option value="cross"' + (bp.trigger === "cross" ? " selected" : "") + '>the first time</option>' +
-        '<option value="level"' + (bp.trigger === "level" ? " selected" : "") + '>every minute</option></select>' +
+        '<option value="level"' + (bp.trigger === "level" ? " selected" : "") + '>every moment</option></select>' +
         '<span class="now"></span><button type="button" data-act="remove">Remove</button></li>';
     });
     $(".bps").innerHTML = html || '<li class="none">No breakpoints yet.</li>';
@@ -402,7 +402,7 @@
     });
     var fired = firedAt(minute), banner = $(".bp-banner");
     banner.hidden = fired.length === 0;
-    banner.textContent = fired.length ? "Breakpoint at minute " + minute + ": " + fired.map(function (bp) {
+    banner.textContent = fired.length ? "Breakpoint at moment " + minute + ": " + fired.map(function (bp) {
       return describe(bp) + " (now " + Math.round(valueAt(scenario, bp.scope, bp.axis, minute) * 100) + "%)";
     }).join("; ") : "";
   }
