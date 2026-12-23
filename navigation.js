@@ -24,3 +24,10 @@
   window.matchMedia("(max-width: 650px)").addEventListener("change", () => setOpen(false));
   toggle.hidden = false;
 })();
+
+(function () {
+  const first = 2026;
+  const last = new Date().getFullYear();
+  const years = last > first ? first + "\u2013" + last : String(first);
+  document.querySelectorAll("[data-copyright-years]").forEach(el => { el.textContent = years; });
+})();
