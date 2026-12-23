@@ -162,7 +162,7 @@ body { overflow-x: clip; }
 .radar-labels text {
   fill: #c9c2dc;
   font-family: var(--sans);
-  font-size: 14px;
+  font-size: 19px;
   font-weight: 500;
   letter-spacing: .03em;
   dominant-baseline: middle;
