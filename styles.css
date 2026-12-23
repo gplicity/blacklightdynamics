@@ -379,3 +379,28 @@ h1 em.inline { display: inline; }
 footer .copyright { margin-top: 6px; font-size: 13px; }
 
 .footer-inner a.social { display: inline-flex; align-items: center; padding: 11px; margin: -11px; }
+
+/* Relief-to-load illustration beside the "Why Cascade" statement: rows = components, columns = time. */
+.relief { margin: 0; min-width: 0; }
+.relief-grid { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 3px 10px; align-items: center; }
+.relief-label { font-size: 11px; color: var(--muted); white-space: nowrap; }
+.relief-row { display: grid; grid-template-columns: repeat(24, 1fr); gap: 2px; }
+.relief-cell { height: 17px; border-radius: 2px; background-color: #1d1c27; transition: background-color .3s ease; }
+.relief-cell.now { box-shadow: inset 0 0 0 1px rgb(255 255 255 / .45); }
+.relief-event { grid-column: 2; position: relative; height: 16px; font-size: 11px; color: var(--muted); }
+.relief-event span { position: absolute; left: var(--at); transform: translateX(-50%); white-space: nowrap; opacity: 0; transition: opacity .3s ease; }
+.relief-event span.on { opacity: 1; }
+.relief-bar { height: 6px; margin-top: 10px; border-radius: 3px; background: linear-gradient(90deg, #1d1c27, #c9c2dc 40%, #e9a3ba 70%, #f995aa); border: 1px solid var(--line); }
+.relief-scale { display: flex; justify-content: space-between; margin-top: 4px; font-size: 11px; color: var(--muted); }
+.relief-status { margin-top: 12px; min-height: 1.4em; font-size: 14px; color: #fff; }
+.relief figcaption { margin-top: 4px; font-size: 11px; color: var(--muted); }
+@media (min-width: 901px) {
+  /* Keep the heading full width; paragraphs left, heatmap right. */
+  .split-visual { grid-template-columns: minmax(0, 1fr) 340px; column-gap: clamp(28px, 4vw, 56px); row-gap: 0; align-items: start; }
+  .split-visual > div { display: contents; }
+  .split-visual > div > .eyebrow { grid-column: 1 / -1; grid-row: 1; }
+  .split-visual > div > h2 { grid-column: 1 / -1; grid-row: 2; }
+  .split-visual > div > p:not(.eyebrow) { grid-column: 1; }
+  .split-visual > .relief { grid-column: 2; grid-row: 3 / span 3; align-self: center; margin-top: 18px; }
+}
+@media (max-width: 900px) { .relief { margin-top: 16px; } }
