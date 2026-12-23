@@ -48,6 +48,7 @@
 .controls a { min-width: 88px; padding: 7px 14px; border: 1px solid var(--violet); border-radius: 999px; text-align: center; text-decoration: none; font-size: 16px; color: #ffffff; }
 .controls a:nth-of-type(2), .controls a:nth-of-type(3) { background: var(--violet); }
 .controls a:nth-of-type(3) { display: none; }
+.controls a[aria-disabled="true"] { pointer-events: none; }
 .timeline:target .controls a:nth-of-type(2) { display: none; }
 .timeline:target .controls a:nth-of-type(3) { display: inline-block; }
 .frame:nth-child(1) .controls a:nth-of-type(1), .frame:nth-child(11) .controls a:nth-of-type(4) { opacity: 0.35; }
