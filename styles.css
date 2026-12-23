@@ -356,3 +356,5 @@ main { flex: 1 0 auto; }
 .products-hero .product-lead { margin-bottom: 32px; }
 h1 em.inline { display: inline; }
 footer .copyright { margin-top: 6px; font-size: 13px; }
+
+.footer-inner a.social { display: inline-flex; align-items: center; padding: 11px; margin: -11px; }
