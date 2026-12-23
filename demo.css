@@ -1,5 +1,5 @@
 /* Pressure walkthrough. Uses the site's own tokens from styles.css; no colors of its own
-   except the radar drawing colors already used by radar.js. */
+   except the radar drawing colors. */
 .demo { padding-bottom: var(--section-space); }
 .demo[hidden], .demo-app[hidden] { display: none; }
 
