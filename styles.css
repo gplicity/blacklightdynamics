@@ -172,12 +172,28 @@ body { overflow-x: clip; }
   stroke-linejoin: round;
 }
 
+/* Each axis label warms toward red as its own vertex nears the outer ring, in step with the shape. */
+@keyframes label-demand { 0%, 100% { fill: #fd91a5; } 16.67% { fill: #c9c2dc; } 33.33% { fill: #e0adc4; } 50% { fill: #ff8fa3; } 66.67% { fill: #c9c2dc; } 83.33% { fill: #d3b9d2; } }
+@keyframes label-capacity { 0%, 100% { fill: #c9c2dc; } 16.67% { fill: #f896ab; } 33.33% { fill: #ff8fa3; } 50% { fill: #c9c2dc; } 66.67% { fill: #d0bcd5; } 83.33% { fill: #c9c2dc; } }
+@keyframes label-backlog { 0%, 100% { fill: #f19cb1; } 16.67% { fill: #c9c2dc; } 33.33% { fill: #c9c2dc; } 50% { fill: #fd91a5; } 66.67% { fill: #ff8fa3; } 83.33% { fill: #c9c2dc; } }
+@keyframes label-latency { 0%, 100% { fill: #c9c2dc; } 16.67% { fill: #ff8fa3; } 33.33% { fill: #c9c2dc; } 50% { fill: #c9c2dc; } 66.67% { fill: #ef9eb3; } 83.33% { fill: #dbb1c9; } }
+@keyframes label-retries { 0%, 100% { fill: #c9c2dc; } 16.67% { fill: #dbb1c9; } 33.33% { fill: #ff8fa3; } 50% { fill: #ddafc6; } 66.67% { fill: #c9c2dc; } 83.33% { fill: #f697ac; } }
+@keyframes label-cost { 0%, 100% { fill: #ff8fa3; } 16.67% { fill: #c9c2dc; } 33.33% { fill: #d9b3cb; } 50% { fill: #c9c2dc; } 66.67% { fill: #e0acc4; } 83.33% { fill: #fd91a5; } }
+@keyframes label-saturation { 0%, 100% { fill: #c9c2dc; } 16.67% { fill: #e9a4ba; } 33.33% { fill: #c9c2dc; } 50% { fill: #f896ab; } 66.67% { fill: #ff8fa3; } 83.33% { fill: #c9c2dc; } }
 /* Each vertex stays on its own axis. The dashed trace follows one second behind. */
 @media (prefers-reduced-motion: no-preference) {
   .radar-shape, .radar-trail {
     animation: pressure-cycle 18s ease-in-out infinite;
   }
   .radar-shape { animation-delay: -1s; }
+  .radar-labels text { animation: 18s ease-in-out -1s infinite; }
+  .radar-labels text:nth-child(1) { animation-name: label-demand; }
+  .radar-labels text:nth-child(2) { animation-name: label-capacity; }
+  .radar-labels text:nth-child(3) { animation-name: label-backlog; }
+  .radar-labels text:nth-child(4) { animation-name: label-latency; }
+  .radar-labels text:nth-child(5) { animation-name: label-retries; }
+  .radar-labels text:nth-child(6) { animation-name: label-cost; }
+  .radar-labels text:nth-child(7) { animation-name: label-saturation; }
 }
 @keyframes pressure-cycle {
   0%, 100% { d: path("M0 -202 L90 -72 L186 42 L64 132 L-39 82 L-203 46 L-108 -86 Z"); }
