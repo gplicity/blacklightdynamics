@@ -406,8 +406,8 @@ footer .copyright { margin-top: 6px; font-size: 13px; }
 @media (max-width: 900px) { .relief { margin-top: 16px; } }
 
 /* How it works: line icons above each step. */
-.how .icon, .decision-grid .icon { display: block; color: var(--violet); margin-bottom: 20px; }
-.how .icon svg, .decision-grid .icon svg { display: block; }
+.how .icon, .decision-grid .icon, .principles .icon { display: block; color: var(--violet); margin-bottom: 20px; }
+.how .icon svg, .decision-grid .icon svg, .principles .icon svg { display: block; }
 
 /* Audience line under a section heading. */
 .section-heading p:not(.eyebrow) { color: var(--muted); max-width: 640px; margin: 18px 0 0; font-size: 17px; line-height: 1.7; }
