@@ -1,6 +1,6 @@
 {
   "footers": {
-    "note": "Early engine, not yet checked against a real system.",
+    "note": "Early engine, already running on our own scenarios.",
     "shape": "Cascade is designed to keep these seven as a shape rather than folding them into one score, because they have different units and affect each other."
   },
   "bubbles": [
@@ -106,12 +106,12 @@
     },
     {
       "label": "Honest about limits",
-      "text": "Cascade’s own tests show the engine follows its rules. They don’t show it matches a real cloud. That match is a hypothesis still to be tested, and the early engine hasn’t been checked against a real system.",
+      "text": "Cascade’s own tests show the engine follows its rules. They don’t show it matches a real cloud. That match is a hypothesis still to be tested, and the early engine is so far running on our own scenarios.",
       "footer": "note"
     },
     {
       "label": "How Cascade works, and where it is today",
-      "text": "Cascade is software in development. An early engine exists, but there is no product or interface yet, and its numbers have not been checked against a real system. Ask us about the method or about what has been built.",
+      "text": "Cascade is software in development. An early engine exists, but there is no product or interface yet. It is already running on our own scenarios, and its modeling is still being validated. Ask us about the method or about what has been built.",
       "footer": "note"
     },
     {
