@@ -1,6 +1,8 @@
 /* Animated heatmap for the "Why Cascade" statement: rows are components, columns are time,
    tint is pressure (same palette as the pressure radar). A cursor sweeps left to right.
-   Adding workers relieves the queue but moves load onto the database. Illustration only. */
+   Adding workers relieves the queue but moves load onto the database. Illustration only.
+   It sweeps on its own until the visitor uses the "Failure has a shape" player above; after that it
+   follows the player's moment (0 to 10), and Play runs it at the player's pace (1.2s a moment). */
 (function () {
   var grid = document.querySelector('.relief-grid');
   if (!grid) return;
@@ -16,7 +18,7 @@
     { name: 'Reports',  f: function (t) { return 0.1 + 0.35 * ramp(t, ADD + 6, 9); } }
   ];
   var says = [[0, 'Normal load'], [2, 'The queue is backing up'], [ADD, 'Workers are added'], [ADD + 3, 'The queue drains'], [ADD + 8, 'Relief became load on the database']];
-  var STOPS = [[0, [29, 28, 39]], [.4, [201, 194, 220]], [.7, [233, 163, 186]], [1, [249, 149, 170]]];
+  var STOPS = [[0, [29, 28, 39]], [.4, [142, 114, 255]], [.72, [233, 163, 186]], [1, [249, 149, 170]]];
   function color(v) {
     for (var i = 1; i < STOPS.length; i++) {
       if (v <= STOPS[i][0]) {
@@ -53,19 +55,35 @@
     says.forEach(function (s) { if (upTo >= s[0]) say = s[1]; });
     status.textContent = say;
   }
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { paint(COLS - 1); return; }
-
-  var t = -1, timer = null;
+  var t = -1, timer = null, driven = false, playTimer = null, MOMENTS = 10, MOMENT_MS = 1200;
   function tick() {
     t++;
     if (t >= COLS) { t = -1; paint(-1); timer = setTimeout(tick, PAUSE); return; }
     paint(t);
     timer = setTimeout(tick, t === COLS - 1 ? HOLD : STEP);
   }
-  function run() { if (!timer) tick(); }
+  function run() { if (!timer && !driven) tick(); }
   function stop() { clearTimeout(timer); timer = null; t = -1; paint(-1); }
+
+  // Following the player: moment 0..10 maps to column 0..20, and the last moment to the final column.
+  function column(m) { return m >= MOMENTS ? COLS - 1 : m * 2; }
+  function follow(m) { paint(column(m)); }
+  function halt() { clearInterval(playTimer); playTimer = null; }
+  function sync() {
+    var hash = location.hash, m = /^#m(\d+)$/.exec(hash);
+    if (!m && hash !== '#play') return;
+    driven = true; clearTimeout(timer); timer = null; halt();
+    if (m) { follow(Math.min(MOMENTS, Number(m[1]))); return; }
+    var at = 0; follow(0);
+    playTimer = setInterval(function () { at++; follow(at); if (at >= MOMENTS) halt(); }, MOMENT_MS);
+  }
+  window.addEventListener('hashchange', sync);
+
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (/^#(m\d+|play)$/.test(location.hash)) { sync(); return; }
+  if (still) { paint(COLS - 1); return; }
   paint(-1);
   if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function (e) { e[0].isIntersecting ? run() : stop(); }, { threshold: 0.3 }).observe(grid);
+    new IntersectionObserver(function (e) { if (driven) return; e[0].isIntersecting ? run() : stop(); }, { threshold: 0.3 }).observe(grid);
   } else { run(); }
 })();
