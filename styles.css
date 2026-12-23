@@ -404,3 +404,7 @@ footer .copyright { margin-top: 6px; font-size: 13px; }
   .split-visual > .relief { grid-column: 2; grid-row: 3 / span 3; align-self: center; margin-top: 18px; }
 }
 @media (max-width: 900px) { .relief { margin-top: 16px; } }
+
+/* How it works: line icons above each step. */
+.how .icon, .decision-grid .icon { display: block; color: var(--violet); margin-bottom: 20px; }
+.how .icon svg, .decision-grid .icon svg { display: block; }
