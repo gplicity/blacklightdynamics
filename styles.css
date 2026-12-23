@@ -359,8 +359,9 @@ footer { border-top: 1px solid var(--line); padding-block: 36px; color: var(--mu
 h2 em { font-style: normal; color: #b49fff; }
 h2 em.inline { display: inline; }
 .contact-topics { list-style: none; margin: 22px 0 26px; padding: 0; display: grid; gap: 14px; }
-.contact-topics li { color: var(--muted); padding-left: 22px; position: relative; line-height: 1.5; }
-.contact-topics li::before { content: ""; position: absolute; left: 0; top: .7em; width: 10px; height: 2px; background: #7a52f0; }
+.contact-topics li { color: var(--muted); padding-left: 46px; position: relative; line-height: 1.5; min-height: 28px; }
+.contact-topics .icon { position: absolute; left: 0; top: 0; color: var(--violet); }
+.contact-topics .icon svg { display: block; }
 .product-lead { grid-template-columns: minmax(0,1fr); }
 .product-lead h2 { width: min(560px,100%); aspect-ratio: 4.2 / 1; overflow: hidden; margin: 22px 0 6px; line-height: 0; }
 .product-lead h2 img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; mix-blend-mode: screen; }
