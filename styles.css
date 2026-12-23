@@ -456,8 +456,6 @@ footer .copyright { margin-top: 6px; font-size: 13px; }
 .glass .glow { transform-box: fill-box; transform-origin: center; animation: topology-glow 4s ease-in-out infinite; }
 @media (max-width: 900px) { .section-heading:has(> .glass) { flex-direction: column; align-items: start; } .section-heading > .glass { width: 100%; max-width: 400px; } }
 @media (prefers-reduced-motion: reduce) { .glass .glow { animation: none; } .glass .pulse { display: none; } }
-.button-glass { display: inline-flex; align-items: center; justify-content: center; width: 108px; height: 108px; padding: 0; border-radius: 50%; }
-.button-glass svg { width: 52px; height: 52px; }
 
 .hero-copy .dict { margin-top: 22px; max-width: 490px; border-top: 1px solid #ffffff1f; padding-top: 18px; color: #c9c2dc; }
 .dict-head { margin: 0 0 8px; font-size: 18px; }
@@ -477,11 +475,6 @@ footer .copyright { margin-top: 6px; font-size: 13px; }
 /* Shows only the "Failure has a Shape" line of the Cascade logo image, centered. */
 .tagline-art { width: min(400px, 78%); aspect-ratio: 1208 / 76; overflow: hidden; margin: 40px auto 0; }
 .tagline-art img { display: block; width: 100%; height: auto; margin-top: -19.9%; mix-blend-mode: screen; }
-/* Radar ping: rings expand from the magnifier button to invite a press. */
-.button-glass { position: relative; }
-.button-glass::before, .button-glass::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid #b179e6; opacity: 0; pointer-events: none; }
-@media (prefers-reduced-motion: no-preference) {
-  .button-glass::before, .button-glass::after { animation: radar-ping 3s ease-out infinite; }
-  .button-glass::after { animation-delay: 1.5s; }
-}
-@keyframes radar-ping { 0% { transform: scale(1); opacity: .7; } 70%, 100% { transform: scale(1.9); opacity: 0; } }
+/* Home Cascade card: a solid, clearly clickable button. */
+.button-cta { padding: 16px 40px; font-size: 18px; font-weight: 600; color: #fff; border: 0; background: linear-gradient(135deg, #7a52f0, #b179e6 60%, #ff7a96); box-shadow: 0 8px 24px #7a52f055; }
+.button-cta:hover, .button-cta:focus-visible { filter: brightness(1.12); transform: translateY(-1px); }
