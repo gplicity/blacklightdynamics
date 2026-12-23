@@ -133,6 +133,11 @@
   }
   // The same violet-to-red stops as the home page radar. The gradients are anchored to the radar's
   // centre and radius, so the outline reddens where a value is pushed out toward the edge.
+  // Axis labels warm from grey toward soft red as that axis nears the outer ring, matching the outline.
+  function warm(v) {
+    var t = Math.max(0, Math.min(1, (v - 0.7) / 0.25)), from = [171, 166, 186], to = [255, 143, 163];
+    return "rgb(" + from.map(function (c, k) { return Math.round(c + (to[k] - c) * t); }).join(",") + ")";
+  }
   var radarCount = 0;
   function gradients(id) {
     var at = ' gradientUnits="userSpaceOnUse" cx="' + CX + '" cy="' + CY + '" r="' + R + '">';
@@ -156,7 +161,7 @@
       var end = point(i, 1), text = point(i, 1.17);
       var anchor = i === 0 ? "middle" : (i < 4 ? "start" : "end");
       svg += '<line x1="' + CX + '" y1="' + CY + '" x2="' + end[0] + '" y2="' + end[1] + '" stroke="#2c2739"/>';
-      svg += '<text x="' + text[0] + '" y="' + (text[1] + 5) + '" text-anchor="' + anchor + '" fill="#aba6ba">' + axis[0] + "</text>";
+      svg += '<text x="' + text[0] + '" y="' + (text[1] + 5) + '" text-anchor="' + anchor + '" fill="' + warm(now[i]) + '">' + axis[0] + "</text>";
     });
     svg += '<polygon points="' + points(start) + '" fill="none" stroke="#8d88a0" stroke-width="2" stroke-dasharray="6 5"/>';
     svg += '<polygon points="' + points(now) + '" fill="url(#' + id + '-glass)" stroke="url(#' + id + '-line)" stroke-width="2" stroke-linejoin="round"/>';
