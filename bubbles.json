@@ -115,7 +115,7 @@
       "footer": "note"
     },
     {
-      "label": "An architecture you would like to see under pressure",
+      "label": "How a system behaves under pressure",
       "text": "Cascade looks at how pressure forms and moves through a system, such as a burst of demand or growth over time. Today’s early engine covers only a very small part of Azure.",
       "footer": "note"
     },
