@@ -352,3 +352,5 @@ main { flex: 1 0 auto; }
 .products-hero { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 5%; align-items: center; }
 .products-hero .product-lead { width: 100%; margin: 0; }
 @media (max-width: 900px) { .products-hero { grid-template-columns: minmax(0,1fr); gap: 28px; } }
+.products-hero { padding-bottom: 0; }
+.products-hero .product-lead { margin-bottom: 32px; }
