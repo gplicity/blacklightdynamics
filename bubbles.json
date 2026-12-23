@@ -1,7 +1,7 @@
 {
   "footers": {
     "note": "Early engine, not yet checked against a real system.",
-    "shape": "Cascade keeps these seven as a shape rather than folding them into one score, because they have different units and affect each other."
+    "shape": "Cascade is designed to keep these seven as a shape rather than folding them into one score, because they have different units and affect each other."
   },
   "bubbles": [
     {
@@ -16,7 +16,7 @@
     },
     {
       "label": "Backlog",
-      "text": "Work that has arrived but isn’t finished. Delayed, retried and unfinished work is never dropped. It stays visible as state or as work still to come.",
+      "text": "Work that has arrived but isn’t finished. Cascade is designed to keep delayed, retried and unfinished work visible instead of losing it.",
       "footer": "shape"
     },
     {
@@ -61,7 +61,7 @@
     },
     {
       "label": "What if we change the architecture?",
-      "text": "Change the system in a second, alternate run, keeping the same load across the same Moments. Then compare how pressure forms, moves, builds and drains in each. The original run is never overwritten.",
+      "text": "Change the system in a second, alternate run, keeping the same load across the same Moments. Then compare how pressure forms, moves, builds and drains in each. Cascade is designed to keep the original run unchanged.",
       "footer": "note"
     },
     {
@@ -71,7 +71,7 @@
     },
     {
       "label": "What if someone challenges the plan?",
-      "text": "Every run records its scenario, assumptions and evidence. Run again with the same inputs and you get the same trace. A changed assumption makes a new, separately identified run instead of rewriting the old one.",
+      "text": "Every run is designed to record its scenario, assumptions and evidence. With the same inputs, versions and assumptions, a run is designed to give the same trace. A changed assumption makes a new, separately identified run instead of rewriting the old one.",
       "footer": "note"
     },
     {
@@ -91,7 +91,7 @@
     },
     {
       "label": "Make the case, repeatably",
-      "text": "A run records its scenario, assumptions and evidence. Run it again with the same inputs and you get the same trace, so your team can examine and challenge the same thing.",
+      "text": "A run is designed to record its scenario, assumptions and evidence, so it can be repeated and your team can examine and challenge the same thing.",
       "footer": "note"
     },
     {
@@ -101,7 +101,7 @@
     },
     {
       "label": "Assumptions in plain sight",
-      "text": "Every value that affects a result is recorded as measured, calculated, inferred or assumed. Missing or unsupported inputs are never quietly turned into zero or certainty.",
+      "text": "Every value that affects a result is designed to be recorded with where it came from and whether it was measured or assumed. Missing inputs are meant to stay visible as unknown, not quietly turned into zero or certainty.",
       "footer": "note"
     },
     {
@@ -116,7 +116,7 @@
     },
     {
       "label": "An architecture you would like to see under pressure",
-      "text": "Tell us which components matter and what kind of pressure worries you, such as a burst of demand or growth over time. Today’s early engine covers only a very small part of Azure.",
+      "text": "Cascade looks at how pressure forms and moves through a system, such as a burst of demand or growth over time. Today’s early engine covers only a very small part of Azure.",
       "footer": "note"
     },
     {
