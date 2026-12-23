@@ -47,7 +47,7 @@
 
   function draw(part, minute) {
     var svg = '<svg viewBox="0 0 380 290" font-size="15" role="img" aria-label="' +
-      part.title + ": pressure shape at minute " + minute + '">';
+      part.title + ": pressure shape at moment " + minute + '">';
     [1 / 3, 2 / 3, 1].forEach(function (ring) {
       svg += '<polygon points="' + points(AXES.map(function () { return ring; })) + '" fill="none" stroke="#2c2739"/>';
     });
@@ -65,9 +65,9 @@
   player.innerHTML =
     '<p class="clock"></p>' +
     '<div class="timebar"><button type="button">Play</button>' +
-    '<input type="range" min="0" max="' + (STORY.length - 1) + '" step="1" value="0" aria-label="Minute"></div>' +
+    '<input type="range" min="0" max="' + (STORY.length - 1) + '" step="1" value="0" aria-label="Moment"></div>' +
     '<p class="story" aria-live="polite"></p>' +
-    '<p class="key"><span class="before"></span>At the start <span class="after"></span>At this minute</p>' +
+    '<p class="key"><span class="before"></span>At the start <span class="after"></span>At this moment</p>' +
     '<div class="radars">' + PARTS.map(function (part) {
       return "<figure><figcaption>" + part.title + '</figcaption><div class="shape"></div></figure>';
     }).join("") + "</div>";
@@ -79,7 +79,7 @@
 
   function show() {
     var minute = Number(time.value);
-    player.querySelector(".clock").textContent = "Minute " + minute;
+    player.querySelector(".clock").textContent = "Moment " + minute;
     player.querySelector(".story").textContent = STORY[minute];
     PARTS.forEach(function (part, i) { shapes[i].innerHTML = draw(part, minute); });
   }
