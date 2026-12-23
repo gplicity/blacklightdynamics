@@ -16,6 +16,7 @@
   ];
   var PARTS = ["Event Hub", "Functions", "Cosmos DB"];
   var MINUTES = 12;
+  var CAPACITY = 1; // index of the Capacity axis
 
   // Keyframes: [minute, [demand, capacity, backlog, latency, retries, cost, saturation]]
   var SCENARIOS = [
@@ -31,7 +32,7 @@
         "Pressure slowly drains once retries stop."
       ],
       parts: [
-        [[0, [.30, .60, .05, .10, .05, .20, .20]], [4, [.35, .60, .15, .20, .10, .25, .30]], [7, [.60, .60, .45, .40, .40, .40, .55]], [9, [.70, .60, .70, .55, .60, .50, .70]], [11, [.40, .60, .50, .40, .30, .40, .45]]],
+        [[0, [.30, .60, .05, .10, .05, .20, .20]], [4, [.30, .60, .15, .20, .10, .25, .30]], [7, [.30, .60, .45, .40, .40, .40, .55]], [9, [.30, .60, .70, .55, .60, .50, .70]], [11, [.30, .60, .50, .40, .30, .40, .45]]],
         [[0, [.30, .55, .05, .15, .05, .20, .30]], [4, [.35, .55, .10, .30, .20, .25, .40]], [7, [.65, .55, .30, .60, .70, .50, .80]], [9, [.80, .55, .35, .70, .90, .60, .90]], [11, [.50, .55, .20, .45, .50, .45, .60]]],
         [[0, [.25, .50, .02, .15, .03, .25, .25]], [3, [.30, .50, .05, .40, .10, .30, .45]], [6, [.55, .50, .10, .70, .40, .50, .80]], [9, [.85, .50, .15, .85, .70, .70, .95]], [11, [.50, .50, .10, .55, .35, .55, .65]]]
       ]
@@ -42,7 +43,7 @@
       story: [
         "Quiet start.", "Traffic grows and favors a few popular items.", "One slice of Cosmos DB takes most of the load.",
         "That slice slows down. The rest of the database is idle.", "Functions wait longer for each answer.",
-        "More Functions run at once, which makes the hot slice worse.", "Cosmos DB is at its limit on that slice.",
+        "Functions keep sending requests to the hot slice, which makes it worse.", "Cosmos DB is at its limit on that slice.",
         "Calls are rejected and tried again.", "The strain shows up in Functions as well.",
         "Traffic eases a little.", "The hot slice slowly recovers.", "Back to a calmer shape."
       ],
@@ -70,12 +71,12 @@
     },
     {
       name: "Recovery wave",
-      text: "A short burst passes, and the system looks recovered. Then the backed-up work reaches the database and a second, smaller wave of pressure follows.",
+      text: "A short burst passes, and the system looks recovered. Then the backed-up work reaches the database and a second wave of pressure follows, this time in the database.",
       story: [
         "Quiet start.", "Traffic begins to climb.", "The queue worker falls behind.",
-        "Work is piling up in Event Hub.", "More Functions are added.", "Event Hub starts to drain.",
+        "Work is piling up in Event Hub.", "More Functions are added.", "Event Hub is as full as it gets. The extra Functions are about to pay off.",
         "The drained work lands on Cosmos DB.", "The queue is nearly clear. Pressure is now in the database.",
-        "Traffic eases, but Cosmos DB is still catching up.", "Cosmos DB is recovering.",
+        "Traffic eases, but Cosmos DB is still catching up.", "Cosmos DB is at its worst.",
         "Calmer, though not back to the start.", "Calmer still."
       ],
       parts: [
@@ -108,7 +109,8 @@
   function system(scenario, minute) {
     var out = [];
     for (var i = 0; i < ROW; i++) {
-      out.push(Math.max.apply(null, scenario.rows.map(function (r) { return r[minute][i]; })));
+      var pick = i === CAPACITY ? Math.min : Math.max;
+      out.push(pick.apply(null, scenario.rows.map(function (r) { return r[minute][i]; })));
     }
     return out;
   }
@@ -251,11 +253,11 @@
   // ---- Reading values: scope 0 is the whole architecture, 1..3 are the parts ----
   function valueAt(scenario, scope, axis, minute) {
     if (scope > 0) return scenario.rows[scope - 1][minute][axis];
+    if (axis === CAPACITY) return Math.min.apply(null, scenario.rows.map(function (r) { return r[minute][axis]; }));
     return Math.max.apply(null, scenario.rows.map(function (r) { return r[minute][axis]; }));
   }
   // "Highest axis": the stand-in for an overall pressure score.
   // Capacity is what a part can absorb, not strain, so it is left out of "highest axis".
-  var CAPACITY = 1;
   function strainAxes() {
     var list = [];
     for (var i = 0; i < ROW; i++) if (i !== CAPACITY) list.push(i);
@@ -323,14 +325,14 @@
     incidents(scenario).forEach(function (e) {
       html += e[2] < 0
         ? '<li class="none"><span>' + e[0] + '</span><em>not reached</em><p>' + e[1] + "</p></li>"
-        : '<li><button type="button" data-minute="' + e[2] + '"><span>' + e[0] + "</span><em>minute " + e[2] + "</em></button><p>" + e[1] + "</p></li>";
+        : '<li><button type="button" data-minute="' + e[2] + '"><span>' + e[0] + "</span><em>moment " + e[2] + "</em></button><p>" + e[1] + "</p></li>";
     });
     $(".events").innerHTML = html;
     html = "";
     spread(scenario).forEach(function (p) {
       html += p[1] < 0
         ? '<li class="none"><span>' + p[0] + "</span><em>not reached</em></li>"
-        : '<li><button type="button" data-minute="' + p[1] + '"><span>' + p[0] + "</span><em>minute " + p[1] +
+        : '<li><button type="button" data-minute="' + p[1] + '"><span>' + p[0] + "</span><em>moment " + p[1] +
           " &middot; " + AXES[p[2]][0] + " leads</em></button></li>";
     });
     $(".spread").innerHTML = html;
