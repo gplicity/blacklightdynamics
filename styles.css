@@ -354,3 +354,4 @@ main { flex: 1 0 auto; }
 @media (max-width: 900px) { .products-hero { grid-template-columns: minmax(0,1fr); gap: 28px; } }
 .products-hero { padding-bottom: 0; }
 .products-hero .product-lead { margin-bottom: 32px; }
+h1 em.inline { display: inline; }
