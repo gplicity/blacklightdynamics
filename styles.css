@@ -355,3 +355,4 @@ main { flex: 1 0 auto; }
 .products-hero { padding-bottom: 0; }
 .products-hero .product-lead { margin-bottom: 32px; }
 h1 em.inline { display: inline; }
+footer .copyright { margin-top: 6px; font-size: 13px; }
