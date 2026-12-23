@@ -458,3 +458,19 @@ footer .copyright { margin-top: 6px; font-size: 13px; }
 @media (prefers-reduced-motion: reduce) { .glass .glow { animation: none; } .glass .pulse { display: none; } }
 .button-glass { display: inline-flex; align-items: center; justify-content: center; width: 108px; height: 108px; padding: 0; border-radius: 50%; }
 .button-glass svg { width: 52px; height: 52px; }
+
+.hero-copy .dict { margin-top: 22px; max-width: 490px; border-top: 1px solid #ffffff1f; padding-top: 18px; color: #c9c2dc; }
+.dict-head { margin: 0 0 8px; font-size: 18px; }
+.dict-head strong { font-family: var(--display); font-size: 28px; font-weight: 600; color: #fff; }
+.dict-pron { color: var(--muted); margin: 0 6px; }
+.dict-head em { color: var(--muted); }
+.dict ol { margin: 0; padding-left: 22px; font-size: 18px; line-height: 1.5; }
+.dict-eg { display: block; margin-top: 4px; font-style: italic; color: var(--muted); quotes: none; }
+.hero-copy .dict-pair { margin-top: 20px; max-width: 540px; border-top: 1px solid #ffffff1f; padding-top: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; }
+.hero-copy .dict-pair .dict { margin: 0; padding: 0; border: 0; }
+.dict-pair .dict-head { font-size: 15px; }
+.dict-pair .dict-head strong { font-size: 24px; }
+.dict-pair .dict .dict-def { margin: 0; font-size: 15px; line-height: 1.45; }
+@media (max-width: 600px) { .hero-copy .dict-pair { grid-template-columns: 1fr; gap: 16px; } }
+.dict-head .dict-violet { color: #b49fff; }
+.dict-head .dict-pink { color: #ff8fa3; }
