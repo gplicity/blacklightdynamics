@@ -478,3 +478,4 @@ footer .copyright { margin-top: 6px; font-size: 13px; }
 /* Home Cascade card: a solid, clearly clickable button. */
 .button-cta { padding: 16px 40px; font-size: 18px; font-weight: 600; color: #fff; border: 0; background: linear-gradient(135deg, #7a52f0, #b179e6 60%, #ff7a96); box-shadow: 0 8px 24px #7a52f055; }
 .button-cta:hover, .button-cta:focus-visible { filter: brightness(1.12); transform: translateY(-1px); }
+.product-lead .button-cta { display: flex; width: fit-content; margin: 24px auto 0; }
