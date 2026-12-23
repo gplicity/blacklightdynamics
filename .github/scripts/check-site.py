@@ -1,5 +1,7 @@
 """Check that local HTML links point to files included in the Pages artifact."""
 
+import html
+import json
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -37,6 +39,17 @@ for page in pages:
             errors.append(f"{page.name}: missing local file {reference}")
         elif not (target.parent == ROOT and target.suffix in {".html", ".css", ".js"} or target.is_relative_to(ROOT / "images")):
             errors.append(f"{page.name}: file is not included in the Pages artifact: {reference}")
+
+# bubbles.json: every bubble needs a label, text and a known footer, and its label must be on a page.
+bubbles = json.loads((ROOT / "bubbles.json").read_text(encoding="utf-8"))
+page_text = " ".join(html.unescape(page.read_text(encoding="utf-8")) for page in pages)
+for entry in bubbles["bubbles"]:
+    if not entry.get("label") or not entry.get("text"):
+        errors.append(f"bubbles.json: entry needs a label and text: {entry}")
+    elif entry.get("footer") not in bubbles["footers"]:
+        errors.append(f"bubbles.json: {entry['label']}: unknown footer {entry.get('footer')!r}")
+    elif entry["label"] not in page_text:
+        errors.append(f"bubbles.json: label not found on any page: {entry['label']}")
 
 if errors:
     raise SystemExit("\n".join(errors))
