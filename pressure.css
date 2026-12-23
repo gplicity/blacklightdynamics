@@ -223,3 +223,8 @@
   .pressure-example { width: min(1104px, 86%); margin-inline: auto; padding: 0; }
   .pressure-example section { margin: 0; }
 }
+
+/* Products: Failure has a shape sits centered under the hero. */
+@media (min-width: 901px) {
+  .pressure-example section { margin: 0 auto; text-align: center; }
+}
