@@ -474,3 +474,6 @@ footer .copyright { margin-top: 6px; font-size: 13px; }
 @media (max-width: 600px) { .hero-copy .dict-pair { grid-template-columns: 1fr; gap: 16px; } }
 .dict-head .dict-violet { color: #b49fff; }
 .dict-head .dict-pink { color: #ff8fa3; }
+/* Shows only the "Failure has a Shape" line of the Cascade logo image, centered. */
+.tagline-art { width: min(400px, 78%); aspect-ratio: 1208 / 76; overflow: hidden; margin: 40px auto 0; }
+.tagline-art img { display: block; width: 100%; height: auto; margin-top: -19.9%; mix-blend-mode: screen; }
