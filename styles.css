@@ -477,3 +477,11 @@ footer .copyright { margin-top: 6px; font-size: 13px; }
 /* Shows only the "Failure has a Shape" line of the Cascade logo image, centered. */
 .tagline-art { width: min(400px, 78%); aspect-ratio: 1208 / 76; overflow: hidden; margin: 40px auto 0; }
 .tagline-art img { display: block; width: 100%; height: auto; margin-top: -19.9%; mix-blend-mode: screen; }
+/* Radar ping: rings expand from the magnifier button to invite a press. */
+.button-glass { position: relative; }
+.button-glass::before, .button-glass::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid #b179e6; opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .button-glass::before, .button-glass::after { animation: radar-ping 3s ease-out infinite; }
+  .button-glass::after { animation-delay: 1.5s; }
+}
+@keyframes radar-ping { 0% { transform: scale(1); opacity: .7; } 70%, 100% { transform: scale(1.9); opacity: 0; } }
