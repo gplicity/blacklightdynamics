@@ -504,3 +504,5 @@ footer .copyright { margin-top: 6px; font-size: 13px; }
 .chart-key .bubble-frame .bubble-i { width: 12px; height: 12px; right: -7px; top: -7px; font-size: 8px; line-height: 10px; }
 .chart-key dd { padding-left: 34px; }
 @media print { .bubble { display: none !important; } }
+
+.contact-card .button { margin-top: 28px; }
