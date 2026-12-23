@@ -508,3 +508,20 @@ footer .copyright { margin-top: 6px; font-size: 13px; }
 .contact-card .button { margin-top: 28px; }
 
 .lede strong { font-weight: 700; color: var(--text, #f5f3fb); }
+
+/* The Cascade wordmark: the logo image's letters used as a mask over the logo's violet-to-pink gradient, sized to the surrounding text. */
+.word-cascade {
+  display: inline-block;
+  width: 4.7em;
+  height: 0.8em;
+  vertical-align: -0.06em;
+  background: linear-gradient(90deg, #9d4dff 3%, #c9a0f5 55%, #f58aa0 97%);
+  -webkit-mask: url("images/cascade-logo.png") -0.08em -0.06em / 4.83em auto no-repeat,
+    url("images/cascade-logo.png") -0.08em -0.06em / 4.83em auto no-repeat,
+    url("images/cascade-logo.png") -0.08em -0.06em / 4.83em auto no-repeat;
+  mask: url("images/cascade-logo.png") -0.08em -0.06em / 4.83em auto no-repeat,
+    url("images/cascade-logo.png") -0.08em -0.06em / 4.83em auto no-repeat,
+    url("images/cascade-logo.png") -0.08em -0.06em / 4.83em auto no-repeat;
+  -webkit-mask-mode: luminance, luminance, luminance;
+  mask-mode: luminance, luminance, luminance;
+}
