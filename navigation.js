@@ -31,3 +31,9 @@
   const years = last > first ? first + "\u2013" + last : String(first);
   document.querySelectorAll("[data-copyright-years]").forEach(el => { el.textContent = years; });
 })();
+
+(function () {
+  // Visitors who ask for reduced motion get the looking glass resting on the hot spot.
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  document.querySelectorAll(".glass svg").forEach(svg => svg.pauseAnimations());
+})();
