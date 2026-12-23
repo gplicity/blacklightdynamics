@@ -479,3 +479,28 @@ footer .copyright { margin-top: 6px; font-size: 13px; }
 .button-cta { padding: 16px 40px; font-size: 18px; font-weight: 600; color: #fff; border: 0; background: linear-gradient(135deg, #7a52f0, #b179e6 60%, #ff7a96); box-shadow: 0 8px 24px #7a52f055; }
 .button-cta:hover, .button-cta:focus-visible { filter: brightness(1.12); transform: translateY(-1px); }
 .product-lead .button-cta { display: flex; width: fit-content; margin: 24px auto 0; }
+
+/* Info bubbles (bubbles.js): a small "i" on each icon opens a short explanation. */
+.bubble-trigger { position: relative; width: max-content; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; border-radius: 50%; }
+.bubble-trigger:focus-visible { outline: 2px solid #b49fff; outline-offset: 6px; }
+.bubble-i { position: absolute; right: -10px; top: -8px; width: 16px; height: 16px; border-radius: 50%; background: var(--bg); border: 1px solid var(--violet); color: #b49fff; font: italic 700 10px/14px Georgia, serif; text-align: center; transition: background .15s, color .15s; }
+.bubble-trigger:hover .bubble-i, .bubble-trigger[aria-expanded="true"] .bubble-i { background: var(--violet); color: #fff; }
+.contact-topics .bubble-i { width: 13px; height: 13px; right: -8px; top: -6px; font-size: 8.5px; line-height: 11px; }
+.bubble-open { z-index: 30; }
+.bubble { position: absolute; z-index: 30; width: min(300px, calc(100vw - 24px)); padding: 16px 18px 14px; background: #211f2b; border: 1px solid #3b3550; border-radius: 14px; box-shadow: 0 18px 40px #000a; color: #d9d7e0; font: 400 13.5px/1.55 var(--sans); text-align: left; text-transform: none; letter-spacing: 0; }
+.bubble[hidden] { display: none; }
+.bubble::before { content: ""; position: absolute; left: var(--arrow, 22px); top: -7px; width: 12px; height: 12px; background: #211f2b; border-left: 1px solid #3b3550; border-top: 1px solid #3b3550; transform: rotate(45deg); }
+.bubble p, .principles .bubble p, .contact-card .bubble p:not(.eyebrow), .chart-key .bubble p { margin: 0; color: inherit; font-size: inherit; font-style: normal; line-height: inherit; text-align: left; }
+.bubble p.bubble-foot, .principles .bubble p.bubble-foot, .contact-card .bubble p.bubble-foot, .chart-key .bubble p.bubble-foot { margin-top: 10px; padding-top: 8px; border-top: 1px solid #34304a; font-size: 11.5px; font-style: italic; color: #9a97a8; }
+.principles article, .contact-topics li { position: relative; }
+
+/* Home page legend: 24px icons, the whole row is clickable. */
+.chart-key dl > .bubble-row { position: relative; cursor: pointer; padding: 8px 10px; margin: -8px -10px; border-radius: 10px; }
+.chart-key dl > .bubble-row:hover { background: #ffffff08; }
+.chart-key dl > .bubble-row .bubble { cursor: default; }
+.chart-key .bubble-term { display: flex; align-items: center; gap: 10px; border-radius: 6px; font-size: 13px; font-weight: 600; color: #c9c2dc; text-align: left; }
+.chart-key .bubble-frame { position: relative; display: block; width: 24px; height: 24px; flex: none; }
+.chart-key .bubble-frame svg { width: 24px; height: 24px; display: block; }
+.chart-key .bubble-frame .bubble-i { width: 12px; height: 12px; right: -7px; top: -7px; font-size: 8px; line-height: 10px; }
+.chart-key dd { padding-left: 34px; }
+@media print { .bubble { display: none !important; } }
