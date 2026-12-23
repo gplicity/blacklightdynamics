@@ -506,3 +506,5 @@ footer .copyright { margin-top: 6px; font-size: 13px; }
 @media print { .bubble { display: none !important; } }
 
 .contact-card .button { margin-top: 28px; }
+
+.lede strong { font-weight: 700; color: var(--text, #f5f3fb); }
