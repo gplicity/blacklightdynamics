@@ -427,3 +427,7 @@ footer .copyright { margin-top: 6px; font-size: 13px; }
 .feature-lead .status { display: inline-flex; margin-bottom: 4px; }
 @media (max-width: 900px) { .feature-lead .cascade-art { max-width: 340px; } }
 .feature-lead p { margin-inline: auto; }
+
+/* Home: one-line definition under the Cascade card tagline. */
+.feature-lead .card-define { margin-top: 12px; color: var(--muted, #b9b7c6); font-size: .95em; }
+.tint-pink { color: #e9a3ba; font-weight: 600; }
