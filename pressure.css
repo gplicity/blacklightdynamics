@@ -14,7 +14,7 @@
 .pressure-example section {
   max-width: 712px;
   margin: 0 auto;
-  border-block: 1px solid var(--line);
+  border-block: 0;
   padding: 40px 0 24px;
 }
 
@@ -45,7 +45,7 @@
 .ticks { display: flex; margin: 0 0 14px; }
 .ticks a { flex: 1; padding: 8px 0; border-top: 6px solid var(--line); text-align: center; text-decoration: none; font-size: 15px; color: var(--muted); }
 .controls { display: flex; justify-content: center; gap: 10px; }
-.controls a { min-width: 88px; padding: 7px 14px; border: 1px solid var(--violet); border-radius: 999px; text-align: center; text-decoration: none; font-size: 16px; color: #ffffff; }
+.controls a { min-width: 88px; padding: 7px 14px; border: 0; border-radius: 999px; text-align: center; text-decoration: none; font-size: 16px; color: #ffffff; }
 .controls a:nth-of-type(2), .controls a:nth-of-type(3) { background: var(--violet); }
 .controls a:nth-of-type(3) { display: none; }
 .controls a[aria-disabled="true"] { pointer-events: none; }

@@ -525,3 +525,19 @@ footer .copyright { margin-top: 6px; font-size: 13px; }
   -webkit-mask-mode: luminance, luminance, luminance;
   mask-mode: luminance, luminance, luminance;
 }
+
+/* Plain black page: no panel borders, no shaded boxes, no tinted glows. */
+:root { --bg: #000; --panel: #000; --line: transparent; }
+.statement, .product-intro, .closing, .contact-card, .feature-card, .principles { border: 0; background: none; box-shadow: none; }
+.statement { background-color: transparent; }
+.closing { border-width: 0; background-color: transparent; }
+footer { border-top: 0; }
+.principles article + article, .decision-grid article:nth-child(even), .decision-grid article:nth-child(n+3) { border: 0; }
+:is(.hero,.page-hero,.contact-page)::before, .hero-art { background: none; }
+.hero-copy .dict, .hero-copy .dict-pair { border-top: 0; }
+.readout .track, .relief-bar { background-color: #1d1c27; }
+.button:not(.button-cta), nav a:last-child { border: 0; background: none; box-shadow: none; }
+.button:not(.button-cta):hover, nav a:last-child:hover, nav a:last-child[aria-current] { background: none; color: #b49fff; }
+.demo button { border: 0; background: none; }
+.demo button[aria-pressed="true"] { color: #b49fff; }
+.panel { border: 0; background: none; }
