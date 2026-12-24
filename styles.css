@@ -558,3 +558,4 @@ figcaption, .relief-hint, .chart-key p, .pressure-example .note, .axes { font-si
 @media (max-width: 650px) { .feature-card, .product-intro, .contact-card { padding: 0; } }
 .product-intro > div { text-align: left; }
 .product-intro .button { display: flex; width: max-content; margin-right: auto; }
+.product-lead .button-cta { margin-left: 0; margin-right: auto; }
