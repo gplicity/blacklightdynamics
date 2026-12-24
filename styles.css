@@ -581,3 +581,26 @@ nav a:last-child[aria-current] { color: var(--violet); }
   .home-how .section-heading .text-link { align-self: start; }
   .cascade-define { font-size: 19px; }
 }
+
+/* Homepage */
+.hero-copy h1 { font-weight: 465; }
+.hero-chart .reading { font-style: normal; font-size: 16px; max-width: 42ch; margin-inline: auto; text-wrap: balance; }
+.hero-chart summary { color: var(--violet); text-align: center; padding: 12px 0; cursor: pointer; }
+.hero-chart details dl { margin-top: 6px; }
+.hero-chart .chart-key :is(dt,dd,.bubble-term), .topology figcaption, .glass figcaption { font-size: 15px; }
+.featured .feature-lead .stage { max-width: 54ch; margin: 16px auto 26px; text-wrap: pretty; }
+.featured .feature-lead .actions { justify-content: center; }
+@media (max-width: 650px) {
+  .hero-actions, .featured .feature-lead .actions { flex-direction: column; align-items: center; margin-top: 22px; }
+  .hero-actions .button, .featured .feature-lead .button { width: 100%; }
+  .hero-actions .text-link, .featured .text-link { min-height: 44px; }
+  .hero-chart svg text { font-size: 21px; }
+  .hero-chart .chart-key dl { grid-template-columns: 1fr; gap: 18px; }
+  .home-how .principles { gap: 0; margin-top: 24px; }
+  .home-how .principles article { padding: 0 0 24px 24px; border-left: 1px solid #493775; }
+  .home-how .principles article:last-child { padding-bottom: 0; }
+  .home-how .principles .icon { position: absolute; left: -12px; top: 0; background: black; margin: 0; }
+  .home-how .icon svg { width: 24px; height: 26px; }
+  .home-how .principles h3 { margin-top: 0; }
+  .home-how .principles p { margin-top: 6px; }
+}

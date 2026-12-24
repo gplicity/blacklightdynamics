@@ -37,3 +37,15 @@
   if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   document.querySelectorAll(".glass svg").forEach(svg => svg.pauseAnimations());
 })();
+
+// Keep the full key available without JavaScript.
+const chartKey = document.querySelector(".hero-chart details");
+if (chartKey) {
+  chartKey.open = !window.matchMedia("(max-width: 650px)").matches;
+  document.querySelector("main").addEventListener("click", event => {
+    const link = event.target.closest("a[href]");
+    if (!link) return;
+    const placement = link.closest(".hero") ? "hero" : link.closest(".statement") ? "scenario" : "closing";
+    console.count("Homepage " + placement + " → " + link.getAttribute("href"));
+  });
+}

@@ -206,6 +206,7 @@
     return html;
   }
 
+  var lastMoment;
   function show() {
     var scenario = SCENARIOS[state.scenario], minute = Number(slider.value);
     $(".scenario-text").textContent = scenario.text;
@@ -226,6 +227,10 @@
       b.addEventListener("click", function () { state.view = i + 1; buildControls(); show(); });
       smallBox.appendChild(b);
     });
+    if (minute === MINUTES - 1 && lastMoment !== minute) {
+      console.count("Walkthrough reached final moment: " + scenario.name);
+    }
+    lastMoment = minute;
     updateLive(minute);
   }
 
@@ -244,6 +249,7 @@
   playBtn.addEventListener("click", function () {
     if (state.timer) { stop(); return; }
     if (Number(slider.value) === MINUTES - 1) { slider.value = 0; show(); }
+    console.count("Walkthrough playback: " + SCENARIOS[state.scenario].name);
     playBtn.textContent = "Pause";
     state.timer = setInterval(function () {
       var next = step(1);
