@@ -512,3 +512,8 @@ footer { border-top: 0; }
 .demo button { border: 0; background: none; }
 .demo button[aria-pressed="true"] { color: #b49fff; }
 .panel { border: 0; background: none; }
+
+/* Cascade page opens on the logo and its tagline, then the story. */
+.cascade-mark { padding-block: 56px 8px; text-align: center; }
+.cascade-mark h1 { width: min(560px, 100%); aspect-ratio: 4.2 / 1; overflow: hidden; margin: 0 auto; line-height: 0; font-size: 0; }
+.cascade-mark h1 img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; mix-blend-mode: screen; }

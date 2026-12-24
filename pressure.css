@@ -224,12 +224,12 @@
 /* Desktop: start the demo column at the same left edge as the rest of the page. */
 @media (min-width: 901px) {
   .pressure-example { width: min(1104px, 86%); margin-inline: auto; padding: 0; }
-  .pressure-example section { margin: 0; }
+  .pressure-example section { margin: 0 auto; }
 }
 
 /* Products: Failure has a shape sits centered under the hero. */
 @media (min-width: 901px) {
-  .pressure-example section { margin: 0; }
+  .pressure-example section { margin: 0 auto; }
 }
 
 /* Products: intro text and note read left-aligned; the two radars are kept well apart. */
