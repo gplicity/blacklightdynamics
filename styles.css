@@ -548,3 +548,4 @@ nav a:last-child[aria-current] { color: var(--violet); }
 .relief-label, .relief-event, .relief-scale, .relief-hint, .relief figcaption,
 .topology figcaption, .glass figcaption, .chart-key p, .pressure-scale { font-size: 14px; }
 .footer-links a, .footer-inner > a { font-size: 15px; }
+@media (min-width: 901px) { .hero h1 { font-size: clamp(64px, 7vw, 98px); } }
