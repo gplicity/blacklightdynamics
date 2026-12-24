@@ -20,8 +20,8 @@
 
 .pressure-example h2 {
   font-weight: 400;
-  font-size: 22px;
-  letter-spacing: 0.04em;
+  font-size: 24px;
+  letter-spacing: 0;
   color: var(--lilac);
   margin: 0 0 12px;
 }
@@ -41,11 +41,11 @@
 .timeline > .frame:target { visibility: visible; }
 @keyframes pressure-show { from { visibility: visible; } to { visibility: visible; } }
 .timeline:target > .frame { animation-name: pressure-show; animation-duration: 1.2s; }
-.clock { text-align: center; font-size: 22px; margin: 0 0 8px; }
+.clock { text-align: center; font-size: 24px; margin: 0 0 8px; }
 .ticks { display: flex; margin: 0 0 14px; }
-.ticks a { flex: 1; padding: 8px 0; border-top: 6px solid var(--line); text-align: center; text-decoration: none; font-size: 15px; color: var(--muted); }
+.ticks a { flex: 1; padding: 8px 0; border-top: 6px solid var(--line); text-align: center; text-decoration: none; font-size: 16px; color: var(--muted); }
 .controls { display: flex; justify-content: center; gap: 10px; }
-.controls a { min-width: 88px; padding: 7px 14px; border: 0; border-radius: 999px; text-align: center; text-decoration: none; font-size: 16px; color: #ffffff; }
+.controls a { min-width: 88px; padding: 7px 14px; border: 0; border-radius: 999px; text-align: center; text-decoration: none; font-size: 16px; color: #fff; }
 .controls a:nth-of-type(2), .controls a:nth-of-type(3) { background: var(--violet); }
 .controls a:nth-of-type(3) { display: none; }
 .controls a[aria-disabled="true"] { pointer-events: none; }
@@ -59,37 +59,37 @@
 .name { text-align: center; margin: 0 0 8px; }
 .timeline:target > .frame:nth-child(1) { animation-delay: 0.0s; }
 .frame:nth-child(1) .ticks a:nth-of-type(-n+1) { border-top-color: var(--lilac); }
-.frame:nth-child(1) .ticks a:nth-of-type(1) { color: #ffffff; font-weight: 700; }
+.frame:nth-child(1) .ticks a:nth-of-type(1) { color: #fff; font-weight: 700; }
 .timeline:target > .frame:nth-child(2) { animation-delay: 1.2s; }
 .frame:nth-child(2) .ticks a:nth-of-type(-n+2) { border-top-color: var(--lilac); }
-.frame:nth-child(2) .ticks a:nth-of-type(2) { color: #ffffff; font-weight: 700; }
+.frame:nth-child(2) .ticks a:nth-of-type(2) { color: #fff; font-weight: 700; }
 .timeline:target > .frame:nth-child(3) { animation-delay: 2.4s; }
 .frame:nth-child(3) .ticks a:nth-of-type(-n+3) { border-top-color: var(--lilac); }
-.frame:nth-child(3) .ticks a:nth-of-type(3) { color: #ffffff; font-weight: 700; }
+.frame:nth-child(3) .ticks a:nth-of-type(3) { color: #fff; font-weight: 700; }
 .timeline:target > .frame:nth-child(4) { animation-delay: 3.6s; }
 .frame:nth-child(4) .ticks a:nth-of-type(-n+4) { border-top-color: var(--lilac); }
-.frame:nth-child(4) .ticks a:nth-of-type(4) { color: #ffffff; font-weight: 700; }
+.frame:nth-child(4) .ticks a:nth-of-type(4) { color: #fff; font-weight: 700; }
 .timeline:target > .frame:nth-child(5) { animation-delay: 4.8s; }
 .frame:nth-child(5) .ticks a:nth-of-type(-n+5) { border-top-color: var(--lilac); }
-.frame:nth-child(5) .ticks a:nth-of-type(5) { color: #ffffff; font-weight: 700; }
+.frame:nth-child(5) .ticks a:nth-of-type(5) { color: #fff; font-weight: 700; }
 .timeline:target > .frame:nth-child(6) { animation-delay: 6.0s; }
 .frame:nth-child(6) .ticks a:nth-of-type(-n+6) { border-top-color: var(--lilac); }
-.frame:nth-child(6) .ticks a:nth-of-type(6) { color: #ffffff; font-weight: 700; }
+.frame:nth-child(6) .ticks a:nth-of-type(6) { color: #fff; font-weight: 700; }
 .timeline:target > .frame:nth-child(7) { animation-delay: 7.2s; }
 .frame:nth-child(7) .ticks a:nth-of-type(-n+7) { border-top-color: var(--lilac); }
-.frame:nth-child(7) .ticks a:nth-of-type(7) { color: #ffffff; font-weight: 700; }
+.frame:nth-child(7) .ticks a:nth-of-type(7) { color: #fff; font-weight: 700; }
 .timeline:target > .frame:nth-child(8) { animation-delay: 8.4s; }
 .frame:nth-child(8) .ticks a:nth-of-type(-n+8) { border-top-color: var(--lilac); }
-.frame:nth-child(8) .ticks a:nth-of-type(8) { color: #ffffff; font-weight: 700; }
+.frame:nth-child(8) .ticks a:nth-of-type(8) { color: #fff; font-weight: 700; }
 .timeline:target > .frame:nth-child(9) { animation-delay: 9.6s; }
 .frame:nth-child(9) .ticks a:nth-of-type(-n+9) { border-top-color: var(--lilac); }
-.frame:nth-child(9) .ticks a:nth-of-type(9) { color: #ffffff; font-weight: 700; }
+.frame:nth-child(9) .ticks a:nth-of-type(9) { color: #fff; font-weight: 700; }
 .timeline:target > .frame:nth-child(10) { animation-delay: 10.8s; }
 .frame:nth-child(10) .ticks a:nth-of-type(-n+10) { border-top-color: var(--lilac); }
-.frame:nth-child(10) .ticks a:nth-of-type(10) { color: #ffffff; font-weight: 700; }
+.frame:nth-child(10) .ticks a:nth-of-type(10) { color: #fff; font-weight: 700; }
 .timeline:target > .frame:nth-child(11) { animation-delay: 12.0s; }
 .frame:nth-child(11) .ticks a:nth-of-type(-n+11) { border-top-color: var(--lilac); }
-.frame:nth-child(11) .ticks a:nth-of-type(11) { color: #ffffff; font-weight: 700; }
+.frame:nth-child(11) .ticks a:nth-of-type(11) { color: #fff; font-weight: 700; }
 .timeline:target > .frame:nth-child(11) { animation-fill-mode: forwards; }
 .worker .stage > :nth-child(2) { clip-path: polygon(50.00% 38.80%, 56.91% 43.02%, 52.87% 50.83%, 51.92% 55.05%, 49.36% 51.68%, 44.25% 51.66%, 43.09% 43.02%); transition: clip-path 0.8s ease-in-out; }
 .pressure-player:has(#m0:target) .worker .stage > :nth-child(2) { clip-path: polygon(50.00% 38.80%, 56.91% 43.02%, 52.87% 50.83%, 51.92% 55.05%, 49.36% 51.68%, 44.25% 51.66%, 43.09% 43.02%); }
@@ -207,7 +207,7 @@
   font-weight: 400;
   font-size: clamp(40px, 4.2vw, 62px);
   line-height: 1.04;
-  letter-spacing: -.05em;
+  letter-spacing: -.04em;
   color: var(--text);
   margin: 0 0 20px;
 }
@@ -242,7 +242,7 @@
 @property --c4 { syntax: "<color>"; inherits: true; initial-value: #c9c2dc; }
 @property --c5 { syntax: "<color>"; inherits: true; initial-value: #c9c2dc; }
 @property --c6 { syntax: "<color>"; inherits: true; initial-value: #c9c2dc; }
-.radars .chart text { font: 36px "Segoe UI", system-ui, sans-serif; }
+.radars .chart text { font: 40px "Segoe UI", system-ui, sans-serif; }
 .radars .chart .l0 { fill: var(--c0); }
 .radars .chart .l1 { fill: var(--c1); }
 .radars .chart .l2 { fill: var(--c2); }
@@ -303,4 +303,4 @@
   100% { --c0:#c9c2dc; --c1:#c9c2dc; --c2:#c9c2dc; --c3:#c9c2dc; --c4:#c9c2dc; --c5:#c9c2dc; --c6:#c9c2dc; }
 }
 .pressure-player:has(#play:target) .database { animation: database-labels 12s linear forwards; }
-.radars .chart .name { font-size: 26px; }
+.radars .chart .name { font-size: 24px; }
