@@ -557,3 +557,10 @@ nav a:last-child[aria-current] { color: var(--violet); }
   .about-perspective .statement-body { width: auto; margin-top: 34px; }
   .about-perspective .statement-body p:first-child { margin-top: 0; }
 }
+
+/* Contact: both columns start on one line, and the pair sits in the middle of the screen. */
+@media (min-width: 901px) {
+  .contact-page { min-height: calc(100vh - 330px); align-content: center; align-items: start; }
+  .contact-page .contact-card { padding-top: 0; }
+  .contact-card h2 { margin-top: 0; }
+}
