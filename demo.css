@@ -131,11 +131,12 @@
 .ribbons-note { margin: 0 0 18px; color: var(--muted); font-size: 14px; max-width: 760px; }
 .ribbons-grid { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); column-gap: 14px; }
 .rlabels { margin: 0; padding: 0; list-style: none; }
-.rlabels li { height: 44px; display: flex; align-items: center; color: white; font-size: 14px; }
+.rlabels li { height: 56px; display: flex; align-items: center; color: white; font-size: 14px; }
 .rlabels li.cap { color: #7fe3d4; }
-.rmap { position: relative; margin: 0 14px; height: 308px; cursor: ew-resize; touch-action: pan-y; user-select: none; }
-.rmap svg { display: block; width: 100%; height: 308px; overflow: visible; }
-.rmap .glow { opacity: .55; }
+.rmap { position: relative; margin: 0 14px; height: 392px; cursor: ew-resize; touch-action: pan-y; user-select: none; }
+.rmap svg { display: block; width: 100%; height: 392px; overflow: visible; }
+.rmap .glow { opacity: .5; }
+.rmap .strands { mix-blend-mode: screen; }
 .rcursor { position: absolute; top: -6px; bottom: -6px; width: 0; pointer-events: none; }
 .rcursor::before { content: ""; position: absolute; left: -1px; top: 8px; bottom: 0; width: 2px; background: white; box-shadow: 0 0 8px rgba(255,255,255,.55); }
 .rcursor::after { content: ""; position: absolute; left: -5px; top: 4px; width: 10px; height: 10px; border-radius: 50%; background: white; }

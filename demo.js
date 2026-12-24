@@ -232,7 +232,7 @@
   }
 
   // ---- Pressure over time: one ribbon per measure, drawn from the same invented rows ----
-  var RW = 1200, RH = 44, RMAX = 18;
+  var RW = 1200, RH = 56, RMAX = 30;
   var HEAT = [[0, [63, 92, 255]], [.3, [142, 114, 255]], [.55, [209, 83, 232]], [.78, [255, 122, 89]], [1, [255, 69, 96]]];
   var COOL = [[0, [27, 111, 134]], [1, [79, 227, 208]]];
   function ramp(stops, v) {
@@ -270,27 +270,45 @@
     tick.textContent = tk;
     rticks.appendChild(tick);
   }
+  // Each measure is a bundle of fine strands. The bundle opens up and warms as the value rises,
+  // and the strands weave more as the pressure grows. The values come from the same invented rows.
+  var STRANDS = 15, SAMPLES = 150;
+  function between(series, i, x) {
+    var f = x * (MINUTES - 1), a = Math.floor(f), b = Math.min(MINUTES - 1, a + 1), t = f - a;
+    t = (1 - Math.cos(t * Math.PI)) / 2;
+    return series[a][i] + (series[b][i] - series[a][i]) * t;
+  }
+  var ribKey = "";
   function ribbons(series) {
-    var defs = "", bands = "", glow = "";
+    var key = state.scenario + "-" + state.view;
+    if (key === ribKey) return;
+    ribKey = key;
+    var defs = "", strands = "", glow = "";
     AXES.forEach(function (axis, i) {
-      var cy = RH * i + RH / 2, top = [], bottom = [], stops = "";
+      var cy = RH * i + RH / 2, stops = "", paths = "";
       series.forEach(function (row, m) {
-        var x = RW * m / (MINUTES - 1), h = 3 + (RMAX - 3) * row[i];
-        top.push([x, cy - h]); bottom.push([x, cy + h]);
         stops += '<stop offset="' + (m / (MINUTES - 1)).toFixed(3) + '" stop-color="' + ramp(i === CAPACITY ? COOL : HEAT, row[i]) + '"/>';
       });
-      defs += '<linearGradient id="rg' + i + '" x1="0" x2="1" y1="0" y2="0">' + stops + "</linearGradient>";
-      var d = curve(top, true) + curve(bottom.slice().reverse(), false) + "Z";
-      bands += '<path d="' + d + '" fill="url(#rg' + i + ')" fill-opacity=".9" stroke="url(#rg' + i + ')" stroke-width="1.2" vector-effect="non-scaling-stroke"/>';
-      glow += '<path d="' + d + '" fill="url(#rg' + i + ')"/>';
-      // Fine lines inside each ribbon, like strands, so the ribbon reads as a surface.
-      [-.66, -.33, 0, .33, .66].forEach(function (f) {
-        var line = series.map(function (row, m) { return [RW * m / (MINUTES - 1), cy + f * (3 + (RMAX - 3) * row[i])]; });
-        bands += '<path d="' + curve(line, true) + '" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width=".8" vector-effect="non-scaling-stroke"/>';
-      });
+      defs += '<linearGradient id="rg' + i + '" gradientUnits="userSpaceOnUse" x1="0" x2="' + RW + '" y1="0" y2="0">' + stops + "</linearGradient>";
+      for (var k = 0; k < STRANDS; k++) {
+        var f = k / (STRANDS - 1) * 2 - 1, pts = [];
+        for (var n = 0; n <= SAMPLES; n++) {
+          var x = n / SAMPLES, v = between(series, i, x);
+          var spread = f * (2 + (RMAX - 2) * v);
+          var weave = v * 9 * Math.sin(x * Math.PI * 2 * (1.4 + (k % 5) * .33) + k * .9 + i * 1.3);
+          pts.push([x * RW, cy + spread + weave]);
+        }
+        var d = "M" + pts.map(function (p) { return p[0].toFixed(1) + "," + p[1].toFixed(1); }).join("L");
+        paths += '<path d="' + d + '"/>';
+      }
+      strands += '<g stroke="url(#rg' + i + ')">' + paths + "</g>";
+      glow += '<g stroke="url(#rg' + i + ')">' + paths + "</g>";
     });
-    rsvg.innerHTML = "<defs>" + defs + '<filter id="rblur" x="-5%" y="-30%" width="110%" height="160%"><feGaussianBlur stdDeviation="9 5"/></filter></defs>' +
-      '<g class="glow" filter="url(#rblur)">' + glow + "</g>" + bands;
+    rsvg.innerHTML = "<defs>" + defs + '<filter id="rblur" x="-5%" y="-20%" width="110%" height="140%"><feGaussianBlur stdDeviation="10 6"/></filter></defs>' +
+      '<g class="glow" fill="none" stroke-width="5" vector-effect="non-scaling-stroke" filter="url(#rblur)">' + glow + "</g>" +
+      '<g class="strands" fill="none" stroke-width="1.3" stroke-opacity=".9" stroke-linejoin="round">' + strands + "</g>";
+    var all = rsvg.querySelectorAll("path");
+    for (var q = 0; q < all.length; q++) all[q].setAttribute("vector-effect", "non-scaling-stroke");
   }
   function placeCursor(minute) {
     rcursor.style.left = (100 * minute / (MINUTES - 1)) + "%";
