@@ -542,3 +542,9 @@ nav a:last-child[aria-current] { color: var(--violet); }
 :is(.hero,.page-hero,.product-intro,.contact-page,.split,.principles,.feature-card) p:not(.eyebrow,.product-category,.lede) { font-size: 17px; line-height: 1.65; }
 .lede { font-size: 19px; }
 @media (max-width: 650px) { .lede { font-size: 17px; } }
+
+/* Small text floor: labels, captions and footer no smaller than 13-14px. */
+.eyebrow, .status, .product-category, .footer-inner strong { font-size: 13px; }
+.relief-label, .relief-event, .relief-scale, .relief-hint, .relief figcaption,
+.topology figcaption, .glass figcaption, .chart-key p, .pressure-scale { font-size: 14px; }
+.footer-links a, .footer-inner > a { font-size: 15px; }
