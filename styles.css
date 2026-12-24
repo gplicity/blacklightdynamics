@@ -577,3 +577,7 @@ nav a:last-child[aria-current] { color: var(--violet); }
 .home-how .step { color: var(--violet); margin-right: 4px; }
 .home-how .section-heading { align-items: end; }
 .hero-actions { margin-top: 32px; }
+@media (max-width: 650px) {
+  .home-how .section-heading .text-link { align-self: start; }
+  .cascade-define { font-size: 19px; }
+}
