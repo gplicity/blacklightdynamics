@@ -232,7 +232,11 @@
   }
 
   // ---- Pressure over time: one ribbon per measure, drawn from the same invented rows ----
-  var RW = 1200, RH = 56, RMAX = 30;
+  // Lanes are ordered so that measures that act on each other sit side by side. The couplings are the ones
+  // the whitepaper names: backlog affects latency; retries affect demand and cost; saturation changes capacity.
+  var LANES = [6, 1, 2, 3, 0, 4, 5];
+  var BLEED = { 2: [3], 4: [0, 5], 6: [1] };
+  var RW = 1200, RH = 56, RMAX = 34;
   var HEAT = [[0, [63, 92, 255]], [.3, [142, 114, 255]], [.55, [209, 83, 232]], [.78, [255, 122, 89]], [1, [255, 69, 96]]];
   var COOL = [[0, [27, 111, 134]], [1, [79, 227, 208]]];
   function ramp(stops, v) {
@@ -259,7 +263,8 @@
   }
   var rmap = $(".rmap"), rsvg = rmap.querySelector("svg"), rcursor = $(".rcursor"), rtag = $(".rtag");
   var rlabels = $(".rlabels"), rticks = $(".rticks");
-  AXES.forEach(function (axis, i) {
+  LANES.forEach(function (i) {
+    var axis = AXES[i];
     var li = document.createElement("li");
     li.textContent = axis[0];
     if (i === CAPACITY) { li.className = "cap"; li.title = axis[1]; }
@@ -272,43 +277,49 @@
   }
   // Each measure is a bundle of fine strands. The bundle opens up and warms as the value rises,
   // and the strands weave more as the pressure grows. The values come from the same invented rows.
-  var STRANDS = 15, SAMPLES = 150;
+  var STRANDS = 24, SAMPLES = 150, SPILL = 9;
   function between(series, i, x) {
     var f = x * (MINUTES - 1), a = Math.floor(f), b = Math.min(MINUTES - 1, a + 1), t = f - a;
     t = (1 - Math.cos(t * Math.PI)) / 2;
     return series[a][i] + (series[b][i] - series[a][i]) * t;
   }
   var ribKey = "";
+  function strand(series, i, row, f, k, target) {
+    var cy = RH * row + RH / 2, pts = [];
+    var ty = target === undefined ? cy : RH * LANES.indexOf(target) + RH / 2;
+    for (var n = 0; n <= SAMPLES; n++) {
+      var x = n / SAMPLES, v = between(series, i, x);
+      var spread = f * (2 + (RMAX - 2) * v);
+      var weave = v * 11 * Math.sin(x * Math.PI * 2 * (1.3 + (k % 6) * .3) + k * .9 + i * 1.3);
+      // A coupled ribbon drifts toward the lane it affects, more as its own pressure rises.
+      var drift = target === undefined ? 0 : (ty - cy) * Math.pow(v, 1.8) * 0.8;
+      pts.push([x * RW, cy + spread * (target === undefined ? 1 : .55) + weave + drift]);
+    }
+    return '<path d="M' + pts.map(function (p) { return p[0].toFixed(1) + "," + p[1].toFixed(1); }).join("L") + '"/>';
+  }
   function ribbons(series) {
     var key = state.scenario + "-" + state.view;
     if (key === ribKey) return;
     ribKey = key;
     var defs = "", strands = "", glow = "";
-    AXES.forEach(function (axis, i) {
-      var cy = RH * i + RH / 2, stops = "", paths = "";
-      series.forEach(function (row, m) {
-        stops += '<stop offset="' + (m / (MINUTES - 1)).toFixed(3) + '" stop-color="' + ramp(i === CAPACITY ? COOL : HEAT, row[i]) + '"/>';
+    LANES.forEach(function (i, row) {
+      var stops = "", paths = "", bleeds = "";
+      series.forEach(function (r, m) {
+        stops += '<stop offset="' + (m / (MINUTES - 1)).toFixed(3) + '" stop-color="' + ramp(i === CAPACITY ? COOL : HEAT, r[i]) + '"/>';
       });
       defs += '<linearGradient id="rg' + i + '" gradientUnits="userSpaceOnUse" x1="0" x2="' + RW + '" y1="0" y2="0">' + stops + "</linearGradient>";
-      for (var k = 0; k < STRANDS; k++) {
-        var f = k / (STRANDS - 1) * 2 - 1, pts = [];
-        for (var n = 0; n <= SAMPLES; n++) {
-          var x = n / SAMPLES, v = between(series, i, x);
-          var spread = f * (2 + (RMAX - 2) * v);
-          var weave = v * 9 * Math.sin(x * Math.PI * 2 * (1.4 + (k % 5) * .33) + k * .9 + i * 1.3);
-          pts.push([x * RW, cy + spread + weave]);
-        }
-        var d = "M" + pts.map(function (p) { return p[0].toFixed(1) + "," + p[1].toFixed(1); }).join("L");
-        paths += '<path d="' + d + '"/>';
-      }
-      strands += '<g stroke="url(#rg' + i + ')">' + paths + "</g>";
-      glow += '<g stroke="url(#rg' + i + ')">' + paths + "</g>";
+      for (var k = 0; k < STRANDS; k++) paths += strand(series, i, row, k / (STRANDS - 1) * 2 - 1, k);
+      (BLEED[i] || []).forEach(function (target) {
+        for (var q = 0; q < SPILL; q++) bleeds += strand(series, i, row, q / (SPILL - 1) * 2 - 1, q + 3, target);
+      });
+      strands += '<g stroke="url(#rg' + i + ')">' + paths + bleeds + "</g>";
+      glow += '<g stroke="url(#rg' + i + ')">' + paths + bleeds + "</g>";
     });
     rsvg.innerHTML = "<defs>" + defs + '<filter id="rblur" x="-5%" y="-20%" width="110%" height="140%"><feGaussianBlur stdDeviation="10 6"/></filter></defs>' +
-      '<g class="glow" fill="none" stroke-width="5" vector-effect="non-scaling-stroke" filter="url(#rblur)">' + glow + "</g>" +
-      '<g class="strands" fill="none" stroke-width="1.3" stroke-opacity=".9" stroke-linejoin="round">' + strands + "</g>";
+      '<g class="glow" fill="none" stroke-width="5" filter="url(#rblur)">' + glow + "</g>" +
+      '<g class="strands" fill="none" stroke-width="1.2" stroke-opacity=".85" stroke-linejoin="round">' + strands + "</g>";
     var all = rsvg.querySelectorAll("path");
-    for (var q = 0; q < all.length; q++) all[q].setAttribute("vector-effect", "non-scaling-stroke");
+    for (var z = 0; z < all.length; z++) all[z].setAttribute("vector-effect", "non-scaling-stroke");
   }
   function placeCursor(minute) {
     rcursor.style.left = (100 * minute / (MINUTES - 1)) + "%";
