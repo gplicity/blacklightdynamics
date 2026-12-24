@@ -6,7 +6,7 @@
   "bubbles": [
     {
       "label": "Demand",
-      "text": "The work arriving at a component. A scenario sets it, and it can arrive steadily or in bursts.",
+      "text": "The work arriving at a component. A scenario sets the incoming traffic, and it can arrive steadily or in bursts. Retries and other components can add more.",
       "footer": "shape"
     },
     {
@@ -21,22 +21,22 @@
     },
     {
       "label": "Latency",
-      "text": "Delay building up. A growing backlog pushes latency up.",
+      "text": "Delay building up. A growing queue can make requests wait longer.",
       "footer": "shape"
     },
     {
       "label": "Retries",
-      "text": "Failures and repeated work. A retry policy can help one request while making the load on the whole architecture worse.",
+      "text": "Errors and retries. A retry policy can help one request while making the load on the whole architecture worse.",
       "footer": "shape"
     },
     {
       "label": "Cost",
-      "text": "Money spent under load. It moves with the other measures, and retries push it up too.",
+      "text": "Money spent under load. Retries create extra work. Whether that raises the bill depends on how the service is priced and how much capacity you already pay for.",
       "footer": "shape"
     },
     {
       "label": "Saturation",
-      "text": "Behavior near the limit. Approaching a limit changes how much a component can effectively handle.",
+      "text": "Behavior near the limit. A component may queue, slow down or reject work as it reaches its limit.",
       "footer": "shape"
     },
     {
@@ -46,72 +46,32 @@
     },
     {
       "label": "Choose a scenario",
-      "text": "The same total load can behave very differently depending on its shape. A million requests spread evenly across many Moments is a very different situation from the same million landing in just a few. A scenario states which one you mean.",
+      "text": "The same total load can behave very differently depending on its shape. A million requests spread evenly across many Moments is a very different situation from the same million landing in just a few. A scenario states which one you mean, and how many Moments it runs.",
       "footer": "note"
     },
     {
       "label": "Review the run",
-      "text": "You get a record of what the simulated load did to the simulated system. It shows where work backed up, what absorbed it, what got worse, and what is still unknown because an input was missing.",
-      "footer": "note"
-    },
-    {
-      "label": "What if demand doubles?",
-      "text": "Extra demand rarely stays where it arrives. A burst the front door accepts can turn up as pressure at a function or database further downstream. Cascade is designed to follow where that pressure goes, Moment by Moment.",
-      "footer": "note"
-    },
-    {
-      "label": "What if we change the architecture?",
-      "text": "Change the system in a second, alternate run, keeping the same load across the same Moments. Then compare how pressure forms, moves, builds and drains in each. Cascade is designed to keep the original run unchanged.",
-      "footer": "note"
-    },
-    {
-      "label": "What if we add capacity here?",
-      "text": "Relief in one place can move the load to another. More ingress capacity admits more of a spike, but the functions and database behind it then take more pressure. Local relief only counts once downstream and later effects have been checked.",
-      "footer": "note"
-    },
-    {
-      "label": "What if someone challenges the plan?",
-      "text": "Every run is designed to record its scenario, assumptions and evidence. With the same inputs, versions and assumptions, a run is designed to give the same trace. A changed assumption makes a new, separately identified run instead of rewriting the old one.",
-      "footer": "note"
-    },
-    {
-      "label": "Surface hidden risk",
-      "text": "A locally healthy component can hide pressure building somewhere else. Relief in one place can simply move the load to another, so the path pressure takes matters as much as where it starts.",
-      "footer": "note"
-    },
-    {
-      "label": "Anticipate performance",
-      "text": "Demand can turn into delay, then a dependency throttling, then retries arriving in later Moments, until the total work and recovery time grow. No single step shows the whole chain.",
-      "footer": "note"
-    },
-    {
-      "label": "Understand cost exposure",
-      "text": "Cost is one of the seven pressure measures, not a separate topic. Retries, for example, affect demand, errors and cost together, so cost is read alongside reliability and delay.",
-      "footer": "note"
-    },
-    {
-      "label": "Make the case, repeatably",
-      "text": "A run is designed to record its scenario, assumptions and evidence, so it can be repeated and your team can examine and challenge the same thing.",
+      "text": "The planned run record would show where work backed up, what changed and which inputs were missing.",
       "footer": "note"
     },
     {
       "label": "Specified before built",
-      "text": "Cascade’s behavior is written down as a rule first. A result is meant to be traceable from the conclusion back to the inputs, facts and rules that produced it.",
+      "text": "We write down how the model should behave, then test the implementation against those rules. A result is meant to be traceable from the conclusion back to the inputs, facts and rules that produced it.",
       "footer": "note"
     },
     {
       "label": "Assumptions in plain sight",
-      "text": "Every value that affects a result is designed to be recorded with where it came from and whether it was measured or assumed. Missing inputs are meant to stay visible as unknown, not quietly turned into zero or certainty.",
+      "text": "A run is designed to show where important inputs came from, including which values the team assumed. Missing inputs are meant to stay visible as unknown, not quietly turned into zero or certainty.",
       "footer": "note"
     },
     {
       "label": "Honest about limits",
-      "text": "Cascade’s own tests show the engine follows its rules. They don’t show it matches a real cloud. That match is a hypothesis still to be tested, and the early engine is so far running on our own scenarios.",
+      "text": "Cascade’s own tests show the engine follows its rules in the cases they cover. They don’t show it matches a real cloud. That match is a hypothesis still to be tested, and the early engine is so far running on our own scenarios.",
       "footer": "note"
     },
     {
       "label": "How Cascade works, and where it is today",
-      "text": "Cascade is software in development. An early engine exists, but there is no product or interface yet. It is already running on our own scenarios, and its modeling is still being validated. Ask us about the method or about what has been built.",
+      "text": "Cascade is software in development. An early engine exists, but there is no product or interface yet. It is already running on our own scenarios. Ask us about the method or about what has been built.",
       "footer": "note"
     },
     {

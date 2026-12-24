@@ -38,7 +38,6 @@ img { display: block; max-width: 100%; height: auto; }
   z-index: 2;
 }
 .header-inner {
-  width: min(1232px, 90%);
   display: flex;
   align-items: center;
   min-height: 68px;
@@ -52,7 +51,7 @@ nav a, .footer-inner a, .text-link {
   transition: color .2s;
 }
 nav a { font-size: 16px; font-weight: 400; padding-block: 8px; }
-nav a:first-child, nav a:last-child { margin-left: auto; }
+nav a:first-child { margin-left: auto; }
 nav a[aria-current], nav a:hover, .footer-inner a:hover, .text-link:hover { color: #fff; }
 nav a[aria-current]:not(:last-child) { color: var(--violet); }
 .button, nav a:last-child {
@@ -70,7 +69,7 @@ nav a[aria-current]:not(:last-child) { color: var(--violet); }
   text-decoration: none;
   transition: border-color .2s, background-color .2s;
 }
-nav a:last-child { padding: 7px 19px; border-radius: 14px; }
+nav a:last-child { padding: 8px 0; border-radius: 14px; }
 .button:hover, nav a:last-child:hover, nav a:last-child[aria-current] {
   border-color: #8e72ff99;
   background: #292338;
@@ -215,7 +214,7 @@ body { overflow-x: clip; }
   box-shadow: inset 0 1px #ffffff05;
 }
 .statement { width: min(1104px,86%); margin-inline: auto; border-bottom: 0; background-color: var(--bg); }
-.statement > .shell { width: 100%; padding-inline: clamp(28px,3.5vw,48px); }
+.statement > .shell { width: 100%; }
 .split { padding-block: var(--section-space); align-items: start; grid-template-columns: .65fr 1.35fr; }
 .split > .eyebrow { padding-top: 12px; }
 .split .text-link, .contact-page .button, .feature-card .button, .product-intro .button { margin-top: 20px; }
@@ -237,6 +236,7 @@ body { overflow-x: clip; }
 .status::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--violet); box-shadow: 0 0 10px #9475ff; }
 .principles { display: grid; grid-template-columns: repeat(3,1fr); }
 .principles article { padding: clamp(22px,2.5vw,34px); }
+.principles article:first-child, .decision-grid article:nth-child(odd) { padding-left: 0; }
 .principles article + article { border-left: 1px solid var(--line); }
 .principles h3 { font-size: 24px; letter-spacing: -.04em; font-weight: 600; }
 .decision-grid { grid-template-columns: repeat(2,1fr); }
@@ -244,7 +244,7 @@ body { overflow-x: clip; }
 .decision-grid article:nth-child(even) { border-left: 1px solid var(--line); }
 .decision-grid article:nth-child(n+3) { border-top: 1px solid var(--line); }
 .rule { display: block; width: 28px; height: 2px; background: var(--violet); margin-bottom: 22px; }
-.closing { flex-direction: column; text-align: center; border-width: 1px 0 0; background-color: var(--bg); }
+.closing { flex-direction: column; align-items: flex-start; text-align: left; border-width: 1px 0 0; background-color: var(--bg); }
 footer { border-top: 1px solid var(--line); padding-block: 36px; color: var(--muted); font-size: 14px; }
 .footer-inner strong { color: #fff; letter-spacing: .12em; font-size: 12px; }
 .footer-inner p { margin: 6px 0 0; }
@@ -313,13 +313,13 @@ footer { border-top: 1px solid var(--line); padding-block: 36px; color: var(--mu
 /* MOCKUP: key under the radar chart */
 .hero-chart { margin: 0; }
 .chart-key { max-width: 520px; margin: 10px auto 0; font-family: var(--sans); }
-.pressure-scale { display: flex; align-items: center; gap: 10px; justify-content: center; font-size: 12px; letter-spacing: 0; color: var(--muted); }
+.pressure-scale { display: flex; align-items: center; gap: 10px; justify-content: center; font-size: 13px; letter-spacing: 0; color: var(--muted); }
 .pressure-scale i { width: 120px; height: 6px; border-radius: 6px; background: linear-gradient(90deg, #7a52f0, #b179e6 55%, #ff5a6e); }
 .chart-key dl { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 28px; margin: 18px 0 0; }
 .chart-key dl div { display: block; }
 .chart-key dt { font-size: 14px; font-weight: 600; color: #c9c2dc; }
 .chart-key dd { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.4; }
-.chart-key p { margin: 14px 0 0; text-align: center; font-size: 12px; color: var(--muted); font-style: italic; }
+.chart-key p { margin: 14px 0 0; text-align: center; font-size: 13px; color: var(--muted); font-style: italic; }
 
 /* Home headline is short, so it can be larger on wide screens. */
 @media (min-width: 901px) {
@@ -336,7 +336,7 @@ footer { border-top: 1px solid var(--line); padding-block: 36px; color: var(--mu
 }
 
 /* Centered statement: eyebrow and title centered, body text stays left-aligned in a centered column. */
-.split-center { justify-items: center; text-align: center; gap: 0; }
+.split-center { justify-items: start; text-align: left; gap: 0; }
 .split-center > .eyebrow { padding-top: 0; }
 .split-center .statement-body { width: min(100%, 640px); text-align: left; margin-top: 8px; }
 
@@ -384,25 +384,25 @@ footer .copyright { margin-top: 6px; font-size: 14px; }
 /* Relief-to-load illustration beside the "Why Cascade" statement: rows = components, columns = time. */
 .relief { margin: 0; min-width: 0; }
 .relief-grid { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 3px 10px; align-items: center; }
-.relief-label { font-size: 12px; color: var(--muted); white-space: nowrap; }
+.relief-label { font-size: 13px; color: var(--muted); white-space: nowrap; }
 .relief-row { display: grid; grid-template-columns: repeat(24, 1fr); gap: 2px; }
 .relief-cell { height: 17px; border-radius: 6px; background-color: #1d1c27; transition: background-color .3s ease; }
 .relief-cell.now { box-shadow: inset 0 0 0 1px rgb(255 255 255 / .45); }
-.relief-event { grid-column: 2; position: relative; height: 16px; font-size: 12px; color: var(--muted); }
+.relief-event { grid-column: 2; position: relative; height: 16px; font-size: 13px; color: var(--muted); }
 .relief-event span { position: absolute; left: var(--at); transform: translateX(-50%); white-space: nowrap; opacity: 0; transition: opacity .3s ease; }
 .relief-event span.on { opacity: 1; }
 .relief-bar { height: 6px; margin-top: 10px; border-radius: 6px; background: linear-gradient(90deg, #1d1c27, #8e72ff 40%, #e9a3ba 72%, #f995aa); border: 1px solid var(--line); }
-.relief-scale { display: flex; justify-content: space-between; margin-top: 4px; font-size: 12px; color: var(--muted); }
+.relief-scale { display: flex; justify-content: space-between; margin-top: 4px; font-size: 13px; color: var(--muted); }
 .relief-status { margin-top: 12px; min-height: 1.4em; font-size: 14px; color: #fff; }
-.relief figcaption { margin-top: 4px; font-size: 12px; color: var(--muted); }
+.relief figcaption { margin-top: 4px; font-size: 13px; color: var(--muted); }
 @media (min-width: 901px) {
   /* Keep the heading full width; paragraphs left, heatmap right. */
   .split-visual { grid-template-columns: minmax(0, 1fr) 340px; column-gap: clamp(28px, 4vw, 56px); row-gap: 0; align-items: start; }
   .split-visual > div { display: contents; }
   .split-visual > div > .eyebrow { grid-column: 1 / -1; grid-row: 1; }
   .split-visual > div > h2 { grid-column: 1 / -1; grid-row: 2; }
-  .split-visual > div > p:not(.eyebrow) { grid-column: 1; }
-  .split-visual > .relief, .split-visual > .topology { grid-column: 2; grid-row: 3 / span 3; align-self: center; margin-top: 18px; }
+  .split-visual > div > .split-text { grid-column: 1; grid-row: 3; align-self: start; }
+  .split-visual > .relief, .split-visual > .topology { grid-column: 2; grid-row: 3; align-self: center; margin-top: 18px; }
 }
 @media (max-width: 900px) { .relief, .topology { margin-top: 16px; } }
 
@@ -410,7 +410,7 @@ footer .copyright { margin-top: 6px; font-size: 14px; }
 .topology { margin: 0; min-width: 0; }
 .topology svg { display: block; width: 100%; height: auto; }
 .topology .pressure-scale { margin-top: 10px; }
-.topology figcaption { margin-top: 6px; font-size: 12px; color: var(--muted); text-align: center; }
+.topology figcaption { margin-top: 6px; font-size: 13px; color: var(--muted); text-align: center; }
 .topology .glow { transform-box: fill-box; transform-origin: center; animation: topology-glow 4s ease-in-out infinite; }
 @keyframes topology-glow { 0%, 100% { transform: scale(.85); opacity: .7; } 50% { transform: scale(1.12); opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .topology .glow { animation: none; } .topology .pulse { display: none; } }
@@ -422,7 +422,7 @@ footer .copyright { margin-top: 6px; font-size: 14px; }
 /* Audience line under a section heading. */
 .section-heading p:not(.eyebrow) { color: var(--muted); max-width: 640px; margin: 18px 0 0; font-size: 18px; line-height: 1.7; }
 
-.relief-hint { margin-top: 10px; font-size: 12px; color: var(--muted); }
+.relief-hint { margin-top: 10px; font-size: 13px; color: var(--muted); }
 
 /* Home: small icon beside each axis name in the chart key. */
 .chart-key dt { display: flex; align-items: center; gap: 8px; }
@@ -430,12 +430,15 @@ footer .copyright { margin-top: 6px; font-size: 14px; }
 .chart-key dd { padding-left: 28px; }
 
 /* Home: Cascade card, centered. The logo is cropped to its own edges. */
-.feature-lead { grid-template-columns: minmax(0, 1fr); text-align: center; }
-.feature-lead .cascade-art { aspect-ratio: auto; width: 100%; max-width: 440px; margin: 0 auto 28px; overflow: visible; }
+.feature-lead { grid-template-columns: minmax(0, 1fr); text-align: left; }
+.feature-lead .cascade-art { aspect-ratio: auto; width: 100%; max-width: 440px; margin: 0 0 28px; overflow: visible; }
 .feature-lead .cascade-art img { width: 100%; height: auto; object-fit: contain; }
 .feature-lead .status { display: inline-flex; margin-bottom: 4px; }
 @media (max-width: 900px) { .feature-lead .cascade-art { max-width: 340px; } }
-.feature-lead p { margin-inline: auto; }
+.feature-lead p { margin-inline: 0; }
+/* Home's Cascade card (logo and button) stays centered. */
+.featured .feature-lead { text-align: center; }
+.featured .feature-lead .cascade-art { margin: 0 auto 28px; }
 
 /* Home: one-line definition under the Cascade card tagline. */
 .feature-lead .card-define { margin-top: 14px; color: #c9c2dc; font-family: var(--display); font-style: italic; font-size: 24px; line-height: 1.3; letter-spacing: 0; }
@@ -452,33 +455,16 @@ footer .copyright { margin-top: 6px; font-size: 14px; }
   .section-heading > .glass { grid-column: 2; grid-row: 3 / span 2; align-self: center; margin-top: 18px; }
 }
 .glass svg { display: block; width: 100%; height: auto; }
-.glass figcaption { margin-top: 6px; font-size: 12px; color: var(--muted); text-align: center; }
+.glass figcaption { margin-top: 6px; font-size: 13px; color: var(--muted); text-align: center; }
 .glass .glow { transform-box: fill-box; transform-origin: center; animation: topology-glow 4s ease-in-out infinite; }
 @media (max-width: 900px) { .section-heading:has(> .glass) { flex-direction: column; align-items: start; } .section-heading > .glass { width: 100%; max-width: 400px; } }
 @media (prefers-reduced-motion: reduce) { .glass .glow { animation: none; } .glass .pulse { display: none; } }
 
-.hero-copy .dict { margin-top: 22px; max-width: 490px; border-top: 1px solid #ffffff1f; padding-top: 18px; color: #c9c2dc; }
-.dict-head { margin: 0 0 8px; font-size: 18px; }
-.dict-head strong { font-family: var(--display); font-size: 24px; font-weight: 600; color: #fff; }
-.dict-pron { color: var(--muted); margin: 0 6px; }
-.dict-head em { color: var(--muted); }
-.dict ol { margin: 0; padding-left: 22px; font-size: 18px; line-height: 1.5; }
-.dict-eg { display: block; margin-top: 4px; font-style: italic; color: var(--muted); quotes: none; }
-.hero-copy .dict-pair { margin-top: 20px; max-width: 540px; border-top: 1px solid #ffffff1f; padding-top: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; }
-.hero-copy .dict-pair .dict { margin: 0; padding: 0; border: 0; }
-.dict-pair .dict-head { font-size: 16px; }
-.dict-pair .dict-head strong { font-size: 24px; }
-.dict-pair .dict .dict-def { margin: 0; font-size: 16px; line-height: 1.45; }
-@media (max-width: 600px) { .hero-copy .dict-pair { grid-template-columns: 1fr; gap: 16px; } }
-.dict-head .dict-violet { color: #b49fff; }
-.dict-head .dict-pink { color: #e9a3ba; }
 /* Shows only the "Failure has a Shape" line of the Cascade logo image, centered. */
-.tagline-art { width: min(400px, 78%); aspect-ratio: 1208 / 76; overflow: hidden; margin: 40px auto 0; }
-.tagline-art img { display: block; width: 100%; height: auto; margin-top: -19.9%; mix-blend-mode: screen; }
 /* Home Cascade card: a solid, clearly clickable button. */
 .button-cta { padding: 16px 40px; font-size: 18px; font-weight: 600; color: #fff; border: 0; background: linear-gradient(135deg, #7a52f0, #b179e6 60%, #ff7a96); box-shadow: 0 8px 24px #7a52f055; }
 .button-cta:hover, .button-cta:focus-visible { filter: brightness(1.12); transform: translateY(-1px); }
-.product-lead .button-cta { display: flex; width: fit-content; margin: 24px auto 0; }
+.product-lead .button-cta { display: flex; width: fit-content; margin: 24px 0 0; }
 
 /* Info bubbles (bubbles.js): a small "i" on each icon opens a short explanation. */
 .bubble-trigger { position: relative; width: max-content; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; border-radius: 50%; }
@@ -509,23 +495,6 @@ footer .copyright { margin-top: 6px; font-size: 14px; }
 
 .lede strong { font-weight: 700; color: var(--text, #f5f3fb); }
 
-/* The Cascade wordmark: the logo image's letters used as a mask over the logo's violet-to-pink gradient, sized to the surrounding text. */
-.word-cascade {
-  display: inline-block;
-  width: 4.7em;
-  height: 0.8em;
-  vertical-align: -0.06em;
-  background: linear-gradient(90deg, #9d4dff 3%, #c9a0f5 55%, #f58aa0 97%);
-  -webkit-mask: url("images/cascade-logo.png") -0.08em -0.06em / 4.83em auto no-repeat,
-    url("images/cascade-logo.png") -0.08em -0.06em / 4.83em auto no-repeat,
-    url("images/cascade-logo.png") -0.08em -0.06em / 4.83em auto no-repeat;
-  mask: url("images/cascade-logo.png") -0.08em -0.06em / 4.83em auto no-repeat,
-    url("images/cascade-logo.png") -0.08em -0.06em / 4.83em auto no-repeat,
-    url("images/cascade-logo.png") -0.08em -0.06em / 4.83em auto no-repeat;
-  -webkit-mask-mode: luminance, luminance, luminance;
-  mask-mode: luminance, luminance, luminance;
-}
-
 /* Plain black page: no panel borders, no shaded boxes, no tinted glows. */
 :root { --bg: #000; --panel: #000; --line: transparent; }
 .statement, .product-intro, .closing, .contact-card, .feature-card, .principles { border: 0; background: none; box-shadow: none; }
@@ -534,7 +503,6 @@ footer .copyright { margin-top: 6px; font-size: 14px; }
 footer { border-top: 0; }
 .principles article + article, .decision-grid article:nth-child(even), .decision-grid article:nth-child(n+3) { border: 0; }
 :is(.hero,.page-hero,.contact-page)::before, .hero-art { background: none; }
-.hero-copy .dict, .hero-copy .dict-pair { border-top: 0; }
 .readout .track, .relief-bar { background-color: #1d1c27; }
 .button:not(.button-cta), nav a:last-child { border: 0; background: none; box-shadow: none; }
 .button:not(.button-cta):hover, nav a:last-child:hover, nav a:last-child[aria-current] { background: none; color: #b49fff; }

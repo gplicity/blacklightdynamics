@@ -51,6 +51,9 @@
 .controls a[aria-disabled="true"] { pointer-events: none; }
 .timeline:target .controls a:nth-of-type(2) { display: none; }
 .timeline:target .controls a:nth-of-type(3) { display: inline-block; }
+/* When playback reaches the last moment, offer Start over instead of Pause. */
+.timeline:target .frame:nth-child(11) .controls a:nth-of-type(2) { display: inline-block; }
+.timeline:target .frame:nth-child(11) .controls a:nth-of-type(3) { display: none; }
 .frame:nth-child(1) .controls a:nth-of-type(1), .frame:nth-child(11) .controls a:nth-of-type(4) { opacity: 0.35; }
 .story { text-align: center; min-height: 3.4em; margin-bottom: 0; }
 .stage { mix-blend-mode: screen; position: relative; width: 100%; max-width: 380px; margin: 0 auto; aspect-ratio: 760 / 600; }
@@ -226,7 +229,7 @@
 
 /* Products: Failure has a shape sits centered under the hero. */
 @media (min-width: 901px) {
-  .pressure-example section { margin: 0 auto; text-align: center; }
+  .pressure-example section { margin: 0; }
 }
 
 /* Products: intro text and note read left-aligned; the two radars are kept well apart. */
