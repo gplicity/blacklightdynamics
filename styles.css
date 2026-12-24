@@ -457,7 +457,7 @@ footer .copyright { margin-top: 6px; font-size: 14px; }
   .section-heading > .glass { grid-column: 2; grid-row: 3 / span 2; align-self: center; margin-top: 18px; }
 }
 .glass svg { display: block; width: 100%; height: auto; }
-.glass figcaption { margin-top: 6px; font-size: 13px; color: var(--muted); text-align: center; }
+.glass figcaption { margin-top: 6px; font-size: 13px; color: var(--muted); text-align: center; text-wrap: balance; }
 .glass .glow { transform-box: fill-box; transform-origin: center; animation: topology-glow 4s ease-in-out infinite; }
 @media (max-width: 900px) { .section-heading:has(> .glass) { flex-direction: column; align-items: start; } .section-heading > .glass { width: 100%; max-width: 400px; } }
 @media (prefers-reduced-motion: reduce) { .glass .glow { animation: none; } .glass .pulse { display: none; } }
