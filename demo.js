@@ -215,6 +215,8 @@
     var series = seriesFor(scenario, state.view), title = viewNames()[state.view];
     $(".big").innerHTML = radar(title, series[0], series[minute], minute);
     $(".readout").innerHTML = readout(series[minute], title + " at moment " + minute);
+    ribbons(series);
+    placeCursor(minute);
 
     smallBox.innerHTML = "";
     PARTS.forEach(function (part, i) {
@@ -228,6 +230,85 @@
     });
     updateLive(minute);
   }
+
+  // ---- Pressure over time: one ribbon per measure, drawn from the same invented rows ----
+  var RW = 1200, RH = 44, RMAX = 18;
+  var HEAT = [[0, [63, 92, 255]], [.3, [142, 114, 255]], [.55, [209, 83, 232]], [.78, [255, 122, 89]], [1, [255, 69, 96]]];
+  var COOL = [[0, [27, 111, 134]], [1, [79, 227, 208]]];
+  function ramp(stops, v) {
+    v = Math.max(0, Math.min(1, v));
+    for (var k = 0; k < stops.length - 1; k++) {
+      if (v <= stops[k + 1][0]) {
+        var t = (v - stops[k][0]) / (stops[k + 1][0] - stops[k][0]), a = stops[k][1], b = stops[k + 1][1];
+        return "rgb(" + a.map(function (c, j) { return Math.round(c + (b[j] - c) * t); }).join(",") + ")";
+      }
+    }
+    return "rgb(" + stops[stops.length - 1][1].join(",") + ")";
+  }
+  // A smooth line through the points (Catmull-Rom turned into cubic curves).
+  function curve(pts, first) {
+    var d = first ? "M" : "L";
+    d += pts[0][0].toFixed(1) + "," + pts[0][1].toFixed(1);
+    for (var i = 0; i < pts.length - 1; i++) {
+      var p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(pts.length - 1, i + 2)];
+      d += "C" + (p1[0] + (p2[0] - p0[0]) / 6).toFixed(1) + "," + (p1[1] + (p2[1] - p0[1]) / 6).toFixed(1) + " " +
+        (p2[0] - (p3[0] - p1[0]) / 6).toFixed(1) + "," + (p2[1] - (p3[1] - p1[1]) / 6).toFixed(1) + " " +
+        p2[0].toFixed(1) + "," + p2[1].toFixed(1);
+    }
+    return d;
+  }
+  var rmap = $(".rmap"), rsvg = rmap.querySelector("svg"), rcursor = $(".rcursor"), rtag = $(".rtag");
+  var rlabels = $(".rlabels"), rticks = $(".rticks");
+  AXES.forEach(function (axis, i) {
+    var li = document.createElement("li");
+    li.textContent = axis[0];
+    if (i === CAPACITY) { li.className = "cap"; li.title = axis[1]; }
+    rlabels.appendChild(li);
+  });
+  for (var tk = 0; tk < MINUTES; tk++) {
+    var tick = document.createElement("span");
+    tick.textContent = tk;
+    rticks.appendChild(tick);
+  }
+  function ribbons(series) {
+    var defs = "", bands = "", glow = "";
+    AXES.forEach(function (axis, i) {
+      var cy = RH * i + RH / 2, top = [], bottom = [], stops = "";
+      series.forEach(function (row, m) {
+        var x = RW * m / (MINUTES - 1), h = 3 + (RMAX - 3) * row[i];
+        top.push([x, cy - h]); bottom.push([x, cy + h]);
+        stops += '<stop offset="' + (m / (MINUTES - 1)).toFixed(3) + '" stop-color="' + ramp(i === CAPACITY ? COOL : HEAT, row[i]) + '"/>';
+      });
+      defs += '<linearGradient id="rg' + i + '" x1="0" x2="1" y1="0" y2="0">' + stops + "</linearGradient>";
+      var d = curve(top, true) + curve(bottom.slice().reverse(), false) + "Z";
+      bands += '<path d="' + d + '" fill="url(#rg' + i + ')" fill-opacity=".9" stroke="url(#rg' + i + ')" stroke-width="1.2" vector-effect="non-scaling-stroke"/>';
+      glow += '<path d="' + d + '" fill="url(#rg' + i + ')"/>';
+      // Fine lines inside each ribbon, like strands, so the ribbon reads as a surface.
+      [-.66, -.33, 0, .33, .66].forEach(function (f) {
+        var line = series.map(function (row, m) { return [RW * m / (MINUTES - 1), cy + f * (3 + (RMAX - 3) * row[i])]; });
+        bands += '<path d="' + curve(line, true) + '" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width=".8" vector-effect="non-scaling-stroke"/>';
+      });
+    });
+    rsvg.innerHTML = "<defs>" + defs + '<filter id="rblur" x="-5%" y="-30%" width="110%" height="160%"><feGaussianBlur stdDeviation="9 5"/></filter></defs>' +
+      '<g class="glow" filter="url(#rblur)">' + glow + "</g>" + bands;
+  }
+  function placeCursor(minute) {
+    rcursor.style.left = (100 * minute / (MINUTES - 1)) + "%";
+    rtag.textContent = "Moment " + minute;
+  }
+  function fromPointer(e) {
+    var box = rmap.getBoundingClientRect(), f = (e.clientX - box.left) / box.width;
+    var m = Math.round(Math.max(0, Math.min(1, f)) * (MINUTES - 1));
+    if (m !== Number(slider.value)) { stop(); slider.value = m; show(); }
+  }
+  rmap.addEventListener("pointerdown", function (e) {
+    rmap.setPointerCapture(e.pointerId);
+    fromPointer(e);
+    rmap.addEventListener("pointermove", fromPointer);
+  });
+  function release(e) { rmap.removeEventListener("pointermove", fromPointer); }
+  rmap.addEventListener("pointerup", release);
+  rmap.addEventListener("pointercancel", release);
 
   function stop() {
     clearInterval(state.timer);

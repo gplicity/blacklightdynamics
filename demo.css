@@ -124,3 +124,30 @@
   .stage { grid-template-columns: minmax(0, 1fr); }
   .clock { text-align: left; }
 }
+
+/* Pressure over time: one ribbon per measure, the same invented data as the shapes below. */
+.ribbons { margin: 26px 0 22px; padding: 20px 20px 16px; border: 1px solid var(--line); background: var(--panel); }
+.ribbons h2 { margin: 0 0 4px; font-size: 21px; font-weight: 550; letter-spacing: -.03em; }
+.ribbons-note { margin: 0 0 18px; color: var(--muted); font-size: 14px; max-width: 760px; }
+.ribbons-grid { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); column-gap: 14px; }
+.rlabels { margin: 0; padding: 0; list-style: none; }
+.rlabels li { height: 44px; display: flex; align-items: center; color: white; font-size: 14px; }
+.rlabels li.cap { color: #7fe3d4; }
+.rmap { position: relative; margin: 0 14px; height: 308px; cursor: ew-resize; touch-action: pan-y; user-select: none; }
+.rmap svg { display: block; width: 100%; height: 308px; overflow: visible; }
+.rmap .glow { opacity: .55; }
+.rcursor { position: absolute; top: -6px; bottom: -6px; width: 0; pointer-events: none; }
+.rcursor::before { content: ""; position: absolute; left: -1px; top: 8px; bottom: 0; width: 2px; background: white; box-shadow: 0 0 8px rgba(255,255,255,.55); }
+.rcursor::after { content: ""; position: absolute; left: -5px; top: 4px; width: 10px; height: 10px; border-radius: 50%; background: white; }
+.rtag { position: absolute; bottom: 100%; left: 0; transform: translateX(-50%); margin-bottom: 4px; padding: 2px 10px; white-space: nowrap; font-size: 13px; color: white; background: var(--bg); border: 1px solid var(--violet); border-radius: 999px; }
+.rticks { grid-column: 2; display: flex; justify-content: space-between; margin: 8px 14px 0; padding: 0; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.rticks span { width: 0; display: flex; justify-content: center; }
+.rkey { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 14px 0 0; color: var(--muted); font-size: 13px; }
+.rkey i { width: 120px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, #3f5cff, #8e72ff 30%, #d153e8 55%, #ff7a59 78%, #ff4560); }
+.rkey em { font-style: normal; margin-left: auto; color: #7fe3d4; }
+@media (max-width: 760px) {
+  .ribbons { padding: 16px 12px 12px; }
+  .ribbons-grid { grid-template-columns: 5.6em minmax(0, 1fr); column-gap: 8px; }
+  .rlabels li { font-size: 12.5px; }
+  .rkey em { margin-left: 0; }
+}
