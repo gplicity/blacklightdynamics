@@ -523,3 +523,4 @@ nav a:last-child { font-weight: 400; font-size: 16px; color: var(--muted); }
 @media (min-width: 901px) { nav a:last-child { font-size: 18px; } }
 nav a:last-child:hover { color: #fff; }
 nav a:last-child[aria-current] { color: var(--violet); }
+@media (max-width: 650px) { br.desk { display: none; } }
