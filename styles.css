@@ -1,3 +1,11 @@
+/* Heading typeface: Source Serif 4 (SIL Open Font License, images/fonts/OFL.txt), self-hosted, latin subset. */
+@font-face {
+  font-family: "Source Serif 4";
+  font-style: normal;
+  font-weight: 300 600;
+  font-display: swap;
+  src: url("images/fonts/source-serif-4-latin.woff2") format("woff2");
+}
 :root {
   color-scheme: dark;
   scrollbar-gutter: stable;
@@ -7,7 +15,7 @@
   --line: #2a2935;
   --muted: #aaa9b5;
   --section-space: clamp(40px, 5vw, 72px);
-  --display: "Times New Roman", Times, serif;
+  --display: "Source Serif 4", Georgia, "Times New Roman", serif;
   --sans: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
 }
 @supports not (scrollbar-gutter: stable) {
@@ -524,3 +532,75 @@ nav a:last-child { font-weight: 400; font-size: 16px; color: var(--muted); }
 nav a:last-child:hover { color: #fff; }
 nav a:last-child[aria-current] { color: var(--violet); }
 @media (max-width: 650px) { br.desk { display: none; } }
+
+/* Source Serif 4 is set wider than Times, so headings need less negative tracking. */
+:is(.hero,.page-hero,.contact-page) h1,
+:is(.split,.section-heading,.closing,.product-intro,.contact-card) h2, .feature-card h3 { letter-spacing: -.025em; }
+
+/* Readability: body copy a step larger and lighter on black. */
+:root { --muted: #bdbcc7; }
+:is(.hero,.page-hero,.product-intro,.contact-page,.split,.principles,.feature-card) p:not(.eyebrow,.product-category,.lede) { font-size: 17px; line-height: 1.65; }
+.lede { font-size: 19px; }
+@media (max-width: 650px) { .lede { font-size: 17px; } }
+
+/* Small text floor: labels, captions and footer no smaller than 13-14px. */
+.eyebrow, .status, .product-category, .footer-inner strong { font-size: 13px; }
+.relief-label, .relief-event, .relief-scale, .relief-hint, .relief figcaption,
+.topology figcaption, .glass figcaption, .chart-key p, .pressure-scale { font-size: 14px; }
+.footer-links a, .footer-inner > a { font-size: 15px; }
+@media (min-width: 901px) { .hero h1 { font-size: clamp(64px, 7vw, 98px); } }
+
+/* About: "Our perspective" heading left, text right, so the page uses its full width. */
+@media (min-width: 901px) {
+  .about-hero .lede { max-width: 640px; }
+  .about-perspective { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); column-gap: 6%; align-items: start; }
+  .about-perspective .statement-body { width: auto; margin-top: 34px; }
+  .about-perspective .statement-body p:first-child { margin-top: 0; }
+}
+
+/* Contact: both columns start on one line, and the pair sits in the middle of the screen. */
+@media (min-width: 901px) {
+  .contact-page { min-height: calc(100vh - 330px); align-content: center; align-items: start; }
+  .contact-page .contact-card { padding-top: 0; }
+  .contact-card h2 { margin-top: 0; }
+}
+
+/* Cascade page: link to the walkthrough under the demo, and a closing band. */
+.walkthrough-link { margin-top: 14px; }
+.closing .actions { justify-content: center; }
+.closing-status { margin-top: 16px; color: var(--muted); font-size: 17px; }
+
+/* Cascade page: one plain line under the logo that says what Cascade is. */
+.cascade-define { max-width: 760px; margin: 18px auto 0; font-family: var(--display); font-size: clamp(20px, 1.9vw, 25px); line-height: 1.3; color: #e6e3ef; text-wrap: balance; }
+
+/* Home: how Cascade works, three numbered steps. */
+.home-how .step { color: var(--violet); margin-right: 4px; }
+.home-how .section-heading { align-items: end; }
+.hero-actions { margin-top: 32px; }
+@media (max-width: 650px) {
+  .home-how .section-heading .text-link { align-self: start; }
+  .cascade-define { font-size: 19px; }
+}
+
+/* Homepage */
+.hero-copy h1 { font-weight: 465; }
+.hero-chart .reading { font-style: normal; font-size: 16px; max-width: 42ch; margin-inline: auto; text-wrap: balance; }
+.hero-chart summary { color: var(--violet); text-align: center; padding: 12px 0; cursor: pointer; }
+.hero-chart details dl { margin-top: 6px; }
+.hero-chart .chart-key :is(dt,dd,.bubble-term), .topology figcaption, .glass figcaption { font-size: 15px; }
+.featured .feature-lead .stage { max-width: 54ch; margin: 16px auto 26px; text-wrap: pretty; }
+.featured .feature-lead .actions { justify-content: center; }
+@media (max-width: 650px) {
+  .hero-actions, .featured .feature-lead .actions { flex-direction: column; align-items: center; margin-top: 22px; }
+  .hero-actions .button, .featured .feature-lead .button { width: 100%; }
+  .hero-actions .text-link, .featured .text-link { min-height: 44px; }
+  .hero-chart svg text { font-size: 21px; }
+  .hero-chart .chart-key dl { grid-template-columns: 1fr; gap: 18px; }
+  .home-how .principles { gap: 0; margin-top: 24px; }
+  .home-how .principles article { padding: 0 0 24px 24px; border-left: 1px solid #493775; }
+  .home-how .principles article:last-child { padding-bottom: 0; }
+  .home-how .principles .icon { position: absolute; left: -12px; top: 0; background: black; margin: 0; }
+  .home-how .icon svg { width: 24px; height: 26px; }
+  .home-how .principles h3 { margin-top: 0; }
+  .home-how .principles p { margin-top: 6px; }
+}

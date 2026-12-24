@@ -206,6 +206,7 @@
     return html;
   }
 
+  var lastMoment;
   function show() {
     var scenario = SCENARIOS[state.scenario], minute = Number(slider.value);
     $(".scenario-text").textContent = scenario.text;
@@ -226,6 +227,10 @@
       b.addEventListener("click", function () { state.view = i + 1; buildControls(); show(); });
       smallBox.appendChild(b);
     });
+    if (minute === MINUTES - 1 && lastMoment !== minute) {
+      console.count("Walkthrough reached final moment: " + scenario.name);
+    }
+    lastMoment = minute;
     updateLive(minute);
   }
 
@@ -244,6 +249,7 @@
   playBtn.addEventListener("click", function () {
     if (state.timer) { stop(); return; }
     if (Number(slider.value) === MINUTES - 1) { slider.value = 0; show(); }
+    console.count("Walkthrough playback: " + SCENARIOS[state.scenario].name);
     playBtn.textContent = "Pause";
     state.timer = setInterval(function () {
       var next = step(1);
@@ -451,4 +457,15 @@
   buildControls();
   show();
   app.hidden = false;
+
+  // Play once, the first time the walkthrough comes into view, so it does not open on a still shape.
+  // Skipped when the visitor prefers reduced motion or has already used the controls.
+  if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    var seen = new IntersectionObserver(function (entries) {
+      if (!entries[0].isIntersecting) return;
+      seen.disconnect();
+      if (!state.timer && Number(slider.value) === 0) playBtn.click();
+    }, { threshold: 0.4 });
+    seen.observe(slider);
+  }
 })();

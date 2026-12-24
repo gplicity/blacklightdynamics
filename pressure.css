@@ -206,7 +206,7 @@
 
 /* Failure has a shape: heading and text match the other sections. */
 .pressure-example section > h2 {
-  font-family: "Times New Roman", Times, serif;
+  font-family: var(--display);
   font-weight: 400;
   font-size: clamp(40px, 4.2vw, 62px);
   line-height: 1.04;
