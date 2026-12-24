@@ -10,9 +10,9 @@
   border-left: 3px solid var(--violet);
   background: var(--panel);
   color: var(--muted);
-  font-size: 15px;
+  font-size: 16px;
 }
-.illustration strong { color: white; font-weight: 600; }
+.illustration strong { color: #fff; font-weight: 600; }
 
 .scenarios, .views { display: flex; flex-wrap: wrap; gap: 10px; }
 .scenarios { margin-bottom: 14px; }
@@ -20,7 +20,7 @@
 
 .demo button {
   font: inherit;
-  font-size: 15px;
+  font-size: 16px;
   color: var(--muted);
   background: var(--panel);
   border: 1px solid var(--line);
@@ -29,9 +29,9 @@
   cursor: pointer;
   transition: color .2s, border-color .2s;
 }
-.demo button:hover { color: white; }
+.demo button:hover { color: #fff; }
 .demo button:focus-visible { outline: 2px solid var(--violet); outline-offset: 3px; }
-.demo button[aria-pressed="true"] { color: white; border-color: var(--violet); }
+.demo button[aria-pressed="true"] { color: #fff; border-color: var(--violet); }
 
 .scenario-text { color: var(--muted); max-width: 720px; margin: 0 0 22px; min-height: 3.2em; }
 
@@ -45,11 +45,11 @@
   padding: 10px 16px;
   border: 1px solid var(--violet);
   background: var(--panel);
-  color: white;
-  font-size: 15px;
+  color: #fff;
+  font-size: 16px;
 }
 .bp-banner[hidden] { display: none; }
-.clock { color: white; min-width: 8.5em; text-align: right; }
+.clock { color: #fff; min-width: 8.5em; text-align: right; }
 .story { min-height: 3.2em; margin: 14px 0 0; font-size: 18px; }
 
 .stage {
@@ -65,9 +65,9 @@
 
 .readout { margin: 0; padding: 0; list-style: none; }
 .readout li { display: grid; grid-template-columns: 7.5em 1fr 2.6em; gap: 10px; align-items: center; padding: 7px 0; }
-.readout .name { color: white; }
-.readout .gloss { grid-column: 1 / -1; margin: -4px 0 0; color: var(--muted); font-size: 13px; }
-.readout .track { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; }
+.readout .name { color: #fff; }
+.readout .gloss { grid-column: 1 / -1; margin: -4px 0 0; color: var(--muted); font-size: 14px; }
+.readout .track { height: 6px; background: var(--line); border-radius: 6px; overflow: hidden; }
 /* Same violet-to-red stops as the home radar's edge. The gradient spans the whole track
    (background-size divides by the fill's own percentage), so a bar reddens as its value rises. */
 .readout .fill {
@@ -91,16 +91,16 @@
   padding: 12px 12px 8px;
   text-align: center;
 }
-.small button span { display: block; color: white; margin-bottom: 4px; }
+.small button span { display: block; color: #fff; margin-bottom: 4px; }
 
 .panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr)); gap: 20px; margin-top: 28px; }
 .panel { padding: 22px; border: 1px solid var(--line); background: var(--panel); }
-.panel h2 { margin: 0 0 6px; font-size: 21px; font-weight: 550; letter-spacing: -.03em; }
-.panel h3 { margin: 20px 0 4px; font-size: 16px; font-weight: 550; }
+.panel h2 { margin: 0 0 6px; font-size: 24px; font-weight: 600; letter-spacing: -.04em; }
+.panel h3 { margin: 20px 0 4px; font-size: 16px; font-weight: 600; }
 .panel-note { margin: 0 0 12px; color: var(--muted); font-size: 14px; }
 .panel ol, .panel ul { list-style: none; margin: 0 0 12px; padding: 0; }
 .events li, .spread li { padding: 4px 0; }
-.events p { margin: 0 0 4px; color: var(--muted); font-size: 13px; }
+.events p { margin: 0 0 4px; color: var(--muted); font-size: 14px; }
 .events button, .spread button { display: flex; justify-content: space-between; gap: 12px; width: 100%; border-radius: 6px; text-align: left; padding: 7px 12px; }
 .events em, .spread em { font-style: normal; color: var(--muted); }
 .panel li.none { display: flex; justify-content: space-between; gap: 12px; padding: 7px 12px; color: var(--muted); }
@@ -108,7 +108,7 @@
 .bps li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 0; border-bottom: 1px solid var(--line); }
 .bps li.met { border-bottom-color: var(--violet); }
 .bps select, .bps input[type="number"] {
-  font: inherit; font-size: 14px; color: white; background: var(--bg);
+  font: inherit; font-size: 14px; color: #fff; background: var(--bg);
   border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px;
 }
 .bps input[type="number"] { width: 4.5em; }
@@ -116,7 +116,7 @@
 .bps .on { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 14px; }
 .bps .on input { accent-color: var(--violet); }
 .bps .now { margin-left: auto; color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
-.bps li.met .now { color: white; }
+.bps li.met .now { color: #fff; }
 .bps .none { border-bottom: 0; }
 .bp-add { margin-top: 4px; }
 
