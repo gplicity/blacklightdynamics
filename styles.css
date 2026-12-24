@@ -568,3 +568,4 @@ nav a:last-child[aria-current] { color: var(--violet); }
 /* Cascade page: link to the walkthrough under the demo, and a closing band. */
 .walkthrough-link { margin-top: 14px; }
 .closing .actions { justify-content: center; }
+.closing-status { margin-top: 16px; color: var(--muted); font-size: 17px; }
