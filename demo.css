@@ -124,3 +124,8 @@
   .stage { grid-template-columns: minmax(0, 1fr); }
   .clock { text-align: left; }
 }
+
+/* Lower panels stacked in one readable column instead of a long list beside a near-empty one. */
+.panels { grid-template-columns: minmax(0, 1fr); max-width: 760px; gap: 8px; }
+.panel { padding-inline: 0; }
+.panel-note { font-size: 15px; }
