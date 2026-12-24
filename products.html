@@ -116,6 +116,16 @@
             setTimeout(function () { restore(); y = null; }, 0);
           });
           window.addEventListener('hashchange', restore);
+          /* Play once, the first time the player comes into view, unless the visitor prefers reduced motion or has already chosen a moment. */
+          if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            var seen = new IntersectionObserver(function (entries) {
+              if (!entries[0].isIntersecting) return;
+              seen.disconnect();
+              var play = player.querySelector('a[href="#play"]');
+              if (!location.hash && play) play.click();
+            }, { threshold: 0.4 });
+            seen.observe(player.querySelector('.radars') || player);
+          }
         })();
       </script>
     </div>

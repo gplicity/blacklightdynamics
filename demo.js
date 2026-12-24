@@ -451,4 +451,15 @@
   buildControls();
   show();
   app.hidden = false;
+
+  // Play once, the first time the walkthrough comes into view, so it does not open on a still shape.
+  // Skipped when the visitor prefers reduced motion or has already used the controls.
+  if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    var seen = new IntersectionObserver(function (entries) {
+      if (!entries[0].isIntersecting) return;
+      seen.disconnect();
+      if (!state.timer && Number(slider.value) === 0) playBtn.click();
+    }, { threshold: 0.4 });
+    seen.observe(slider);
+  }
 })();
