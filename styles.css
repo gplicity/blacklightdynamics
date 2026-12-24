@@ -564,3 +564,7 @@ nav a:last-child[aria-current] { color: var(--violet); }
   .contact-page .contact-card { padding-top: 0; }
   .contact-card h2 { margin-top: 0; }
 }
+
+/* Cascade page: link to the walkthrough under the demo, and a closing band. */
+.walkthrough-link { margin-top: 14px; }
+.closing .actions { justify-content: center; }
