@@ -307,3 +307,7 @@
 }
 .pressure-player:has(#play:target) .database { animation: database-labels 12s linear forwards; }
 .radars .chart .name { font-size: 24px; }
+
+/* The heatmap sits under the radars so one run reads in one place. */
+.pressure-player .relief { margin-top: 34px; }
+.pressure-player .relief-cell { height: 20px; }
