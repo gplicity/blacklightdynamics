@@ -1,6 +1,6 @@
 /* Pressure has a shape. Keep the sample's palette and type local to this section. */
 .pressure-example {
-  --text: #f4f2f9;
+  --text: #ece9f5;
   --muted: #aba6ba;
   --line: #24202f;
   --violet: #4a14e8;
@@ -45,7 +45,7 @@
 .ticks { display: flex; margin: 0 0 14px; }
 .ticks a { flex: 1; padding: 8px 0; border-top: 6px solid var(--line); text-align: center; text-decoration: none; font-size: 16px; color: var(--muted); }
 .controls { display: flex; justify-content: center; gap: 10px; }
-.controls a { min-width: 88px; padding: 7px 14px; border: 0; border-radius: 999px; text-align: center; text-decoration: none; font-size: 16px; color: #fff; }
+.controls a { min-width: 88px; padding: 7px 14px; border: 0; border-radius: 999px; text-align: center; text-decoration: none; font-size: 16px; color: #ece9f5; }
 .controls a:nth-of-type(2), .controls a:nth-of-type(3) { background: var(--violet); }
 .controls a:nth-of-type(3) { display: none; }
 .controls a[aria-disabled="true"] { pointer-events: none; }
@@ -59,37 +59,37 @@
 .name { text-align: center; margin: 0 0 8px; }
 .timeline:target > .frame:nth-child(1) { animation-delay: 0.0s; }
 .frame:nth-child(1) .ticks a:nth-of-type(-n+1) { border-top-color: var(--lilac); }
-.frame:nth-child(1) .ticks a:nth-of-type(1) { color: #fff; font-weight: 700; }
+.frame:nth-child(1) .ticks a:nth-of-type(1) { color: #ece9f5; font-weight: 700; }
 .timeline:target > .frame:nth-child(2) { animation-delay: 1.2s; }
 .frame:nth-child(2) .ticks a:nth-of-type(-n+2) { border-top-color: var(--lilac); }
-.frame:nth-child(2) .ticks a:nth-of-type(2) { color: #fff; font-weight: 700; }
+.frame:nth-child(2) .ticks a:nth-of-type(2) { color: #ece9f5; font-weight: 700; }
 .timeline:target > .frame:nth-child(3) { animation-delay: 2.4s; }
 .frame:nth-child(3) .ticks a:nth-of-type(-n+3) { border-top-color: var(--lilac); }
-.frame:nth-child(3) .ticks a:nth-of-type(3) { color: #fff; font-weight: 700; }
+.frame:nth-child(3) .ticks a:nth-of-type(3) { color: #ece9f5; font-weight: 700; }
 .timeline:target > .frame:nth-child(4) { animation-delay: 3.6s; }
 .frame:nth-child(4) .ticks a:nth-of-type(-n+4) { border-top-color: var(--lilac); }
-.frame:nth-child(4) .ticks a:nth-of-type(4) { color: #fff; font-weight: 700; }
+.frame:nth-child(4) .ticks a:nth-of-type(4) { color: #ece9f5; font-weight: 700; }
 .timeline:target > .frame:nth-child(5) { animation-delay: 4.8s; }
 .frame:nth-child(5) .ticks a:nth-of-type(-n+5) { border-top-color: var(--lilac); }
-.frame:nth-child(5) .ticks a:nth-of-type(5) { color: #fff; font-weight: 700; }
+.frame:nth-child(5) .ticks a:nth-of-type(5) { color: #ece9f5; font-weight: 700; }
 .timeline:target > .frame:nth-child(6) { animation-delay: 6.0s; }
 .frame:nth-child(6) .ticks a:nth-of-type(-n+6) { border-top-color: var(--lilac); }
-.frame:nth-child(6) .ticks a:nth-of-type(6) { color: #fff; font-weight: 700; }
+.frame:nth-child(6) .ticks a:nth-of-type(6) { color: #ece9f5; font-weight: 700; }
 .timeline:target > .frame:nth-child(7) { animation-delay: 7.2s; }
 .frame:nth-child(7) .ticks a:nth-of-type(-n+7) { border-top-color: var(--lilac); }
-.frame:nth-child(7) .ticks a:nth-of-type(7) { color: #fff; font-weight: 700; }
+.frame:nth-child(7) .ticks a:nth-of-type(7) { color: #ece9f5; font-weight: 700; }
 .timeline:target > .frame:nth-child(8) { animation-delay: 8.4s; }
 .frame:nth-child(8) .ticks a:nth-of-type(-n+8) { border-top-color: var(--lilac); }
-.frame:nth-child(8) .ticks a:nth-of-type(8) { color: #fff; font-weight: 700; }
+.frame:nth-child(8) .ticks a:nth-of-type(8) { color: #ece9f5; font-weight: 700; }
 .timeline:target > .frame:nth-child(9) { animation-delay: 9.6s; }
 .frame:nth-child(9) .ticks a:nth-of-type(-n+9) { border-top-color: var(--lilac); }
-.frame:nth-child(9) .ticks a:nth-of-type(9) { color: #fff; font-weight: 700; }
+.frame:nth-child(9) .ticks a:nth-of-type(9) { color: #ece9f5; font-weight: 700; }
 .timeline:target > .frame:nth-child(10) { animation-delay: 10.8s; }
 .frame:nth-child(10) .ticks a:nth-of-type(-n+10) { border-top-color: var(--lilac); }
-.frame:nth-child(10) .ticks a:nth-of-type(10) { color: #fff; font-weight: 700; }
+.frame:nth-child(10) .ticks a:nth-of-type(10) { color: #ece9f5; font-weight: 700; }
 .timeline:target > .frame:nth-child(11) { animation-delay: 12.0s; }
 .frame:nth-child(11) .ticks a:nth-of-type(-n+11) { border-top-color: var(--lilac); }
-.frame:nth-child(11) .ticks a:nth-of-type(11) { color: #fff; font-weight: 700; }
+.frame:nth-child(11) .ticks a:nth-of-type(11) { color: #ece9f5; font-weight: 700; }
 .timeline:target > .frame:nth-child(11) { animation-fill-mode: forwards; }
 .worker .stage > :nth-child(2) { clip-path: polygon(50.00% 38.80%, 56.91% 43.02%, 52.87% 50.83%, 51.92% 55.05%, 49.36% 51.68%, 44.25% 51.66%, 43.09% 43.02%); transition: clip-path 0.8s ease-in-out; }
 .pressure-player:has(#m0:target) .worker .stage > :nth-child(2) { clip-path: polygon(50.00% 38.80%, 56.91% 43.02%, 52.87% 50.83%, 51.92% 55.05%, 49.36% 51.68%, 44.25% 51.66%, 43.09% 43.02%); }
@@ -304,3 +304,7 @@
 }
 .pressure-player:has(#play:target) .database { animation: database-labels 12s linear forwards; }
 .radars .chart .name { font-size: 24px; }
+
+/* Same left edge as the rest of the page: heading and text left-aligned, no centering. */
+.pressure-example section { max-width: none; width: 100%; margin: 0; text-align: left; }
+.pressure-player { max-width: 760px; }
