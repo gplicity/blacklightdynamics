@@ -260,6 +260,7 @@ footer { border-top: 1px solid var(--line); padding-block: 36px; color: var(--mu
   .split > .eyebrow { margin: 0; padding: 0; }
   .principles { gap: 0; }
   .principles article + article { border-left: 0; border-top: 1px solid var(--line); }
+  .principles article { padding-left: 0; }
   .decision-grid article:nth-child(even) { border-left: 0; }
   .footer-inner { flex-direction: column; align-items: start; }
 }
