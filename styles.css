@@ -536,3 +536,9 @@ nav a:last-child[aria-current] { color: var(--violet); }
 /* Source Serif 4 is set wider than Times, so headings need less negative tracking. */
 :is(.hero,.page-hero,.contact-page) h1,
 :is(.split,.section-heading,.closing,.product-intro,.contact-card) h2, .feature-card h3 { letter-spacing: -.025em; }
+
+/* Readability: body copy a step larger and lighter on black. */
+:root { --muted: #bdbcc7; }
+:is(.hero,.page-hero,.product-intro,.contact-page,.split,.principles,.feature-card) p:not(.eyebrow,.product-category,.lede) { font-size: 17px; line-height: 1.65; }
+.lede { font-size: 19px; }
+@media (max-width: 650px) { .lede { font-size: 17px; } }
