@@ -576,3 +576,4 @@ nav a:last-child[aria-current] { color: var(--violet); }
 /* Home: how Cascade works, three numbered steps. */
 .home-how .step { color: var(--violet); margin-right: 4px; }
 .home-how .section-heading { align-items: end; }
+.hero-actions { margin-top: 32px; }
