@@ -46,7 +46,7 @@
     },
     {
       "label": "Choose a scenario",
-      "text": "The same total load can behave very differently depending on its shape. A million requests spread evenly across many Moments is a very different situation from the same million landing in just a few. A scenario states which one you mean, and how many Moments it runs.",
+      "text": "The same total load can behave very differently depending on its shape. A million requests arriving in a burst can affect a system very differently from the same million spread out evenly. A scenario states which pattern you mean, and how long to simulate it.",
       "footer": "note"
     },
     {
