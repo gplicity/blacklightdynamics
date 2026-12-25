@@ -1,3 +1,11 @@
+/* Heading typeface: Source Serif 4 (SIL Open Font License, images/fonts/OFL.txt), self-hosted, latin subset. */
+@font-face {
+  font-family: "Source Serif 4";
+  font-style: normal;
+  font-weight: 300 600;
+  font-display: swap;
+  src: url("images/fonts/source-serif-4-latin.woff2") format("woff2");
+}
 :root {
   color-scheme: dark;
   scrollbar-gutter: stable;
@@ -7,7 +15,7 @@
   --line: #2a2935;
   --muted: #aaa9b5;
   --section-space: clamp(24px, 3vw, 40px);
-  --display: "Times New Roman", Times, serif;
+  --display: "Source Serif 4", Georgia, "Times New Roman", serif;
   --sans: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
 }
 @supports not (scrollbar-gutter: stable) {
@@ -706,3 +714,19 @@ nav a:last-child[aria-current] { color: var(--violet); }
   .pressure-player > .key { grid-column: 1; grid-row: 3; margin: 12px 0 0; }
   .pressure-player > .note { grid-column: 1; grid-row: 4; margin: 6px 0 0; font-size: 14px; text-align: center; }
 }
+
+/* Source Serif 4 is set wider than Times, so headings need less negative tracking. */
+:is(.hero,.page-hero,.contact-page) h1,
+:is(.split,.section-heading,.closing,.contact-card) h2, .feature-card h3 { letter-spacing: -.025em; }
+
+/* Readability: body copy a step larger and lighter on black. */
+:root { --muted: #bdbcc7; }
+:is(.hero,.page-hero,.contact-page,.split,.principles,.feature-card,.today-body) p:not(.eyebrow,.lede) { font-size: 17px; line-height: 1.65; }
+.lede { font-size: 19px; }
+@media (max-width: 650px) { .lede { font-size: 17px; } }
+
+/* Small text floor: labels, captions and footer no smaller than 13-14px. */
+.eyebrow, .footer-inner strong { font-size: 13px; }
+.relief-hint, .relief figcaption, .topology figcaption, .glass figcaption, .chart-key p, .pressure-scale { font-size: 14px; }
+.footer-links a, .footer-inner > a { font-size: 15px; }
+
