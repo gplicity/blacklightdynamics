@@ -643,3 +643,66 @@ nav a:last-child[aria-current] { color: var(--violet); }
   .featured .glass svg text { font-size: 13px; }
   .featured .glass svg text[font-size="17"] { font-size: 23px; }
 }
+
+/* Player mock: Play is the invitation; everything else steps back. */
+.pressure-player .controls { gap: 14px; align-items: center; margin-top: 4px; }
+.pressure-player .controls a:nth-of-type(1),
+.pressure-player .controls a:nth-of-type(4) { min-width: 0; padding-inline: 10px; color: var(--muted, #aba6ba); font-size: 15px; }
+.pressure-player .controls a:nth-of-type(2),
+.pressure-player .controls a:nth-of-type(3) {
+  min-width: 148px; padding: 13px 30px; font-size: 19px; font-weight: 600; letter-spacing: .02em;
+  background: linear-gradient(90deg, #7a52f0, #b179e6 55%, #ff5a6e);
+  box-shadow: 0 0 0 0 #b179e600, 0 8px 28px -8px #8e72ffaa;
+}
+.pressure-player .frame:not(:nth-child(11)) .controls a:nth-of-type(2)::before { content: "\25B6"; font-size: .78em; margin-right: 10px; vertical-align: 1px; }
+.pressure-player .controls a:nth-of-type(3)::before { content: "\275A\275A"; font-size: .7em; margin-right: 10px; letter-spacing: -2px; vertical-align: 1px; }
+.pressure-player .frame:nth-child(11) .controls a:nth-of-type(2)::before { content: "\21BB"; margin-right: 10px; }
+.pressure-player .clock { font-size: 18px; color: var(--muted, #aba6ba); margin-bottom: 12px; }
+.pressure-player .ticks { margin-bottom: 22px; }
+.pressure-player .ticks a { font-size: 13px; opacity: .55; padding-top: 6px; }
+.pressure-player .story { margin-top: 14px; font-size: 20px; }
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes play-invite { 0% { box-shadow: 0 0 0 0 #b179e688, 0 8px 28px -8px #8e72ffaa; } 70%, 100% { box-shadow: 0 0 0 16px #b179e600, 0 8px 28px -8px #8e72ffaa; } }
+  .timeline:not(:target):not(:has(.frame:target)) .frame:nth-child(1) .controls a:nth-of-type(2) { animation: play-invite 2.4s ease-out infinite; }
+  .pressure-player .controls a:nth-of-type(2):hover { filter: brightness(1.12); }
+}
+
+/* Player mock: each radar is a dashboard widget (card, header, live dot). */
+.pressure-player .radars .chart {
+  display: flex; flex-direction: column; padding: 18px 18px 14px !important;
+  background: radial-gradient(ellipse 70% 120px at 50% 0%, #b29aff14, transparent), var(--panel);
+  border: 1px solid var(--line); border-radius: 18px;
+  box-shadow: 0 18px 40px -26px #000;
+}
+.pressure-player .radars .chart .name {
+  order: -1; display: flex; align-items: center; gap: 10px; margin: 0 0 4px; text-align: left;
+  font-size: 20px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #e4dff2;
+}
+.pressure-player .radars .chart .name::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #8e72ff; box-shadow: 0 0 10px #9475ff; }
+.pressure-player .radars .chart .stage { max-width: 320px; }
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes widget-live { 50% { opacity: .35; } }
+  .pressure-player:has(#play:target) .radars .chart .name::before { animation: widget-live 1.4s ease-in-out infinite; }
+}
+
+/* Player mock: the heatmap is the third widget, same card and header as the radars. */
+.pressure-player > .relief {
+  padding: 18px 18px 14px;
+  background: radial-gradient(ellipse 70% 120px at 50% 0%, #b29aff14, transparent), var(--panel);
+  border: 1px solid var(--line); border-radius: 18px;
+  box-shadow: 0 18px 40px -26px #000;
+}
+.pressure-player > .relief::before {
+  content: "Heatmap"; display: block; margin: 0 0 14px; padding-left: 19px;
+  font-size: 20px; font-weight: 600; letter-spacing: .08em; line-height: 1.65; text-transform: uppercase; color: #e4dff2;
+  background: radial-gradient(circle 4.5px at 4.5px 50%, #8e72ff 96%, transparent) no-repeat, radial-gradient(circle 9px at 4.5px 50%, #9475ff66, transparent) no-repeat;
+}
+/* Player layout: controls centered on top, the three cards in one row beneath, tops aligned. */
+@media (min-width: 1000px) {
+  .pressure-example section > p:first-child { text-align: center; margin-inline: auto; max-width: none; }
+  .pressure-player > .timeline { grid-column: 1 / -1; grid-row: 1; width: min(712px, 100%); justify-self: center; margin-bottom: 8px; }
+  .pressure-player > .radars { grid-column: 1; grid-row: 2; align-self: start; }
+  .pressure-example .pressure-player > .relief { grid-column: 2; grid-row: 2 / span 3; align-self: start; margin-top: 0; }
+  .pressure-player > .key { grid-column: 1; grid-row: 3; margin: 12px 0 0; }
+  .pressure-player > .note { grid-column: 1; grid-row: 4; margin: 6px 0 0; font-size: 14px; text-align: center; }
+}

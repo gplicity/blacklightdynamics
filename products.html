@@ -7,7 +7,7 @@
     <path d="M4 4l16 16M4 20L20 4"/>
   </svg>
 </button>
-<nav id="main-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="products.html" aria-current="page">Cascade</a><a href="contact.html">Contact</a></nav></div></header><main id="main"><section class="shell cascade-mark"><div class="cascade-lead"><h1><img src="images/cascade.png" alt="Cascade: failure has a shape" width="1672" height="941"></h1><p class="cascade-intro">Cascade is being developed to simulate a scenario against a cloud architecture and draw each component&rsquo;s pressure as a shape, one moment at a time. As pressure builds and moves, the shape changes.</p></div><figure class="hero-chart">
+<nav id="main-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="products.html" aria-current="page">Cascade</a><a href="contact.html">Contact</a></nav></div></header><main id="main"><section class="shell cascade-mark"><div class="cascade-lead"><h1><img src="images/cascade.png" alt="Cascade: failure has a shape" width="1672" height="941"></h1><p class="cascade-intro">Cascade is being developed to simulate a scenario against a cloud architecture and draw each component&rsquo;s pressure as a shape, one moment at a time. As pressure builds and moves, the shape changes.</p><p class="cascade-intro">Work (demand) arrives, capacity (what the system can handle) absorbs it, and whatever it can&rsquo;t shows up as backlog, latency, retries, cost and saturation.</p></div><figure class="hero-chart">
 
 <svg class="hero-art" viewBox="-285 -272 570 544" role="img" aria-labelledby="pressure-title pressure-description" focusable="false">
 
@@ -121,7 +121,7 @@
 </figure></section>
     <div class="pressure-example">
       <section>
-        <p>Press Play to watch an illustration, and the <span class="tint-pink">heatmap</span> below it will follow along.</p>
+        <p>Press Play to watch an illustration, and the <span class="tint-pink">heatmap</span> will follow along.</p>
         <div class="pressure-player">
           <div class="timeline" id="play">
             <div class="frame" id="m0">
@@ -210,20 +210,24 @@
             </div>
           </div>
           <p class="key"><span class="before"></span>At the start <span class="after"></span>At this moment</p><figure class="relief" aria-label="Illustration: after workers are added, the queue cools while the database heats up."><div class="relief-grid" aria-hidden="true"></div><div class="relief-bar" aria-hidden="true"></div><div class="relief-scale" aria-hidden="true"><span>Low pressure</span><span>High pressure</span></div><p class="relief-hint">The grid fills in as the player above moves.</p></figure>
-        </div>
         <p class="note">Illustration only. These shapes and the grid are made up to show the idea. They are not Cascade results or screens.</p>
+        </div>
       </section>
       <script>
         /* The controls are plain links, so the browser jumps to each target. Keep the page where it is. */
         (function () {
           var player = document.querySelector('.pressure-player');
           if (!player) return;
-          var y = null;
-          function restore() { if (y !== null) { window.scrollTo({ top: y, behavior: 'instant' }); } }
+          var y = null, timer = null;
+          function restore() { if (y !== null && window.scrollY !== y) { window.scrollTo({ top: y, behavior: 'instant' }); } }
+          function release() { y = null; window.removeEventListener('scroll', restore); }
           player.addEventListener('click', function (e) {
             if (!e.target.closest('a[href^="#"]')) return;
             y = window.scrollY;
-            setTimeout(function () { restore(); y = null; }, 0);
+            /* Scroll events fire before the next paint, so the jump to the target is undone before it is ever drawn. */
+            window.addEventListener('scroll', restore);
+            clearTimeout(timer);
+            timer = setTimeout(release, 300);
           });
           window.addEventListener('hashchange', restore);
         })();
