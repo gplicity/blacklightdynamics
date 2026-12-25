@@ -116,12 +116,12 @@
   }
 
   function wireAll() {
-    document.querySelectorAll(".principles article").forEach(card => {
+    document.querySelectorAll(".principles:not([data-no-info]) article").forEach(card => {
       const heading = card.querySelector("h3");
       if (heading) wireIcon(card, heading.textContent.trim());
     });
     document.querySelectorAll(".contact-topics li").forEach(item => wireIcon(item, item.textContent.trim()));
-    document.querySelectorAll(".chart-key dl > div").forEach(wireRow);
+    document.querySelectorAll(".chart-key:not([data-no-info]) dl > div").forEach(wireRow);
   }
 
   document.addEventListener("click", event => {
