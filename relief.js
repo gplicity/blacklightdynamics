@@ -13,7 +13,7 @@
     { name: 'API',      f: function (t) { return 0.2 + 0.2 * ramp(t, ADD, 10); } },
     { name: 'Workers',  f: function (t) { return 0.22 + 0.45 * ramp(t, ADD - 1, 2); } },
     { name: 'Queue',    f: function (t) { return t < ADD ? 0.18 + 0.77 * ramp(t, 1, 7) : 0.95 - 0.8 * ramp(t, ADD, 7); } },
-    { name: 'Database', f: function (t) { return 0.15 + 0.83 * ramp(t, ADD + 1, 9); } },
+    { name: 'Database', f: function (t) { return t <= ADD + 7 ? 0.15 + 0.83 * ramp(t, ADD + 1, 6) : 0.98 - 0.58 * ramp(t, ADD + 7, 8); } },
     { name: 'Storage',  f: function (t) { return 0.1 + 0.45 * ramp(t, ADD + 4, 9); } },
     { name: 'Reports',  f: function (t) { return 0.1 + 0.35 * ramp(t, ADD + 6, 9); } }
   ];

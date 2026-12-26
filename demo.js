@@ -14,7 +14,7 @@
     ["Cost", "What the load is costing"],
     ["Saturation", "How close to the limit"]
   ];
-  var PARTS = ["Event Hub", "Functions", "Cosmos DB"];
+  var PARTS = ["Queue", "Workers", "Database"];
   var MINUTES = 12;
   var CAPACITY = 1; // index of the Capacity axis
 
@@ -22,13 +22,13 @@
   var SCENARIOS = [
     {
       name: "Retry storm",
-      text: "Cosmos DB slows down for a moment. Functions retry, the retries add load, and the slowdown feeds itself.",
+      text: "The database slows down for a moment. Workers retry, the retries add load, and the slowdown feeds itself.",
       story: [
         "Quiet start.", "Traffic is steady.", "Traffic is steady.",
-        "Cosmos DB starts to answer more slowly.", "Some calls time out and are tried again.",
-        "The retries add to the load on Cosmos DB.", "Functions spend more time waiting than working.",
-        "Retries now outnumber new work.", "Event Hub starts to fill up behind Functions.",
-        "Cosmos DB is saturated. Every call is slow.", "The original slowdown has passed, but the retries remain.",
+        "The database starts to answer more slowly.", "Some calls time out and are tried again.",
+        "The retries add to the load on the database.", "Workers spend more time waiting than working.",
+        "Retries now outnumber new work.", "The queue starts to fill up behind the workers.",
+        "The database is saturated. Every call is slow.", "The original slowdown has passed, but the retries remain.",
         "Pressure slowly drains once retries stop."
       ],
       parts: [
@@ -39,12 +39,12 @@
     },
     {
       name: "Hot partition",
-      text: "Most traffic lands on one slice of Cosmos DB. The database looks fine overall, but that slice is overwhelmed.",
+      text: "Most traffic lands on one slice of the database. The database looks fine overall, but that slice is overwhelmed.",
       story: [
-        "Quiet start.", "Traffic grows and favors a few popular items.", "One slice of Cosmos DB takes most of the load.",
-        "That slice slows down. The rest of the database is idle.", "Functions wait longer for each answer.",
-        "Functions keep sending requests to the hot slice, which makes it worse.", "Cosmos DB is at its limit on that slice.",
-        "Calls are rejected and tried again.", "The strain shows up in Functions as well.",
+        "Quiet start.", "Traffic grows and favors a few popular items.", "One slice of the database takes most of the load.",
+        "That slice slows down. The rest of the database is idle.", "Workers wait longer for each answer.",
+        "Workers keep sending requests to the hot slice, which makes it worse.", "The database is at its limit on that slice.",
+        "Calls are rejected and tried again.", "The strain shows up in the workers as well.",
         "Traffic eases a little.", "The hot slice slowly recovers.", "Back to a calmer shape."
       ],
       parts: [
@@ -55,12 +55,12 @@
     },
     {
       name: "Cascade collapse",
-      text: "A burst of traffic overwhelms Functions. Each part then pushes its trouble onto the next until nothing is healthy.",
+      text: "A burst of traffic overwhelms the workers. Each part then pushes its trouble onto the next until nothing is healthy.",
       story: [
-        "Quiet start.", "A burst of traffic arrives.", "Event Hub absorbs it, as designed.",
-        "Functions can't keep up.", "Work piles up in Event Hub.", "Slow Functions begin to time out.",
-        "Retries add to the burst.", "Cosmos DB takes the retried load.",
-        "Cosmos DB slows, so Functions slow further.", "Every part is near its limit.",
+        "Quiet start.", "A burst of traffic arrives.", "The queue absorbs it, as designed.",
+        "Workers can't keep up.", "Work piles up in the queue.", "Slow workers begin to time out.",
+        "Retries add to the burst.", "The database takes the retried load.",
+        "The database slows, so workers slow further.", "Every part is near its limit.",
         "Nothing is recovering without help.", "Still saturated."
       ],
       parts: [
@@ -73,10 +73,10 @@
       name: "Recovery wave",
       text: "A short burst passes, and the system looks recovered. Then the backed-up work reaches the database and a second wave of pressure follows, this time in the database.",
       story: [
-        "Quiet start.", "Traffic begins to climb.", "The queue worker falls behind.",
-        "Work is piling up in Event Hub.", "More Functions are added.", "Event Hub is as full as it gets. The extra Functions are about to pay off.",
-        "The drained work lands on Cosmos DB.", "The queue is nearly clear. Pressure is now in the database.",
-        "Traffic eases, but Cosmos DB is still catching up.", "Cosmos DB is at its worst.",
+        "Quiet start.", "Traffic begins to climb.", "The workers fall behind.",
+        "Work is piling up in the queue.", "More workers are added.", "The queue is as full as it gets. The extra workers are about to pay off.",
+        "The drained work lands on the database.", "The queue is nearly clear. Pressure is now in the database.",
+        "Traffic eases, but the database is still catching up.", "The database is at its worst.",
         "Calmer, though not back to the start.", "Calmer still."
       ],
       parts: [
