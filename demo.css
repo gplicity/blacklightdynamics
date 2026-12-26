@@ -38,6 +38,15 @@
 .timebar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .scrub { position: relative; flex: 1 1 220px; min-width: 160px; display: block; padding-bottom: 12px; }
 .timebar input { display: block; width: 100%; margin: 0; accent-color: var(--violet); }
+/* The same player buttons as the home page. */
+.demo .timebar .step-back, .demo .timebar .step-forward { display: inline-flex; align-items: center; justify-content: center; width: 48px; min-width: 48px; height: 48px; padding: 0; border: 1px solid #3b3550; border-radius: 50%; background: none; color: #c9c2dc; font-size: 0; }
+.demo .timebar .step-back:hover, .demo .timebar .step-forward:hover { border-color: #8e72ff; color: #fff; }
+.demo .timebar .step-back::before, .demo .timebar .step-forward::before { content: ""; width: 13px; height: 16px; background: currentColor; clip-path: polygon(0 50%, 68% 0, 68% 50%, 82% 50%, 82% 0, 100% 0, 100% 100%, 82% 100%, 82% 50%, 68% 50%, 68% 100%); }
+.demo .timebar .step-forward::before { clip-path: polygon(0 0, 18% 0, 18% 50%, 32% 50%, 32% 0, 100% 50%, 32% 100%, 32% 50%, 18% 50%, 18% 100%, 0 100%); }
+.demo .timebar .play { border-radius: 999px; }
+.demo .timebar .play, .demo .timebar .play:hover { min-width: 148px; padding: 13px 30px; border: 0; color: #fff; font-size: 19px; font-weight: 600; background: linear-gradient(90deg, #7a52f0, #b179e6 55%, #ff5a6e); box-shadow: 0 8px 28px -8px #8e72ffaa; }
+.demo .timebar .play::before { content: "\25B6"; font-size: .78em; margin-right: 10px; }
+.demo .timebar .play[data-playing]::before { content: "\275A\275A"; font-size: .7em; letter-spacing: -2px; }
 .marks { position: absolute; left: 0; right: 0; bottom: 0; height: 8px; pointer-events: none; }
 .marks span { position: absolute; top: 0; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: var(--violet); }
 .bp-banner {

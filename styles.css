@@ -654,8 +654,10 @@ nav a:last-child[aria-current] { color: var(--violet); }
 
 /* Player mock: Play is the invitation; everything else steps back. */
 .pressure-player .controls { gap: 14px; align-items: center; margin-top: 4px; }
-.pressure-player .controls a:nth-of-type(1),
-.pressure-player .controls a:nth-of-type(4) { min-width: 0; padding-inline: 10px; color: var(--muted, #aba6ba); font-size: 15px; }
+.pressure-player .controls a:nth-of-type(1), .pressure-player .controls a:nth-of-type(4) { display: inline-flex; align-items: center; justify-content: center; width: 48px; min-width: 48px; height: 48px; padding: 0; border: 1px solid #3b3550; border-radius: 50%; background: none; color: #c9c2dc; font-size: 0; }
+.pressure-player .controls a:nth-of-type(1):hover, .pressure-player .controls a:nth-of-type(4):hover { border-color: #8e72ff; color: #fff; }
+.pressure-player .controls a:nth-of-type(1)::before, .pressure-player .controls a:nth-of-type(4)::before { content: ""; width: 13px; height: 16px; background: currentColor; clip-path: polygon(0 50%, 68% 0, 68% 50%, 82% 50%, 82% 0, 100% 0, 100% 100%, 82% 100%, 82% 50%, 68% 50%, 68% 100%); }
+.pressure-player .controls a:nth-of-type(4)::before { clip-path: polygon(0 0, 18% 0, 18% 50%, 32% 50%, 32% 0, 100% 50%, 32% 100%, 32% 50%, 18% 50%, 18% 100%, 0 100%); }
 .pressure-player .controls a:nth-of-type(2),
 .pressure-player .controls a:nth-of-type(3) {
   min-width: 148px; padding: 13px 30px; font-size: 19px; font-weight: 600; letter-spacing: .02em;

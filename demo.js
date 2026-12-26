@@ -342,6 +342,7 @@
   function stop() {
     clearInterval(state.timer);
     state.timer = null;
+    delete playBtn.dataset.playing;
     playBtn.textContent = "Play";
   }
   function step(delta) {
@@ -354,6 +355,7 @@
   playBtn.addEventListener("click", function () {
     if (state.timer) { stop(); return; }
     if (Number(slider.value) === MINUTES - 1) { slider.value = 0; show(); }
+    playBtn.dataset.playing = "";
     playBtn.textContent = "Pause";
     state.timer = setInterval(function () {
       var next = step(1);
