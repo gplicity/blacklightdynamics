@@ -55,21 +55,6 @@
       "footer": "note"
     },
     {
-      "label": "Specified before built",
-      "text": "We write down how the model should behave, then test the implementation against those rules. A result is meant to be traceable from the conclusion back to the inputs, facts and rules that produced it.",
-      "footer": "note"
-    },
-    {
-      "label": "Assumptions in plain sight",
-      "text": "A run is designed to show where important inputs came from, including which values the team assumed. Missing inputs are meant to stay visible as unknown, not quietly turned into zero or certainty.",
-      "footer": "note"
-    },
-    {
-      "label": "Honest about limits",
-      "text": "Cascade’s own tests show the engine follows its rules in the cases they cover. They don’t show it matches a real cloud. That match is a hypothesis still to be tested, and the early engine is so far running on our own scenarios.",
-      "footer": "note"
-    },
-    {
       "label": "How Cascade works, and where it is today",
       "text": "Cascade is software in development. An early engine exists, but there is no product or interface yet. It is already running on our own scenarios. Ask us about the method or about what has been built.",
       "footer": "note"
