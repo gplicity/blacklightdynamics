@@ -737,7 +737,8 @@ nav a:last-child[aria-current] { color: var(--violet); }
 
 /* Front page top: headline, one sentence, two actions. */
 .cascade-mark .product-lead { text-align: left; }
-.product-lead .product-logo { display: block; width: 230px; height: auto; margin: 0 0 4px; }
+.product-lead .product-logo { --logo: min(360px, 100%); display: block; width: var(--logo); height: auto; margin: -24px 0 -22px -54px; }
+@media (max-width: 650px) { .product-lead .product-logo { --logo: 300px; margin: -20px 0 -18px -45px; } }
 .cascade-mark .product-lead h1 { width: auto; max-width: 560px; aspect-ratio: auto; overflow: visible; margin: 0 0 20px; font-family: var(--display); font-weight: 400; }
 .cascade-mark .product-lead h1 em { display: inline; font-style: normal; color: var(--violet); }
 .product-lead .lede { margin: 0 0 26px; max-width: 520px; }
