@@ -738,7 +738,7 @@ nav a:last-child[aria-current] { color: var(--violet); }
 /* Front page top: headline, one sentence, two actions. */
 .cascade-mark .product-lead { text-align: left; }
 .product-lead .product-logo { display: block; width: 230px; height: auto; margin: 0 0 4px; }
-.cascade-mark .product-lead h1 { width: auto; max-width: 560px; aspect-ratio: auto; overflow: visible; margin: 0 0 20px; font-family: var(--display); font-weight: 400; font-size: clamp(30px, 2.8vw, 38px); line-height: 1.12; }
+.cascade-mark .product-lead h1 { width: auto; max-width: 560px; aspect-ratio: auto; overflow: visible; margin: 0 0 20px; font-family: var(--display); font-weight: 400; }
 .cascade-mark .product-lead h1 em { display: inline; font-style: normal; color: var(--violet); }
 .product-lead .lede { margin: 0 0 26px; max-width: 520px; }
 .product-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; }
@@ -748,3 +748,9 @@ nav a:last-child[aria-current] { color: var(--violet); }
 /* Headline on two lines: a slightly wider text column; narrow screens wrap freely. */
 @media (min-width: 1100px) { .cascade-mark:has(.product-lead) { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); } .cascade-mark .product-lead h1 { max-width: none; white-space: nowrap; } }
 @media (max-width: 1099px) { .product-lead h1 br { display: none; } }
+
+/* One hero title size on every page. */
+html body main :is(.hero, .page-hero, .contact-page, .product-lead) h1 { font-size: clamp(30px, 2.8vw, 38px); line-height: 1.12; }
+/* Section headings stay below the hero title. */
+html body main :is(.split, .section-heading, .closing, .contact-card, .today-body, .today, .pressure-example section) h2,
+html body main .feature-card h3 { font-size: clamp(24px, 2.1vw, 30px); line-height: 1.18; }
