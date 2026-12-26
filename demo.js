@@ -215,6 +215,8 @@
     var series = seriesFor(scenario, state.view), title = viewNames()[state.view];
     $(".big").innerHTML = radar(title, series[0], series[minute], minute);
     $(".readout").innerHTML = readout(series[minute], title + " at moment " + minute);
+    ribbons(series);
+    placeCursor(minute);
 
     smallBox.innerHTML = "";
     PARTS.forEach(function (part, i) {
@@ -228,6 +230,114 @@
     });
     updateLive(minute);
   }
+
+  // ---- Pressure over time: one ribbon per measure, drawn from the same invented rows ----
+  // Lanes are ordered so that measures that act on each other sit side by side. The couplings are the ones
+  // the whitepaper names: backlog affects latency; retries affect demand and cost; saturation changes capacity.
+  var LANES = [6, 1, 2, 3, 0, 4, 5];
+  var BLEED = { 2: [3], 4: [0, 5], 6: [1] };
+  var RW = 1200, RH = 56, RMAX = 34;
+  var HEAT = [[0, [63, 92, 255]], [.3, [142, 114, 255]], [.55, [209, 83, 232]], [.78, [255, 122, 89]], [1, [255, 69, 96]]];
+  var COOL = [[0, [27, 111, 134]], [1, [79, 227, 208]]];
+  function ramp(stops, v) {
+    v = Math.max(0, Math.min(1, v));
+    for (var k = 0; k < stops.length - 1; k++) {
+      if (v <= stops[k + 1][0]) {
+        var t = (v - stops[k][0]) / (stops[k + 1][0] - stops[k][0]), a = stops[k][1], b = stops[k + 1][1];
+        return "rgb(" + a.map(function (c, j) { return Math.round(c + (b[j] - c) * t); }).join(",") + ")";
+      }
+    }
+    return "rgb(" + stops[stops.length - 1][1].join(",") + ")";
+  }
+  // A smooth line through the points (Catmull-Rom turned into cubic curves).
+  function curve(pts, first) {
+    var d = first ? "M" : "L";
+    d += pts[0][0].toFixed(1) + "," + pts[0][1].toFixed(1);
+    for (var i = 0; i < pts.length - 1; i++) {
+      var p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(pts.length - 1, i + 2)];
+      d += "C" + (p1[0] + (p2[0] - p0[0]) / 6).toFixed(1) + "," + (p1[1] + (p2[1] - p0[1]) / 6).toFixed(1) + " " +
+        (p2[0] - (p3[0] - p1[0]) / 6).toFixed(1) + "," + (p2[1] - (p3[1] - p1[1]) / 6).toFixed(1) + " " +
+        p2[0].toFixed(1) + "," + p2[1].toFixed(1);
+    }
+    return d;
+  }
+  var rmap = $(".rmap"), rsvg = rmap.querySelector("svg"), rcursor = $(".rcursor"), rtag = $(".rtag");
+  var rlabels = $(".rlabels"), rticks = $(".rticks");
+  LANES.forEach(function (i) {
+    var axis = AXES[i];
+    var li = document.createElement("li");
+    li.textContent = axis[0];
+    if (i === CAPACITY) { li.className = "cap"; li.title = axis[1]; }
+    rlabels.appendChild(li);
+  });
+  for (var tk = 0; tk < MINUTES; tk++) {
+    var tick = document.createElement("span");
+    tick.textContent = tk;
+    rticks.appendChild(tick);
+  }
+  // Each measure is a bundle of fine strands. The bundle opens up and warms as the value rises,
+  // and the strands weave more as the pressure grows. The values come from the same invented rows.
+  var STRANDS = 24, SAMPLES = 150, SPILL = 9;
+  function between(series, i, x) {
+    var f = x * (MINUTES - 1), a = Math.floor(f), b = Math.min(MINUTES - 1, a + 1), t = f - a;
+    t = (1 - Math.cos(t * Math.PI)) / 2;
+    return series[a][i] + (series[b][i] - series[a][i]) * t;
+  }
+  var ribKey = "";
+  function strand(series, i, row, f, k, target) {
+    var cy = RH * row + RH / 2, pts = [];
+    var ty = target === undefined ? cy : RH * LANES.indexOf(target) + RH / 2;
+    for (var n = 0; n <= SAMPLES; n++) {
+      var x = n / SAMPLES, v = between(series, i, x);
+      var spread = f * (2 + (RMAX - 2) * v);
+      var weave = v * 11 * Math.sin(x * Math.PI * 2 * (1.3 + (k % 6) * .3) + k * .9 + i * 1.3);
+      // A coupled ribbon drifts toward the lane it affects, more as its own pressure rises.
+      var drift = target === undefined ? 0 : (ty - cy) * Math.pow(v, 1.8) * 0.8;
+      pts.push([x * RW, cy + spread * (target === undefined ? 1 : .55) + weave + drift]);
+    }
+    return '<path d="M' + pts.map(function (p) { return p[0].toFixed(1) + "," + p[1].toFixed(1); }).join("L") + '"/>';
+  }
+  function ribbons(series) {
+    var key = state.scenario + "-" + state.view;
+    if (key === ribKey) return;
+    ribKey = key;
+    var defs = "", strands = "", glow = "";
+    LANES.forEach(function (i, row) {
+      var stops = "", paths = "", bleeds = "";
+      series.forEach(function (r, m) {
+        stops += '<stop offset="' + (m / (MINUTES - 1)).toFixed(3) + '" stop-color="' + ramp(i === CAPACITY ? COOL : HEAT, r[i]) + '"/>';
+      });
+      defs += '<linearGradient id="rg' + i + '" gradientUnits="userSpaceOnUse" x1="0" x2="' + RW + '" y1="0" y2="0">' + stops + "</linearGradient>";
+      for (var k = 0; k < STRANDS; k++) paths += strand(series, i, row, k / (STRANDS - 1) * 2 - 1, k);
+      (BLEED[i] || []).forEach(function (target) {
+        for (var q = 0; q < SPILL; q++) bleeds += strand(series, i, row, q / (SPILL - 1) * 2 - 1, q + 3, target);
+      });
+      strands += '<g stroke="url(#rg' + i + ')">' + paths + bleeds + "</g>";
+      glow += '<g stroke="url(#rg' + i + ')">' + paths + bleeds + "</g>";
+    });
+    rsvg.innerHTML = "<defs>" + defs + '<filter id="rblur" x="-5%" y="-20%" width="110%" height="140%"><feGaussianBlur stdDeviation="10 6"/></filter></defs>' +
+      '<g class="glow" fill="none" stroke-width="5" filter="url(#rblur)">' + glow + "</g>" +
+      '<g class="strands" fill="none" stroke-width="1.2" stroke-opacity=".85" stroke-linejoin="round">' + strands + "</g>";
+    var all = rsvg.querySelectorAll("path");
+    for (var z = 0; z < all.length; z++) all[z].setAttribute("vector-effect", "non-scaling-stroke");
+  }
+  function placeCursor(minute) {
+    rcursor.style.left = (100 * minute / (MINUTES - 1)) + "%";
+    rtag.textContent = "Moment " + minute;
+  }
+  function fromPointer(e) {
+    var box = rmap.getBoundingClientRect(), f = (e.clientX - box.left) / box.width;
+    var m = Math.round(Math.max(0, Math.min(1, f)) * (MINUTES - 1));
+    if (m !== Number(slider.value)) { stop(); slider.value = m; show(); }
+  }
+  rmap.addEventListener("pointerdown", function (e) {
+    rmap.setPointerCapture(e.pointerId);
+    fromPointer(e);
+    rmap.addEventListener("pointermove", fromPointer);
+  });
+  function release(e) { rmap.removeEventListener("pointermove", fromPointer); }
+  rmap.addEventListener("pointerup", release);
+  rmap.addEventListener("pointercancel", release);
 
   function stop() {
     clearInterval(state.timer);
