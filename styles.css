@@ -756,3 +756,6 @@ html body main :is(.split, .section-heading, .closing, .contact-card, .today-bod
 html body main .feature-card h3 { font-size: clamp(24px, 2.1vw, 30px); line-height: 1.18; }
 /* With a label above the heading, the graphic sits beside the whole text block. */
 @media (min-width: 901px) { .featured .section-heading:has(> div > .eyebrow) > div > :is(.eyebrow, h2) { grid-column: 1; } .featured .section-heading:has(> div > .eyebrow) > .glass { grid-row: 1 / span 4; align-self: start; margin-top: 0; } }
+/* About headline: each sentence stays on its own line. */
+html body main .featured .section-heading h2 { font-size: clamp(24px, 2.05vw, 27.5px); }
+@media (min-width: 901px) and (max-width: 1199px) { .featured .section-heading:has(> div > .eyebrow) > div > :is(.eyebrow, h2) { grid-column: 1 / -1; } .featured .section-heading:has(> div > .eyebrow) > .glass { grid-row: 3 / span 2; } }
