@@ -257,27 +257,27 @@
 .worker { --c0:#c9c2dc; --c1:#c9c2dc; --c2:#c9c2dc; --c3:#c9c2dc; --c4:#c9c2dc; --c5:#c9c2dc; --c6:#c9c2dc; }
 .pressure-player:has(#m0:target) .worker { --c0:#c9c2dc; --c1:#c9c2dc; --c2:#c9c2dc; --c3:#c9c2dc; --c4:#c9c2dc; --c5:#c9c2dc; --c6:#c9c2dc; }
 .pressure-player:has(#m1:target) .worker { --c0:#c9c2dc; --c1:#c9c2dc; --c2:#c9c2dc; --c3:#c9c2dc; --c4:#c9c2dc; --c5:#c9c2dc; --c6:#c9c2dc; }
-.pressure-player:has(#m2:target) .worker { --c0:#dfaec5; --c1:#c9c2dc; --c2:#c9c2dc; --c3:#c9c2dc; --c4:#c9c2dc; --c5:#c9c2dc; --c6:#d4b8d1; }
-.pressure-player:has(#m3:target) .worker { --c0:#dfaec5; --c1:#c9c2dc; --c2:#d4b8d1; --c3:#c9c2dc; --c4:#c9c2dc; --c5:#c9c2dc; --c6:#e9a3ba; }
+.pressure-player:has(#m2:target) .worker { --c0:#dfaec5; --c1:#e9a3ba; --c2:#c9c2dc; --c3:#c9c2dc; --c4:#c9c2dc; --c5:#c9c2dc; --c6:#d4b8d1; }
+.pressure-player:has(#m3:target) .worker { --c0:#dfaec5; --c1:#e9a3ba; --c2:#d4b8d1; --c3:#c9c2dc; --c4:#c9c2dc; --c5:#c9c2dc; --c6:#e9a3ba; }
 .pressure-player:has(#m4:target) .worker { --c0:#dfaec5; --c1:#c9c2dc; --c2:#f995aa; --c3:#dfaec5; --c4:#c9c2dc; --c5:#c9c2dc; --c6:#e9a3ba; }
-.pressure-player:has(#m5:target) .worker { --c0:#dfaec5; --c1:#dab2ca; --c2:#c9c2dc; --c3:#c9c2dc; --c4:#c9c2dc; --c5:#c9c2dc; --c6:#c9c2dc; }
-.pressure-player:has(#m6:target) .worker { --c0:#dfaec5; --c1:#dab2ca; --c2:#c9c2dc; --c3:#c9c2dc; --c4:#c9c2dc; --c5:#c9c2dc; --c6:#c9c2dc; }
-.pressure-player:has(#m7:target) .worker { --c0:#dfaec5; --c1:#dab2ca; --c2:#c9c2dc; --c3:#c9c2dc; --c4:#c9c2dc; --c5:#c9c2dc; --c6:#c9c2dc; }
-.pressure-player:has(#m8:target) .worker { --c0:#c9c2dc; --c1:#dab2ca; --c2:#c9c2dc; --c3:#c9c2dc; --c4:#c9c2dc; --c5:#c9c2dc; --c6:#c9c2dc; }
-.pressure-player:has(#m9:target) .worker { --c0:#c9c2dc; --c1:#dab2ca; --c2:#c9c2dc; --c3:#c9c2dc; --c4:#c9c2dc; --c5:#c9c2dc; --c6:#c9c2dc; }
-.pressure-player:has(#m10:target) .worker { --c0:#c9c2dc; --c1:#dab2ca; --c2:#c9c2dc; --c3:#c9c2dc; --c4:#c9c2dc; --c5:#c9c2dc; --c6:#c9c2dc; }
+.pressure-player:has(#m5:target) .worker { --c0:#dfaec5; --c1:#c9c2dc; --c2:#c9c2dc; --c3:#c9c2dc; --c4:#c9c2dc; --c5:#c9c2dc; --c6:#c9c2dc; }
+.pressure-player:has(#m6:target) .worker { --c0:#dfaec5; --c1:#c9c2dc; --c2:#c9c2dc; --c3:#c9c2dc; --c4:#c9c2dc; --c5:#c9c2dc; --c6:#c9c2dc; }
+.pressure-player:has(#m7:target) .worker { --c0:#dfaec5; --c1:#c9c2dc; --c2:#c9c2dc; --c3:#c9c2dc; --c4:#c9c2dc; --c5:#c9c2dc; --c6:#c9c2dc; }
+.pressure-player:has(#m8:target) .worker { --c0:#c9c2dc; --c1:#c9c2dc; --c2:#c9c2dc; --c3:#c9c2dc; --c4:#c9c2dc; --c5:#c9c2dc; --c6:#c9c2dc; }
+.pressure-player:has(#m9:target) .worker { --c0:#c9c2dc; --c1:#c9c2dc; --c2:#c9c2dc; --c3:#c9c2dc; --c4:#c9c2dc; --c5:#c9c2dc; --c6:#c9c2dc; }
+.pressure-player:has(#m10:target) .worker { --c0:#c9c2dc; --c1:#c9c2dc; --c2:#c9c2dc; --c3:#c9c2dc; --c4:#c9c2dc; --c5:#c9c2dc; --c6:#c9c2dc; }
 @keyframes worker-labels {
   0% { --c0:#c9c2dc; --c1:#c9c2dc; --c2:#c9c2dc; --c3:#c9c2dc; --c4:#c9c2dc; --c5:#c9c2dc; --c6:#c9c2dc; }
   10% { --c0:#c9c2dc; --c1:#c9c2dc; --c2:#c9c2dc; --c3:#c9c2dc; --c4:#c9c2dc; --c5:#c9c2dc; --c6:#c9c2dc; }
-  20% { --c0:#dfaec5; --c1:#c9c2dc; --c2:#c9c2dc; --c3:#c9c2dc; --c4:#c9c2dc; --c5:#c9c2dc; --c6:#d4b8d1; }
-  30% { --c0:#dfaec5; --c1:#c9c2dc; --c2:#d4b8d1; --c3:#c9c2dc; --c4:#c9c2dc; --c5:#c9c2dc; --c6:#e9a3ba; }
+  20% { --c0:#dfaec5; --c1:#e9a3ba; --c2:#c9c2dc; --c3:#c9c2dc; --c4:#c9c2dc; --c5:#c9c2dc; --c6:#d4b8d1; }
+  30% { --c0:#dfaec5; --c1:#e9a3ba; --c2:#d4b8d1; --c3:#c9c2dc; --c4:#c9c2dc; --c5:#c9c2dc; --c6:#e9a3ba; }
   40% { --c0:#dfaec5; --c1:#c9c2dc; --c2:#f995aa; --c3:#dfaec5; --c4:#c9c2dc; --c5:#c9c2dc; --c6:#e9a3ba; }
-  50% { --c0:#dfaec5; --c1:#dab2ca; --c2:#c9c2dc; --c3:#c9c2dc; --c4:#c9c2dc; --c5:#c9c2dc; --c6:#c9c2dc; }
-  60% { --c0:#dfaec5; --c1:#dab2ca; --c2:#c9c2dc; --c3:#c9c2dc; --c4:#c9c2dc; --c5:#c9c2dc; --c6:#c9c2dc; }
-  70% { --c0:#dfaec5; --c1:#dab2ca; --c2:#c9c2dc; --c3:#c9c2dc; --c4:#c9c2dc; --c5:#c9c2dc; --c6:#c9c2dc; }
-  80% { --c0:#c9c2dc; --c1:#dab2ca; --c2:#c9c2dc; --c3:#c9c2dc; --c4:#c9c2dc; --c5:#c9c2dc; --c6:#c9c2dc; }
-  90% { --c0:#c9c2dc; --c1:#dab2ca; --c2:#c9c2dc; --c3:#c9c2dc; --c4:#c9c2dc; --c5:#c9c2dc; --c6:#c9c2dc; }
-  100% { --c0:#c9c2dc; --c1:#dab2ca; --c2:#c9c2dc; --c3:#c9c2dc; --c4:#c9c2dc; --c5:#c9c2dc; --c6:#c9c2dc; }
+  50% { --c0:#dfaec5; --c1:#c9c2dc; --c2:#c9c2dc; --c3:#c9c2dc; --c4:#c9c2dc; --c5:#c9c2dc; --c6:#c9c2dc; }
+  60% { --c0:#dfaec5; --c1:#c9c2dc; --c2:#c9c2dc; --c3:#c9c2dc; --c4:#c9c2dc; --c5:#c9c2dc; --c6:#c9c2dc; }
+  70% { --c0:#dfaec5; --c1:#c9c2dc; --c2:#c9c2dc; --c3:#c9c2dc; --c4:#c9c2dc; --c5:#c9c2dc; --c6:#c9c2dc; }
+  80% { --c0:#c9c2dc; --c1:#c9c2dc; --c2:#c9c2dc; --c3:#c9c2dc; --c4:#c9c2dc; --c5:#c9c2dc; --c6:#c9c2dc; }
+  90% { --c0:#c9c2dc; --c1:#c9c2dc; --c2:#c9c2dc; --c3:#c9c2dc; --c4:#c9c2dc; --c5:#c9c2dc; --c6:#c9c2dc; }
+  100% { --c0:#c9c2dc; --c1:#c9c2dc; --c2:#c9c2dc; --c3:#c9c2dc; --c4:#c9c2dc; --c5:#c9c2dc; --c6:#c9c2dc; }
 }
 .pressure-player:has(#play:target) .worker { animation: worker-labels 12s linear forwards; }
 .database { --c0:#c9c2dc; --c1:#c9c2dc; --c2:#c9c2dc; --c3:#c9c2dc; --c4:#c9c2dc; --c5:#c9c2dc; --c6:#c9c2dc; }

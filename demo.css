@@ -2,6 +2,8 @@
    except the radar drawing colors. */
 .demo { padding-bottom: var(--section-space); }
 .demo[hidden], .demo-app[hidden] { display: none; }
+/* Hold the player's space until demo.js shows it, so the end of the page does not jump. */
+@media (scripting: enabled) { .demo { min-height: 100vh; } }
 
 .illustration {
   margin: 0 0 28px;
@@ -166,3 +168,6 @@
 .panels { grid-template-columns: minmax(0, 1fr); max-width: 760px; gap: 8px; }
 .panel { padding-inline: 0; }
 .panel-note { font-size: 15px; }
+
+/* Phones are too narrow for twelve moments of ribbons; the shapes above stay the main picture. */
+@media (max-width: 600px) { .ribbons { display: none; } }
