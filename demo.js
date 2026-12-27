@@ -232,8 +232,7 @@
   }
 
   // ---- Pressure over time: one ribbon per measure, drawn from the same invented rows ----
-  // Lanes are ordered so that measures that act on each other sit side by side. The couplings are the ones
-  // the whitepaper names: backlog affects latency; retries affect demand and cost; saturation changes capacity.
+  // Lanes are ordered so that measures that act on each other sit side by side.
   var LANES = [6, 1, 2, 3, 0, 4, 5];
   var BLEED = { 2: [3], 4: [0, 5], 6: [1] };
   var RW = 1200, RH = 56, RMAX = 34;
